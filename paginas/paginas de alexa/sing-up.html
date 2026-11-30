@@ -4,8 +4,362 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sing-up</title>
+    <link rel="stylesheet" href="../../CSS/cssAlexa/sing-up.css">
 </head>
+
 <body>
-    
+    <main>
+        <section class="tarjeta-registro">
+
+            <!-- ========== MITAD BLANCA ========== -->
+            <section class="panel-form">
+
+                <section class="cabecera-marca">
+                    <span class="logo">TL</span>
+                    <section>
+                        <p class="marca-nombre">Turno Libre</p>
+                        <p class="lema">Encuentra oportunidades. Conecta con empresas.</p>
+                    </section>
+                </section>
+
+                <form action="" method="post" enctype="multipart/form-data">
+
+                    <input type="radio" name="paso" id="inicio" checked>
+                    <input type="radio" name="paso" id="datos-t">
+                    <input type="radio" name="paso" id="datos-e">
+                    <input type="radio" name="paso" id="perfil-t">
+                    <input type="radio" name="paso" id="perfil-e">
+                    <input type="radio" name="paso" id="fin">
+
+                    <!-- ========== 1. CREAR CUENTA: ELEGIR TIPO ========== -->
+                    <section class="pantalla pantalla-inicio">
+                        <h1>¡Únete a Turno Libre!</h1>
+                        <p class="subtitulo">Selecciona el tipo de cuenta que deseas crear.</p>
+
+                        <section class="opciones-tipo">
+                            <article class="opcion">
+                                <span class="icono-opcion">👤</span>
+                                <h3>Soy trabajador</h3>
+                                <p>Busco oportunidades laborales de medio tiempo.</p>
+                                <label for="datos-t" class="btn-opcion">Trabajador</label>
+                            </article>
+
+                            <article class="opcion">
+                                <span class="icono-opcion">🏢</span>
+                                <h3>Soy empleador</h3>
+                                <p>Quiero publicar vacantes y encontrar talento.</p>
+                                <label for="datos-e" class="btn-opcion oscuro">Empresa</label>
+                            </article>
+                        </section>
+
+                        <p class="login">¿Ya tienes una cuenta? <a href="login.html">Inicia sesión</a></p>
+                    </section>
+
+                    <!-- ========== 2. DATOS PERSONALES (iguales para los dos) ========== -->
+                    <section class="pantalla pantalla-datos">
+                        <p class="paso-texto">Paso 1 de 2</p>
+                        <h1>Datos personales</h1>
+                        <span class="chip-t">Cuenta de trabajador</span>
+                        <span class="chip-e">Cuenta de empleador</span>
+
+                        <section class="campos">
+
+                            <section class="campo ancho">
+                                <label for="nombre">Nombre completo</label>
+                                <section class="entrada">
+                                    <span class="icono">👤</span>
+                                    <input type="text" name="nombre" id="nombre" placeholder="Ej: Vanessa Melo">
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="tipodoc">Tipo de documento</label>
+                                <section class="entrada">
+                                    <span class="icono">🆔</span>
+                                    <select name="tipo_documento" id="tipodoc">
+                                        <option value="" disabled selected>Selecciona el tipo</option>
+                                        <option value="cc">Cédula de ciudadanía</option>
+                                        <option value="ti">Tarjeta de identidad</option>
+                                        <option value="ce">Cédula de extranjería</option>
+                                        <option value="pasaporte">Pasaporte</option>
+                                    </select>
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="numdoc">Número de documento</label>
+                                <section class="entrada">
+                                    <span class="icono">🔢</span>
+                                    <input type="text" name="numero_documento" id="numdoc" placeholder="Ej: 123456789">
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="nacimiento">Fecha de nacimiento</label>
+                                <section class="entrada">
+                                    <span class="icono">📅</span>
+                                    <input type="date" name="fecha_nacimiento" id="nacimiento">
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="correo">Correo electrónico</label>
+                                <section class="entrada">
+                                    <span class="icono">✉️</span>
+                                    <input type="email" name="correo" id="correo" placeholder="correo@ejemplo.com">
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="telefono">Número de teléfono</label>
+                                <section class="entrada">
+                                    <span class="icono">📞</span>
+                                    <input type="tel" name="telefono" id="telefono" placeholder="+57 123 456789">
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="localidad">Localidad</label>
+                                <section class="entrada">
+                                    <span class="icono">📍</span>
+                                    <select name="localidad" id="localidad">
+                                        <option value="" disabled selected>Selecciona tu localidad</option>
+                                        <option>Usaquén</option>
+                                        <option>Chapinero</option>
+                                        <option>Santa Fe</option>
+                                        <option>San Cristóbal</option>
+                                        <option>Usme</option>
+                                        <option>Tunjuelito</option>
+                                        <option>Bosa</option>
+                                        <option>Kennedy</option>
+                                        <option>Fontibón</option>
+                                        <option>Engativá</option>
+                                        <option>Suba</option>
+                                        <option>Barrios Unidos</option>
+                                        <option>Teusaquillo</option>
+                                        <option>Los Mártires</option>
+                                        <option>Antonio Nariño</option>
+                                        <option>Puente Aranda</option>
+                                        <option>La Candelaria</option>
+                                        <option>Rafael Uribe Uribe</option>
+                                        <option>Ciudad Bolívar</option>
+                                        <option>Sumapaz</option>
+                                    </select>
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="clave">Contraseña</label>
+                                <section class="entrada">
+                                    <span class="icono">🔒</span>
+                                    <input type="password" name="clave" id="clave" placeholder="Mínimo 8 caracteres">
+                                    <button type="button" class="ojo">👁</button>
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="clave2">Confirmar contraseña</label>
+                                <section class="entrada">
+                                    <span class="icono">🔒</span>
+                                    <input type="password" name="clave2" id="clave2" placeholder="Repite tu contraseña">
+                                    <button type="button" class="ojo">👁</button>
+                                </section>
+                            </section>
+
+                        </section>
+
+                        <section class="botones">
+                            <label for="inicio" class="btn-secundario">Atrás</label>
+                            <!-- hay dos "Continuar", pero el CSS muestra solo el del tipo elegido -->
+                            <label for="perfil-t" class="btn-primario sig-t">Continuar</label>
+                            <label for="perfil-e" class="btn-primario sig-e">Continuar</label>
+                        </section>
+                    </section>
+
+                    <!-- ========== 3A. INFORMACIÓN DEL TRABAJADOR ========== -->
+                    <section class="pantalla pantalla-perfil-t">
+                        <p class="paso-texto">Paso 2 de 2</p>
+                        <h1>Tu perfil profesional</h1>
+                        <p class="subtitulo">Cuéntales a las empresas quién eres y qué sabes hacer.</p>
+
+                        <section class="campos">
+
+                            <section class="campo ancho">
+                                <label for="descripcion">Descripción profesional</label>
+                                <textarea name="descripcion_profesional" id="descripcion" placeholder="Cuéntanos sobre tu experiencia y lo que buscas..."></textarea>
+                            </section>
+
+                            <section class="campo ancho">
+                                <label for="habilidades">Habilidades</label>
+                                <section class="entrada">
+                                    <span class="icono">⭐</span>
+                                    <input type="text" name="habilidades" id="habilidades" placeholder="Ej: Atención al cliente, caja, barismo">
+                                </section>
+                                <p class="ayuda">Sepáralas con comas.</p>
+                            </section>
+
+                            <section class="campo ancho">
+                                <label for="cv">Hoja de vida (PDF)</label>
+                                <input type="file" name="hoja_de_vida" id="cv" accept=".pdf">
+                            </section>
+
+                        </section>
+
+                        <section class="botones">
+                            <label for="datos-t" class="btn-secundario">Atrás</label>
+                            <label for="fin" class="btn-primario">Crear cuenta</label>
+                        </section>
+                    </section>
+
+                    <!-- ========== 3B. INFORMACIÓN DE LA EMPRESA ========== -->
+                    <section class="pantalla pantalla-perfil-e">
+                        <p class="paso-texto">Paso 2 de 2</p>
+                        <h1>Datos de la empresa</h1>
+                        <p class="subtitulo">Esta información se mostrará en tus vacantes.</p>
+
+                        <section class="campos">
+
+                            <section class="campo">
+                                <label for="ncomercial">Nombre comercial</label>
+                                <section class="entrada">
+                                    <span class="icono">🏢</span>
+                                    <input type="text" name="nombre_comercial" id="ncomercial" placeholder="Ej: Café del Centro">
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="razon">Razón social</label>
+                                <section class="entrada">
+                                    <span class="icono">📋</span>
+                                    <input type="text" name="razon_social" id="razon" placeholder="Ej: Café del Centro S.A.S.">
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="rut">RUT</label>
+                                <section class="entrada">
+                                    <span class="icono">🧾</span>
+                                    <input type="text" name="rut" id="rut" placeholder="Ej: 900123456-7">
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="representante">Representante legal</label>
+                                <section class="entrada">
+                                    <span class="icono">👤</span>
+                                    <input type="text" name="representante_legal" id="representante" placeholder="Ej: Juan Pérez">
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="tamano">Tamaño de la empresa</label>
+                                <section class="entrada">
+                                    <span class="icono">👥</span>
+                                    <select name="tamano" id="tamano">
+                                        <option value="" disabled selected>Selecciona el tamaño</option>
+                                        <option value="micro">Microempresa</option>
+                                        <option value="pequena">Pequeña empresa</option>
+                                        <option value="mediana">Mediana empresa</option>
+                                        <option value="grande">Gran empresa</option>
+                                    </select>
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="rubro">Rubro</label>
+                                <section class="entrada">
+                                    <span class="icono">🏷️</span>
+                                    <select name="rubro" id="rubro">
+                                        <option value="" disabled selected>Selecciona el rubro</option>
+                                        <option value="gastronomia">Gastronomía</option>
+                                        <option value="comercio">Retail / Comercio</option>
+                                        <option value="eventos">Eventos</option>
+                                        <option value="servicios">Servicios</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="direccion">Dirección</label>
+                                <section class="entrada">
+                                    <span class="icono">📍</span>
+                                    <input type="text" name="direccion" id="direccion" placeholder="Ej: Calle 12 # 34-56">
+                                </section>
+                            </section>
+
+                            <section class="campo">
+                                <label for="web">Sitio web (opcional)</label>
+                                <section class="entrada">
+                                    <span class="icono">🌐</span>
+                                    <input type="url" name="sitio_web" id="web" placeholder="https://www.tuempresa.com">
+                                </section>
+                            </section>
+
+                            <section class="campo ancho">
+                                <label for="descripcionEmpresa">Descripción de la empresa</label>
+                                <textarea name="descripcion_empresa" id="descripcionEmpresa" placeholder="Cuéntales a los trabajadores a qué se dedica tu empresa..."></textarea>
+                            </section>
+
+                            <section class="campo ancho">
+                                <label for="logo">Logo</label>
+                                <input type="file" name="logo" id="logo" accept="image/*">
+                            </section>
+
+                        </section>
+
+                        <section class="botones">
+                            <label for="datos-e" class="btn-secundario">Atrás</label>
+                            <label for="fin" class="btn-primario">Crear cuenta</label>
+                        </section>
+                    </section>
+
+                    <!-- ========== 4. CUENTA CREADA ========== -->
+                    <section class="pantalla pantalla-fin">
+                        <span class="check">✓</span>
+                        <h1>¡Cuenta creada!</h1>
+                        <p>Tu cuenta se creó con éxito. Ya puedes iniciar sesión y empezar a usar Turno Libre.</p>
+                        <a href="" class="btn-primario">Iniciar sesión</a>
+                    </section>
+
+                </form>
+            </section>
+
+            <!-- ========== MITAD OSCURA: INFORMACIÓN ========== -->
+            <section class="panel-info">
+                <h2>Conectando el talento con la oportunidad</h2>
+                <p class="descripcion">Elige turnos flexibles adaptados a tu estilo de vida. Empresas verificadas, pagos seguros y sin complicaciones.</p>
+
+                <section class="beneficios">
+                    <article class="beneficio">
+                        <span class="icono-beneficio">💼</span>
+                        <section>
+                            <h4>Trabajo Flexible</h4>
+                            <p>Postula a turnos que se adapten a tu horario personal.</p>
+                        </section>
+                    </article>
+
+                    <article class="beneficio">
+                        <span class="icono-beneficio">📅</span>
+                        <section>
+                            <h4>Agenda Ordenada</h4>
+                            <p>Controla tus días de trabajo de forma simple y rápida.</p>
+                        </section>
+                    </article>
+
+                    <article class="beneficio">
+                        <span class="icono-beneficio">👤</span>
+                        <section>
+                            <h4>Empresas y Microempresas</h4>
+                            <p>Trabajo con organizaciones que valoran tu tiempo.</p>
+                        </section>
+                    </article>
+                </section>
+
+                <p class="marca"><span class="linea"></span> TURNO LIBRE</p>
+            </section>
+
+        </section>
+    </main>
 </body>
 </html>
