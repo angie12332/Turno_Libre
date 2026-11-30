@@ -3,68 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mi Perfil | Turno Libre</title>
+    <link rel="stylesheet" href="../../CSS/cssKaren/mi_perfil.css">
 </head>
 <body>
-    <header>
-        
-    </header>
-    <aside>
 
-    </aside>
-    <main>
-        <section>
-            <article>
-                <h2>Mi Perfil</h2>
-                <p>Información pública visible para empleadores</p>
-            </article>
-            <article>
-                <h3>Editar Perfil</h3> // arreglar hipervinculo
-            </article>
+    <!-- ========== BARRA SUPERIOR ========== -->
+    <header>
+        <article>
+            <h2>Turno Libre</h2>
+        </article>
+
+        <ul>
+            <li class="activo"><a href="">Empleado</a></li>
+            <li><a href="">Empleador</a></li>
+            <li><a href="">Administrador</a></li>
+        </ul>
+    </header>
+
+    <!-- ========== MENÚ LATERAL ========== -->
+    <aside>
+        <section class="lateral_arriba">
+            <h1>Turno Libre</h1>
+            <p>Portal del empleador</p>
         </section>
 
-        <section>
-            <article class="profile-card">
-            <article class="avatar">
-                <img src="../../img/kaaaaa.jpg" alt="Foto de Karen Melo" width="80" height="80">
-            </article>
-
-            <h2 class="name">Karen Melo</h2>
-            </article>
-            <ul class="roles">
-                <li>Barista</li>
-                <li>Promotor</li>
+        <nav class="menu">
+            <h5>Vacantes</h5>
+            <ul>
+                <li><a href="" class="activo">💼 Mis Vacantes</a></li>
+                <li><a href="">👥 Postulantes</a></li>
             </ul>
 
-            <article class="rating">
-                <span class="stars" role="img" aria-label="4.8 de 5 estrellas">★★★★★</span>
-                <strong class="score">4.8</strong>
-                <span class="reviews">(24 reseñas)</span>
+            <!-- Para agregar un grupo nuevo, copia esto y cambia los textos:
+            <h5>Turnos</h5>
+            <ul>
+                <li><a href="gestion_turnos.html">📅 Gestión de Turnos</a></li>
+            </ul>
+            -->
+        </nav>
+    </aside>
+
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <main>
+
+        <!-- Título de la página + botón -->
+        <header class="perfil-header">
+            <hgroup>
+                <h2>Mi Perfil</h2>
+                <p>Información pública visible para empleadores</p>
+            </hgroup>
+            <a href="editar_perfil.html" class="btn">Editar perfil</a>
+        </header>
+
+        <!-- ---------- Columna izquierda ---------- -->
+        <section class="columna-izquierda">
+
+            <article class="perfil">
+                <article class="foto-perfil">
+                    <img src="../../img/kaaaaa.jpg" alt="Foto de Karen Melo" width="80" height="80">
+                </article>
+
+                <h2 class="nombre">Karen Melo</h2>
+
+                <ul class="roles">
+                    <li>Barista</li>
+                    <li>Promotor</li>
+                </ul>
+
+                <article class="calificacion">
+                    <span class="estrellas" role="img" aria-label="4.8 de 5 estrellas">★★★★★</span>
+                    <strong class="puntuacion">4.8</strong>
+                    <span class="resenas">(24 reseñas)</span>
+                </article>
+
+                <span class="etiqueta">Perfil verificado</span>
+
+                <article class="completitud-perfil">
+                    <label for="progress">Completitud del perfil</label>
+                    <progress id="progress" value="85" max="100">85%</progress>
+                    <span class="porcentaje_completitud">85%</span>
+                </article>
             </article>
 
-            <span class="badge">Perfil verificado</span>
+            <section class="contacto">
+                <h2>Información de contacto</h2>
+                <dl>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:karenmelo123@email.com">karenmelo123@email.com</a></dd>
 
-            <article class="completeness">
-                <label for="progress">Completitud del perfil</label>
-                <progress id="progress" value="85" max="100">85%</progress>
-                <span class="percent">85%</span>
-            </article>
+                    <dt>Teléfono</dt>
+                    <dd><a href="tel:+573219347606">+57 321 934 7606</a></dd>
+
+                    <dt>Ciudad</dt>
+                    <dd>Bogotá, Colombia</dd>
+
+                    <dt>Identificación</dt>
+                    <dd>1021679273</dd>
+                </dl>
+            </section>
+
+            <section class="estadisticas">
+                <h2>Estadísticas</h2>
+                <dl>
+                    <dt>Turnos completados</dt>
+                    <dd>34</dd>
+
+                    <dt>Empleadores distintos</dt>
+                    <dd>8</dd>
+
+                    <dt>Horas trabajadas</dt>
+                    <dd>214h</dd>
+
+                    <dt>Tasa de presentación</dt>
+                    <dd>98%</dd>
+                </dl>
+            </section>
+
         </section>
-        <section class="column-right">
 
-        <section class="card about">
-            <h2>Sobre mí</h2>
+        <!-- ---------- Columna derecha ---------- -->
+        <section class="columna-derecha">
+
+            <section class="descripcion">
+                <h2>Sobre mí</h2>
                 <p>
-                Profesional versátil con más de 3 años de experiencia en gastronomía y
-                servicios. Me especializo en cafetería de especialidad y atención al
-                cliente de alta calidad. Soy puntual, responsable y siempre busco superar
-                las expectativas. Disponible para turnos flexibles en Santiago y sus
-                alrededores.
+                    Profesional versátil con más de 3 años de experiencia en gastronomía y
+                    servicios. Me especializo en cafetería de especialidad y atención al
+                    cliente de alta calidad. Soy puntual, responsable y siempre busco superar
+                    las expectativas. Disponible para turnos flexibles en Santiago y sus
+                    alrededores.
                 </p>
-        </section>
+            </section>
 
-        <section class="card skills">
-            <h2>Habilidades</h2>
+            <section class="habilidades">
+                <h2>Habilidades</h2>
                 <ul class="tags">
                     <li>Café de especialidad</li>
                     <li>Atención al cliente</li>
@@ -75,65 +148,65 @@
                     <li>Manejo de presión</li>
                     <li>Control de inventario</li>
                 </ul>
-        </section>
+            </section>
 
-        <section class="card experience">
-            <h2>Experiencia laboral</h2>
+            <section class="experiencia">
+                <h2>Experiencia laboral</h2>
                 <ol>
                     <li>
                         <article>
-                        <h3>Barista Especialista</h3>
-                        <p class="company">Café Orgánico Ltda.</p>
-                        <p class="period">
-                            <time datetime="2023-01">Ene 2023</time> –
-                            Presente
-                        </p>
-                        <p>Preparación de bebidas de especialidad, atención al cliente y gestión de inventario.</p>
+                            <h3>Barista Especialista</h3>
+                            <p class="empresa">Café Orgánico Ltda.</p>
+                            <p class="periodo">
+                                <time datetime="2023-01">Ene 2023</time> –
+                                Presente
+                            </p>
+                            <p>Preparación de bebidas de especialidad, atención al cliente y gestión de inventario.</p>
                         </article>
                     </li>
 
-            <li>
-                <article>
-                    <h3>Mozo de Salón</h3>
-                    <p class="company">Restaurant Palacios</p>
-                    <p class="period">
-                        <time datetime="2021-03">Mar 2021</time> –
-                        <time datetime="2022-12">Dic 2022</time>
-                    </p>
-                    <p>Servicio en comedor de 80 cubiertos, manejo de caja y coordinación con cocina.</p>
-                </article>
-            </li>
-
-            <li>
-                <article>
-                    <h3>Promotor Eventual</h3>
-                        <p class="company">Eventos &amp; Más</p>
-                        <p class="period">
-                            <time datetime="2020-10">Oct 2020</time> –
-                            <time datetime="2021-02">Feb 2021</time>
-                        </p>
-                        <p>Promoción de productos en eventos masivos y ferias comerciales.</p>
+                    <li>
+                        <article>
+                            <h3>Mozo de Salón</h3>
+                            <p class="empresa">Restaurant Palacios</p>
+                            <p class="periodo">
+                                <time datetime="2021-03">Mar 2021</time> –
+                                <time datetime="2022-12">Dic 2022</time>
+                            </p>
+                            <p>Servicio en comedor de 80 cubiertos, manejo de caja y coordinación con cocina.</p>
                         </article>
                     </li>
-                    </ol>
-        </section>
 
-        <section class="card availability">
-            <header>
-            <h2>Disponibilidad</h2>
-            <button type="button">Editar</button>
-            </header>
+                    <li>
+                        <article>
+                            <h3>Promotor Eventual</h3>
+                            <p class="empresa">Eventos &amp; Más</p>
+                            <p class="periodo">
+                                <time datetime="2020-10">Oct 2020</time> –
+                                <time datetime="2021-02">Feb 2021</time>
+                            </p>
+                            <p>Promoción de productos en eventos masivos y ferias comerciales.</p>
+                        </article>
+                    </li>
+                </ol>
+            </section>
 
-            <ul class="days">
-            <li class="available"><abbr title="Lunes">L</abbr></li>
-            <li class="available"><abbr title="Martes">M</abbr></li>
-            <li class="available"><abbr title="Miércoles">X</abbr></li>
-            <li class="unavailable"><abbr title="Jueves">J</abbr></li>
-            <li class="available"><abbr title="Viernes">V</abbr></li>
-            <li class="available"><abbr title="Sábado">S</abbr></li>
-            <li class="unavailable"><abbr title="Domingo">D</abbr></li>
-            </ul>
-        </section>
+            <section class="disponibilidad">
+                <header>
+                    <h2>Disponibilidad</h2>
+                    <a href="disponibilidad.html" class="btn-secundario">Editar</a>
+                </header>
+
+                <ul class="dias">
+                    <li class="available"><abbr title="Lunes">L</abbr></li>
+                    <li class="available"><abbr title="Martes">M</abbr></li>
+                    <li class="available"><abbr title="Miércoles">X</abbr></li>
+                    <li class="unavailable"><abbr title="Jueves">J</abbr></li>
+                    <li class="available"><abbr title="Viernes">V</abbr></li>
+                    <li class="available"><abbr title="Sábado">S</abbr></li>
+                    <li class="unavailable"><abbr title="Domingo">D</abbr></li>
+                </ul>
+            </section>
 
         </section>
 
