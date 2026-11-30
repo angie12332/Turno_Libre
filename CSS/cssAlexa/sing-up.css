@@ -1,0 +1,488 @@
+/* ---------- BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", system-ui, Arial, sans-serif;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: linear-gradient(135deg, #a5d8f3, #9eefd0);
+}
+
+main {
+    width: 100%;
+    max-width: 1000px;
+}
+
+/* ---------- LA TARJETA: dos mitades ---------- */
+.tarjeta-registro {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(16, 40, 58, 0.25);
+}
+
+/* ---------- MITAD BLANCA ---------- */
+.panel-form {
+    padding: 32px 36px;
+    background: white;
+}
+
+/* logo + nombre + lema (se ve en todos los pasos) */
+.cabecera-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #10283a;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.marca-nombre {
+    font-size: 15px;
+    font-weight: 700;
+    color: #10283a;
+}
+
+.lema {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.pantalla h1 {
+    margin-bottom: 6px;
+    font-size: 24px;
+    color: #10283a;
+}
+
+.subtitulo {
+    margin-bottom: 22px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* ---------- CONTROL DE LOS PASOS ---------- */
+/* los radios van directo dentro del form y se esconden */
+form > input[type="radio"] {
+    display: none;
+}
+
+/* todas las pantallas empiezan escondidas */
+.pantalla {
+    display: none;
+}
+
+/* y solo se muestra la del radio marcado */
+#inicio:checked ~ .pantalla-inicio,
+#datos-t:checked ~ .pantalla-datos,
+#datos-e:checked ~ .pantalla-datos,
+#perfil-t:checked ~ .pantalla-perfil-t,
+#perfil-e:checked ~ .pantalla-perfil-e,
+#fin:checked ~ .pantalla-fin {
+    display: block;
+}
+
+/* cosas que dependen del tipo de cuenta */
+.chip-t,
+.chip-e,
+.sig-t,
+.sig-e {
+    display: none;
+}
+
+#datos-t:checked ~ .pantalla-datos .chip-t,
+#datos-t:checked ~ .pantalla-datos .sig-t,
+#datos-e:checked ~ .pantalla-datos .chip-e,
+#datos-e:checked ~ .pantalla-datos .sig-e {
+    display: inline-flex;
+}
+
+/* ---------- PASO 1: ELEGIR TIPO ---------- */
+.opciones-tipo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.opcion {
+    padding: 24px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.opcion:hover {
+    border-color: #8ec5fa;
+    box-shadow: 0 6px 18px rgba(142, 197, 250, 0.3);
+}
+
+.icono-opcion {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    font-size: 22px;
+}
+
+.opcion h3 {
+    margin-bottom: 6px;
+    font-size: 16px;
+    color: #10283a;
+}
+
+.opcion p {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+.btn-opcion {
+    display: block;
+    margin-top: 16px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #8ec5fa;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-opcion.oscuro {
+    background: #10283a;
+}
+
+.login {
+    font-size: 12px;
+    text-align: center;
+    color: #64748b;
+}
+
+.login a {
+    color: #3b9ae1;
+}
+
+/* ---------- ENCABEZADO DE LOS PASOS 2 Y 3 ---------- */
+.paso-texto {
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #8ec5fa;
+}
+
+.chip-t,
+.chip-e {
+    margin-bottom: 18px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ---------- CAMPOS ---------- */
+.campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+}
+
+.ancho {
+    grid-column: 1 / -1;          /* ocupa las dos columnas */
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.entrada {
+    position: relative;
+}
+
+.icono {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.entrada input,
+.entrada select {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px 0 36px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f3f6fa;
+    font-family: inherit;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.entrada input::placeholder,
+.campo textarea::placeholder {
+    color: #94a3b8;
+}
+
+.entrada select:has(option[value=""]:checked) {
+    color: #94a3b8;
+}
+
+.entrada input[type="password"] {
+    padding-right: 38px;
+}
+
+.ojo {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.campo textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f3f6fa;
+    font-family: inherit;
+    font-size: 13px;
+    color: #1e293b;
+    resize: vertical;
+}
+
+.entrada input:focus,
+.entrada select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: #8ec5fa;
+    background: white;
+}
+
+/* campo para subir archivos (hoja de vida, logo) */
+.campo input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-family: inherit;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.campo input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #10283a;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.ayuda {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+/* ---------- BOTONES (son label, apuntan al siguiente paso) ---------- */
+.botones {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+}
+
+.btn-primario,
+.btn-secundario {
+    align-items: center;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primario {
+    display: inline-flex;
+    background: #10283a;
+    color: white;
+    text-decoration: none;
+}
+
+.btn-primario:hover {
+    background: #1b3d55;
+}
+
+.btn-secundario {
+    display: inline-flex;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+}
+
+/* los dos "Continuar" empiezan escondidos (ver arriba), por eso se declara aquí aparte */
+.sig-t,
+.sig-e {
+    display: none;
+}
+
+/* ---------- PASO FINAL: CUENTA CREADA ---------- */
+.pantalla-fin {
+    text-align: center;
+    padding: 24px 0;
+}
+
+.check {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #d1fae5;
+    color: #059669;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+.pantalla-fin p {
+    margin: 0 auto 22px;
+    max-width: 320px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+/* ---------- MITAD OSCURA ---------- */
+.panel-info {
+    display: flex;
+    flex-direction: column;
+    padding: 36px 28px;
+    background: #10283a;
+    color: white;
+}
+
+.panel-info h2 {
+    margin-bottom: 12px;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.descripcion {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #8fc9e8;
+}
+
+.beneficios {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 50px;
+}
+
+.beneficio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #2a4757;
+    border-radius: 10px;
+    background: #1a3646;
+}
+
+.icono-beneficio {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #a7f3d0;
+    font-size: 15px;
+}
+
+.beneficio h4 {
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+}
+
+.beneficio p {
+    margin-top: 2px;
+    font-size: 11px;
+    color: #9fb7c8;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #e2e8f0;
+}
+
+.linea {
+    width: 40px;
+    height: 1px;
+    background: #4ecdc4;
+}
+
+/* ---------- PANTALLAS PEQUEÑAS ---------- */
+@media (max-width: 800px) {
+    .tarjeta-registro {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-info {
+        display: none;
+    }
+
+    .campos,
+    .opciones-tipo {
+        grid-template-columns: 1fr;
+    }
+}
