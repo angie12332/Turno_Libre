@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header class="encabezado">
+    <h1>Gestión de usuarios</h1>
+    <p>10 usuarios registrados</p>
+  </header>
+
+   <main>
+
+  
+    <section class="estadisticas" aria-label="Estadísticas generales">
+      <article class="tarjeta-estadistica">
+        <span class="icono">👥</span>
+        <p class="valor">3.</p>
+        <p class="etiqueta">Total de usuarios</p>
+      </article>
+
+      <article class="tarjeta-estadistica">
+        <span class="icono">👤</span>
+        <span class="variacion">↑ 5%</span>
+        <p class="valor">3.412</p>
+        <p class="etiqueta">Trabajadores activos</p>
+      </article>
+
+      <article class="tarjeta-estadistica">
+        <span class="icono">🏢</span>
+        <span class="variacion">↑ 8%</span>
+        <p class="valor">312</p>
+        <p class="etiqueta">Empleaadores activos</p>
+      </article>
+
+      <article class="tarjeta-estadistica">
+        <span class="icono">❌</span>
+        <p class="valor">28</p>
+        <p class="etiqueta">Cuentas suspendidas</p>
+      </article>
+    </section>
+    
+    <article class="trabajador-empleador">
+    <label for="Todos">Todos</label>
+    <label for="Trabajadores">Trabajadores</label>
+    <label for="Empleadores">Empleadores</label>
+    </article>
+
+    <section class="lista-usuarios" aria-label="Lista de usuarios">
+      <article class="usuario">
+        <span class="icono">👤</span>
+        <p class="nombre">Juan Pérez</p>
+        <p class="rol">Trabajador</p>
+        <button class="accion">Suspender</button>
+      </article>
+
+      <article class="usuario">
+        <span class="icono">👤</span>
+        <p class="nombre">María López</p>
+        <p class="rol">Empleador</p>
+        <button class="accion">Suspender</button>
+      </article>
+
+      <article class="usuario">
+        <span class="icono">👤</span>
+        <p class="nombre">Carlos García</p>
+        <p class="rol">Trabajador</p>
+        <button class="accion">Suspender</button>
+      </article>
+
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-ver" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-editar" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-suspender" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-reactivar" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-eliminar" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+  </svg>
+
+  <main>
+    <!-- Filtros por tipo de usuario -->
+    <div class="tabs" role="tablist" aria-label="Filtrar usuarios">
+      <button role="tab" aria-selected="true"  data-filtro="todos">Todos (7)</button>
+      <button role="tab" aria-selected="false" data-filtro="empleado">Empleados (5)</button>
+      <button role="tab" aria-selected="false" data-filtro="empleador">Empleadores (2)</button>
+      <button role="tab" aria-selected="false" data-filtro="suspendido">Suspendidos (1)</button>
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div class="tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Usuario</th>
+            <th scope="col">Rol</th>
+            <th scope="col">Ciudad</th>
+            <th scope="col">Turnos/Vacantes</th>
+            <th scope="col">Registro</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr data-rol="empleado" data-estado="activo">
+            <td><div class="usuario"><span class="avatar">AM</span>
+              <div><strong>Ana Martínez</strong><small>ana.martinez@email.com</small></div></div></td>
+            <td><span class="badge badge--empleado">Empleado</span></td>
+            <td class="suave">Ñuñoa</td>
+            <td class="suave">47 turnos</td>
+            <td class="suave"><time datetime="2024-03-12">12 mar 2024</time></td>
+            <td><span class="badge badge--activo">Activo</span></td>
+            <td><div class="acciones">
+              <button type="button" aria-label="Ver usuario"><svg class="icono"><use href="#i-ver"/></svg></button>
+              <button type="button" aria-label="Editar usuario"><svg class="icono"><use href="#i-editar"/></svg></button>
+              <button type="button" aria-label="Suspender usuario"><svg class="icono"><use href="#i-suspender"/></svg></button>
+              <button type="button" aria-label="Eliminar usuario"><svg class="icono"><use href="#i-eliminar"/></svg></button>
+            </div></td>
+          </tr>
+
+          <tr data-rol="empleado" data-estado="activo">
+            <td><div class="usuario"><span class="avatar">JG</span>
+              <div><strong>Juan García</strong><small>juan.garcia@email.com</small></div></div></td>
+            <td><span class="badge badge--empleado">Empleado</span></td>
+            <td class="suave">Santiago</td>
+            <td class="suave">34 turnos</td>
+            <td class="suave"><time datetime="2024-01-05">5 ene 2024</time></td>
+            <td><span class="badge badge--activo">Activo</span></td>
+            <td><div class="acciones">
+              <button type="button" aria-label="Ver usuario"><svg class="icono"><use href="#i-ver"/></svg></button>
+              <button type="button" aria-label="Editar usuario"><svg class="icono"><use href="#i-editar"/></svg></button>
+              <button type="button" aria-label="Suspender usuario"><svg class="icono"><use href="#i-suspender"/></svg></button>
+              <button type="button" aria-label="Eliminar usuario"><svg class="icono"><use href="#i-eliminar"/></svg></button>
+            </div></td>
+          </tr>
+
+          <tr data-rol="empleador" data-estado="activo">
+            <td><div class="usuario"><span class="avatar">AM</span>
+              <div><strong>Andrea Molina</strong><small>andrea@cafecentro.cl</small></div></div></td>
+            <td><span class="badge badge--empleador">Empleador</span></td>
+            <td class="suave">Providencia</td>
+            <td class="suave">—</td>
+            <td class="suave"><time datetime="2023-02-01">1 feb 2023</time></td>
+            <td><span class="badge badge--activo">Activo</span></td>
+            <td><div class="acciones">
+              <button type="button" aria-label="Ver usuario"><svg class="icono"><use href="#i-ver"/></svg></button>
+              <button type="button" aria-label="Editar usuario"><svg class="icono"><use href="#i-editar"/></svg></button>
+              <button type="button" aria-label="Suspender usuario"><svg class="icono"><use href="#i-suspender"/></svg></button>
+              <button type="button" aria-label="Eliminar usuario"><svg class="icono"><use href="#i-eliminar"/></svg></button>
+            </div></td>
+          </tr>
+
+          <tr data-rol="empleado" data-estado="activo">
+            <td><div class="usuario"><span class="avatar">CR</span>
+              <div><strong>Carlos Rodríguez</strong><small>carlos.rodriguez@email.com</small></div></div></td>
+            <td><span class="badge badge--empleado">Empleado</span></td>
+            <td class="suave">Las Condes</td>
+            <td class="suave">12 turnos</td>
+            <td class="suave"><time datetime="2024-04-20">20 abr 2024</time></td>
+            <td><span class="badge badge--activo">Activo</span></td>
+            <td><div class="acciones">
+              <button type="button" aria-label="Ver usuario"><svg class="icono"><use href="#i-ver"/></svg></button>
+              <button type="button" aria-label="Editar usuario"><svg class="icono"><use href="#i-editar"/></svg></button>
+              <button type="button" aria-label="Suspender usuario"><svg class="icono"><use href="#i-suspender"/></svg></button>
+              <button type="button" aria-label="Eliminar usuario"><svg class="icono"><use href="#i-eliminar"/></svg></button>
+            </div></td>
+          </tr>
+
+          <tr data-rol="empleado" data-estado="suspendido">
+            <td><div class="usuario"><span class="avatar">DF</span>
+              <div><strong>Diego Fuentes</strong><small>diego.fuentes@email.com</small></div></div></td>
+            <td><span class="badge badge--empleado">Empleado</span></td>
+            <td class="suave">Maipú</td>
+            <td class="suave">3 turnos</td>
+            <td class="suave"><time datetime="2024-06-08">8 jun 2024</time></td>
+            <td><span class="badge badge--suspendido">Suspendido</span></td>
+            <td><div class="acciones">
+              <button type="button" aria-label="Ver usuario"><svg class="icono"><use href="#i-ver"/></svg></button>
+              <button type="button" aria-label="Editar usuario"><svg class="icono"><use href="#i-editar"/></svg></button>
+              <button type="button" class="reactivar" aria-label="Reactivar usuario"><svg class="icono"><use href="#i-reactivar"/></svg></button>
+              <button type="button" aria-label="Eliminar usuario"><svg class="icono"><use href="#i-eliminar"/></svg></button>
+            </div></td>
+          </tr>
+
+          <tr data-rol="empleado" data-estado="activo">
+            <td><div class="usuario"><span class="avatar">ML</span>
+              <div><strong>María López</strong><small>maria.lopez@email.com</small></div></div></td>
+            <td><span class="badge badge--empleado">Empleado</span></td>
+            <td class="suave">Providencia</td>
+            <td class="suave">21 turnos</td>
+            <td class="suave"><time datetime="2024-05-15">15 may 2024</time></td>
+            <td><span class="badge badge--activo">Activo</span></td>
+            <td><div class="acciones">
+              <button type="button" aria-label="Ver usuario"><svg class="icono"><use href="#i-ver"/></svg></button>
+              <button type="button" aria-label="Editar usuario"><svg class="icono"><use href="#i-editar"/></svg></button>
+              <button type="button" aria-label="Suspender usuario"><svg class="icono"><use href="#i-suspender"/></svg></button>
+              <button type="button" aria-label="Eliminar usuario"><svg class="icono"><use href="#i-eliminar"/></svg></button>
+            </div></td>
+          </tr>
+
+          <tr data-rol="empleador" data-estado="pendiente">
+            <td><div class="usuario"><span class="avatar">RS</span>
+              <div><strong>Roberto Soto</strong><small>rsoto@hotelpalace.cl</small></div></div></td>
+            <td><span class="badge badge--empleador">Empleador</span></td>
+            <td class="suave">Bellavista</td>
+            <td class="suave">—</td>
+            <td class="suave"><time datetime="2025-08-28">28 ago 2025</time></td>
+            <td><span class="badge badge--pendiente">Pendiente verificación</span></td>
+            <td><div class="acciones">
+              <button type="button" aria-label="Ver usuario"><svg class="icono"><use href="#i-ver"/></svg></button>
+              <button type="button" aria-label="Editar usuario"><svg class="icono"><use href="#i-editar"/></svg></button>
+              <button type="button" aria-label="Eliminar usuario"><svg class="icono"><use href="#i-eliminar"/></svg></button>
+            </div></td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    // Filtro por pestañas usando los atributos data-rol y data-estado de cada fila
+    const tabs = document.querySelectorAll('[role="tab"]');
+    const filas = document.querySelectorAll('tbody tr');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.setAttribute('aria-selected', t === tab));
+        const f = tab.dataset.filtro;
+        filas.forEach(fila => {
+          const visible = f === 'todos' || fila.dataset.rol === f || fila.dataset.estado === f;
+          fila.hidden = !visible;
+        });
+      });
+    });
+  </script>
+    
+    </main>
+</body>
+</html>

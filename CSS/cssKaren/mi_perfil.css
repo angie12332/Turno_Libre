@@ -1,0 +1,622 @@
+/* ==========================================================
+   TURNO LIBRE · Pantalla "Mi Perfil"
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. VARIABLES
+   ---------------------------------------------------------- */
+:root {
+  --fondo-pagina: #0b1a28;
+  --fondo-menu: #123042;
+  --tarjeta: #ffffff;
+
+  --texto: #0f2233;
+  --texto-suave: #6b7f95;
+  --linea: #e6ebf1;
+
+  --turquesa: #3dd6c3;
+  --turquesa-oscuro: #0f2233;
+  --azul-claro: #4a9fd4;
+  --verde: #10b981;
+  --verde-fondo: #e8faf2;
+  --estrella: #f5b301;
+
+  --radio: 12px;
+  --espacio: 16px;
+}
+
+
+/* ----------------------------------------------------------
+   2. REINICIO BÁSICO + ESTRUCTURA DEL BODY
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo-pagina);
+
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 100px 1fr;
+  grid-template-areas:
+    "cabecera cabecera"
+    "menu     principal";
+  min-height: 100vh;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+
+/* ----------------------------------------------------------
+   3. BARRA SUPERIOR
+   "body > header" = solo el header que es hijo directo del
+   body (así no afecta a los otros header de la página).
+   ---------------------------------------------------------- */
+body > header {
+  grid-area: cabecera;
+  background-color: #070e16;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 24px;
+}
+
+body > header h2 {
+  font-size: 20px;
+  color: white;
+}
+
+body > header ul {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+body > header li {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #9bb3a6;
+}
+
+body > header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body > header a:hover {
+  color: white;
+}
+
+/* la opción en la que estás (Empleado, Empleador o Administrador) */
+body > header li.activo {
+  background: #1e3a5f;
+  color: #60a5fa;
+}
+
+
+/* ----------------------------------------------------------
+   4. MENÚ LATERAL
+   ---------------------------------------------------------- */
+body > aside {
+  grid-area: menu;
+  background-color: #1b3a4b;
+  position: relative;
+}
+
+/* parte de arriba: título y línea divisoria */
+.lateral_arriba {
+  padding: 24px;
+  border-bottom: 1px solid #23505d;
+}
+
+.lateral_arriba h1 {
+  font-size: 22px;
+  color: white;
+}
+
+.lateral_arriba p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #4ec3a6;
+}
+
+/* el menú */
+.menu {
+  padding: 24px 16px 0;
+}
+
+.menu h5 {
+  margin: 0 0 12px 8px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7f9bb0;
+}
+
+.menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
+  list-style: none;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  color: #b6c8d4;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+/* la página en la que estás */
+.menu a.activo {
+  background: #23505d;
+  color: #4ecdc4;
+}
+
+
+/* ----------------------------------------------------------
+   5. CONTENIDO PRINCIPAL
+   Fila 1: título + botón (ocupa las 2 columnas)
+   Fila 2: columna izquierda (angosta) y derecha (ancha)
+   ---------------------------------------------------------- */
+main {
+  grid-area: principal;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 24px;
+
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--espacio);
+  align-items: start;
+}
+
+.perfil-header {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espacio);
+  margin-bottom: 8px;
+}
+
+.perfil-header h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.perfil-header p {
+  font-size: 13px;
+  color: var(--azul-claro);
+}
+
+.columna-izquierda,
+.columna-derecha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio);
+}
+
+
+/* ----------------------------------------------------------
+   6. TARJETAS
+   ---------------------------------------------------------- */
+.perfil,
+.contacto,
+.estadisticas,
+.descripcion,
+.habilidades,
+.experiencia,
+.disponibilidad {
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  padding: 20px;
+}
+
+.contacto h2,
+.estadisticas h2,
+.descripcion h2,
+.habilidades h2,
+.experiencia h2,
+.disponibilidad h2 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+
+/* ----------------------------------------------------------
+   7. BOTONES
+   ---------------------------------------------------------- */
+.btn,
+.btn-secundario {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn {
+  background: var(--turquesa);
+  color: var(--turquesa-oscuro);
+  border: 1px solid var(--turquesa);
+}
+
+.btn-secundario {
+  background: #fff;
+  color: var(--texto);
+  border: 1px solid var(--linea);
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.btn:hover,
+.btn-secundario:hover {
+  opacity: 0.85;
+}
+
+.btn:focus-visible,
+.btn-secundario:focus-visible {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+
+/* ----------------------------------------------------------
+   8. TARJETA DE PERFIL
+   ---------------------------------------------------------- */
+.perfil {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.foto-perfil {
+  width: 80px;
+  height: 80px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e3f6e, var(--turquesa));
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foto-perfil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.nombre {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* Roles: Barista · Promotor */
+.roles {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.roles li + li::before {
+  content: "·";
+  margin: 0 6px;
+}
+
+/* Calificación: estrellas + nota + reseñas */
+.calificacion {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.estrellas {
+  color: var(--estrella);
+  letter-spacing: 1px;
+}
+
+.puntuacion {
+  font-size: 13px;
+}
+
+.resenas {
+  color: var(--texto-suave);
+}
+
+/* Insignia "Perfil verificado" */
+.etiqueta {
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  border: 1px solid #86e0b5;
+  background: var(--verde-fondo);
+  color: #0f9d6a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Barra de completitud */
+.completitud-perfil {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--linea);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.completitud-perfil label {
+  font-size: 11px;
+  color: var(--texto-suave);
+}
+
+.porcentaje_completitud {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+progress {
+  width: 100%;
+  height: 8px;
+  border: none;
+  border-radius: 999px;
+  overflow: hidden;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #eef1f4;
+}
+
+progress::-webkit-progress-bar {
+  background: #eef1f4;
+}
+
+progress::-webkit-progress-value {
+  background: var(--turquesa);
+  border-radius: 999px;
+}
+
+progress::-moz-progress-bar {
+  background: var(--turquesa);
+  border-radius: 999px;
+}
+
+
+/* ----------------------------------------------------------
+   9. CONTACTO Y ESTADÍSTICAS
+   ---------------------------------------------------------- */
+.contacto dt {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--azul-claro);
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.contacto dt:first-of-type {
+  margin-top: 0;
+}
+
+.contacto dd {
+  font-size: 12px;
+}
+
+.contacto a {
+  text-decoration: none;
+}
+
+.contacto a:hover {
+  text-decoration: underline;
+}
+
+.estadisticas dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.estadisticas dt,
+.estadisticas dd {
+  padding: 8px 0;
+  font-size: 12px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.estadisticas dt {
+  color: var(--texto-suave);
+}
+
+.estadisticas dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+.estadisticas dt:last-of-type,
+.estadisticas dd:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+
+/* ----------------------------------------------------------
+   10. SOBRE MÍ
+   ---------------------------------------------------------- */
+.descripcion p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+
+
+/* ----------------------------------------------------------
+   11. HABILIDADES
+   ---------------------------------------------------------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eef2f7;
+  font-size: 11px;
+}
+
+
+/* ----------------------------------------------------------
+   12. EXPERIENCIA LABORAL
+   ---------------------------------------------------------- */
+.experiencia ol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-left: 2px solid var(--linea);
+  padding-left: 12px;
+}
+
+.experiencia h3 {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.empresa {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+.periodo {
+  font-size: 10px;
+  color: #98a7b8;
+}
+
+.experiencia article > p:last-child {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+
+/* ----------------------------------------------------------
+   13. DISPONIBILIDAD
+   ---------------------------------------------------------- */
+.disponibilidad header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.disponibilidad h2 {
+  margin-bottom: 0;
+}
+
+.dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.dias li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dias li::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.dias abbr {
+  text-decoration: none;
+  cursor: default;
+}
+
+.available {
+  background: var(--verde-fondo);
+  color: var(--verde);
+}
+
+.unavailable {
+  background: #f1f3f6;
+  color: #b6bfca;
+}
+
+
+/* ----------------------------------------------------------
+   14. VERSIÓN PARA CELULAR (800px o menos)
+   ---------------------------------------------------------- */
+@media (max-width: 800px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 100px auto 1fr;
+    grid-template-areas:
+      "cabecera"
+      "menu"
+      "principal";
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    padding: 20px 16px;
+  }
+}
