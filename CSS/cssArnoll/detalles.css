@@ -1,0 +1,575 @@
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #17243d;
+    color: #303c50;
+}
+
+
+/* BARRA SUPERIOR */
+
+.barra-superior {
+    height: 65px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+}
+
+.logo {
+    color: #244b82;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo i {
+    margin-right: 7px;
+}
+
+.volver-inicio {
+    color: #326bb4;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.volver-inicio:hover {
+    color: #1d477d;
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+
+.contenedor-detalles {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(280px, 0.9fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.columna-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.columna-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+
+/* TARJETA PRINCIPAL */
+
+.tarjeta-principal {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ENCABEZADO DE LA VACANTE */
+
+.encabezado-vacante {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.logo-empresa {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+    background-color: #244d84;
+    color: #ffffff;
+    border-radius: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.informacion-encabezado h1 {
+    font-size: 29px;
+    color: #303b4d;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.informacion-encabezado p {
+    color: #858e9c;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+
+/* ETIQUETAS */
+
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 18px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.etiqueta.azul {
+    background-color: #e4efff;
+    color: #4778b8;
+}
+
+.etiqueta.verde {
+    background-color: #e3f4ed;
+    color: #399675;
+}
+
+.etiqueta.gris {
+    background-color: #edf0f4;
+    color: #69788e;
+}
+
+
+/* DATOS GENERALES */
+
+.datos-vacante {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0 30px;
+}
+
+.dato-vacante {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.dato-vacante > i {
+    color: #8193ac;
+    font-size: 22px;
+}
+
+.dato-vacante span {
+    display: block;
+    color: #9aa3b0;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.dato-vacante strong {
+    display: block;
+    color: #4b5669;
+    font-size: 14px;
+}
+
+
+/* BLOQUES DE INFORMACIÓN */
+
+.bloque-informacion {
+    margin-top: 25px;
+}
+
+.bloque-informacion h2 {
+    color: #38465c;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.bloque-informacion p {
+    color: #737f91;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+
+/* LISTAS */
+
+.lista-informacion {
+    list-style: none;
+    padding: 0;
+}
+
+.lista-informacion li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #758195;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 5px;
+}
+
+.lista-informacion li i {
+    color: #7da9a0;
+    font-size: 16px;
+    margin-top: 2px;
+}
+
+
+/* HORARIO */
+
+.horario {
+    padding-bottom: 5px;
+}
+
+.horario p {
+    margin-bottom: 0;
+}
+
+
+/* TARJETA SOBRE LA EMPRESA */
+
+.tarjeta-empresa {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-empresa h2 {
+    color: #39465a;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.empresa-presentacion {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.logo-pequeno {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    font-size: 23px;
+    border-radius: 13px;
+}
+
+.empresa-presentacion h3 {
+    color: #4c596c;
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.calificacion {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.calificacion span {
+    color: #e5b13c;
+    letter-spacing: 1px;
+}
+
+.calificacion strong {
+    color: #69778c;
+    font-size: 12px;
+}
+
+.calificacion small {
+    color: #9ba4b1;
+    font-size: 11px;
+}
+
+.tarjeta-empresa > p {
+    color: #7b8798;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* TARJETA DE PLAZAS */
+
+.tarjeta-plazas {
+    background-color: #ffffff;
+    padding: 25px 22px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-plazas h2 {
+    color: #35445a;
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+
+.texto-plazas {
+    color: #939cab;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.fecha-cierre {
+    color: #8793a4;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+
+/* BOTÓN POSTULAR */
+
+.boton-postular {
+    display: block;
+    width: 100%;
+    background-color: #38a6bd;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.boton-postular i {
+    margin-right: 6px;
+}
+
+.boton-postular:hover {
+    background-color: #25899f;
+    color: white;
+}
+
+
+/* ACCIONES LATERALES */
+
+.accion-lateral {
+    display: block;
+    color: #788597;
+    text-decoration: none;
+    padding: 12px 5px;
+    font-size: 14px;
+}
+
+.accion-lateral i {
+    margin-right: 8px;
+}
+
+.accion-lateral:hover {
+    color: #326bb4;
+}
+
+
+/* TARJETA DE COMPATIBILIDAD */
+
+.tarjeta-compatibilidad {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 23px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-compatibilidad h3 {
+    color: #48566a;
+    font-size: 17px;
+    margin-bottom: 22px;
+}
+
+.barra-compatibilidad {
+    margin-bottom: 18px;
+}
+
+.texto-compatibilidad {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+}
+
+.texto-compatibilidad span {
+    color: #8a96a6;
+    font-size: 12px;
+}
+
+.texto-compatibilidad strong {
+    color: #7c8798;
+    font-size: 12px;
+}
+
+
+/* BARRAS DE PROGRESO */
+
+.progreso {
+    width: 100%;
+    height: 6px;
+    background-color: #e9edf2;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progreso-azul,
+.progreso-naranja {
+    height: 100%;
+    border-radius: 10px;
+}
+
+.progreso-azul {
+    background-color: #48a9bd;
+}
+
+.progreso-naranja {
+    background-color: #d9a45d;
+}
+
+.habilidades {
+    width: 80%;
+}
+
+.disponibilidad {
+    width: 90%;
+}
+
+.experiencia {
+    width: 70%;
+}
+
+.mensaje-compatibilidad {
+    color: #9aa3b0;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+    margin-top: 25px;
+}
+
+
+/* PIE DE PÁGINA */
+
+.pie-pagina {
+    background-color: #111b30;
+    color: #b8c5d8;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .contenedor-detalles {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 750px;
+    }
+
+    .columna-lateral {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    .barra-superior {
+        padding: 0 15px;
+        height: 60px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .volver-inicio {
+        font-size: 12px;
+    }
+
+    .contenedor-detalles {
+        margin: 20px auto;
+        padding: 0 12px;
+        gap: 15px;
+    }
+
+    .tarjeta-principal {
+        padding: 20px 16px;
+    }
+
+    .encabezado-vacante {
+        gap: 12px;
+    }
+
+    .logo-empresa {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        font-size: 27px;
+    }
+
+    .informacion-encabezado h1 {
+        font-size: 23px;
+    }
+
+    .informacion-encabezado p {
+        font-size: 14px;
+    }
+
+    .datos-vacante {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dato-vacante {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .dato-vacante > i {
+        width: 30px;
+    }
+
+    .bloque-informacion h2 {
+        font-size: 17px;
+    }
+
+    .bloque-informacion p,
+    .lista-informacion li {
+        font-size: 13px;
+    }
+
+    .columna-lateral {
+        display: flex;
+    }
+
+    .tarjeta-empresa,
+    .tarjeta-compatibilidad,
+    .tarjeta-plazas {
+        padding: 20px;
+    }
+
+}
