@@ -1,0 +1,35 @@
+/* =========================================================
+   TurnoLibre 2.0 - Estilos Gestión de Vacantes
+   Ubicación: CSS/cssVale/gestion_vacantes.css
+   ========================================================= */
+
+.vacante-title {
+  font-weight: 600;
+  color: #0F172A;
+  font-size: 13.5px;
+}
+
+.vacante-horario-sub {
+  font-size: 11.5px;
+  color: #0D9488;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.postulantes-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #F1F5F9;
+  color: #1E293B;
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.date-text {
+  font-size: 12.5px;
+  color: #475569;
+  white-space: nowrap;
+}

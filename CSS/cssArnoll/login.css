@@ -1,0 +1,182 @@
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fondo de la página */
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Contenedor principal */
+.contenedor-login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        120deg,
+        #acd5f5,
+        #a4efd1
+    );
+
+    padding: 20px;
+}
+
+/* Tarjeta blanca */
+.tarjeta-login {
+    background-color: white;
+    width: 100%;
+    max-width: 345px;
+    padding: 34px;
+    border-radius: 17px;
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 17px;
+
+    color: #102d3a;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.logo-icono {
+    width: 25px;
+    height: 25px;
+    background-color: #102d3a;
+    color: white;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Título */
+.tarjeta-login h2 {
+    text-align: center;
+    color: #142f3b;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Subtítulo */
+.subtitulo {
+    text-align: center;
+    color: #8296a3;
+    font-size: 10px;
+    margin-bottom: 24px;
+}
+
+/* Etiquetas */
+.form-label {
+    color: #344b58;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+/* Contenedor de los iconos e inputs */
+.input-icono {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Iconos dentro de los campos */
+.input-icono > i {
+    position: absolute;
+    left: 11px;
+    color: #78909c;
+    z-index: 2;
+    font-size: 14px;
+}
+
+/* Campos de texto */
+.input-icono .form-control {
+    background-color: #f2f4f7;
+    border: 1px solid #e3e8ed;
+    border-radius: 7px;
+
+    height: 34px;
+    padding-left: 32px;
+    padding-right: 35px;
+
+    font-size: 11px;
+    color: #344b58;
+}
+
+.input-icono .form-control:focus {
+    background-color: #f2f4f7;
+    border-color: #8dbbdc;
+    box-shadow: 0 0 0 2px rgba(141, 187, 220, 0.15);
+}
+
+/* Enlace de recuperar contraseña */
+.enlace {
+    color: #7bb4e5;
+    font-size: 9px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Botón de iniciar sesión */
+.btn-ingresar {
+    background-color: #102d3a;
+    border-color: #102d3a;
+    border-radius: 7px;
+
+    height: 35px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.btn-ingresar:hover {
+    background-color: #1c4353;
+    border-color: #1c4353;
+}
+
+/* Botón para mostrar contraseña */
+.ver-contrasena {
+    position: absolute;
+    right: 10px;
+    border: none;
+    background: transparent;
+    color: #78909c;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Registro */
+.registro {
+    text-align: center;
+    color: #8296a3;
+    font-size: 10px;
+    margin-top: 25px;
+    margin-bottom: 0;
+}
+
+.registro a {
+    color: #7bb4e5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 400px) {
+    .tarjeta-login {
+        padding: 27px 23px;
+    }
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de Usuario - TurnoLibre 2.0</title>
+  <link rel="stylesheet" href="../../CSS/cssVale/global_vale.css">
+  <link rel="stylesheet" href="../../CSS/cssVale/detalle_usuario.css">
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="detalle_usuario.html" class="brand-mini">
+        <span class="brand-logo-box">TL</span>
+        <span>Turno Libre</span>
+      </a>
+      <div class="role-switch">
+        <span>Empleado</span>
+        <span>Empleador</span>
+        <span class="role-pill-active">Administrador</span>
+        <span class="breadcrumb-sep">&gt;</span>
+        <span class="breadcrumb-current">Detalle de Usuario</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="moderacion_pendiente.html" class="screens-shortcut">Módulo Valentina · TurnoLibre 2.0</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Barra Lateral Izquierda -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div class="sidebar-title">Turno Libre</div>
+          <div class="sidebar-subtitle">Panel Administrador</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Usuarios</div>
+          <a href="detalle_usuario.html" class="nav-link active">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Detalle de Usuario</span>
+          </a>
+          <a href="cuenta_eliminada.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+            <span>Cuenta Eliminada</span>
+          </a>
+
+          <div class="nav-section-label">Empleadores</div>
+          <a href="gestion_empleadores.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/><path d="M3 15h6"/></svg>
+            <span>Gestión de Empleadores</span>
+          </a>
+
+          <div class="nav-section-label">Vacantes</div>
+          <a href="gestion_vacantes.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Gestión de Vacantes</span>
+          </a>
+
+          <div class="nav-section-label">Moderación</div>
+          <a href="moderacion_pendiente.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Pendientes</span>
+            <span class="nav-badge">4</span>
+          </a>
+          <a href="moderacion_todos.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Todos los Reportes</span>
+          </a>
+          <a href="ver_contenido.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Ver Contenido</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="admin-avatar">AS</div>
+        <div>
+          <div class="admin-info-name">Admin Sistema</div>
+          <div class="admin-info-role">Superadministrador</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+      
+      <div class="detail-top-bar">
+        <a href="gestion_empleadores.html" class="back-link">&lt; Volver</a>
+        <div class="profile-selector-bar">
+          <a href="detalle_usuario.html" class="profile-chip active">Trabajador: Ana Martínez (#TRB-104)</a>
+          <a href="gestion_empleadores.html" class="profile-chip">Empleador: Café del Centro (#EMP-012)</a>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <!-- Columna Izquierda -->
+        <div class="detail-left-col">
+          <div class="white-card profile-summary-card">
+            <div class="profile-avatar-lg">AM</div>
+            <div class="profile-name">Ana Martínez</div>
+            <span class="pill pill-teal">Trabajador</span>
+            <div class="profile-rating-row">
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="rating-num">4.9</span>
+            </div>
+            <span class="pill pill-green">Activa</span>
+          </div>
+
+          <div class="white-card admin-actions-card">
+            <h3 class="card-section-title">Acciones administrativas</h3>
+            <div class="action-btn-stack">
+              <a href="#datos-personales" class="btn-outline-action">Editar datos</a>
+              <a href="#historial-actividad" class="btn-outline-action">Enviar mensaje</a>
+              <a href="moderacion_pendiente.html" class="btn-outline-action warn">Suspender cuenta</a>
+              <a href="cuenta_eliminada.html" class="btn-outline-action danger">Eliminar cuenta</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha -->
+        <div class="detail-right-col">
+          <div id="datos-personales" class="white-card info-card-padded">
+            <h3 class="card-section-title">Datos personales (Modelo TurnoLibre 2.0)</h3>
+            <div class="personal-data-grid">
+              <div>
+                <div class="data-field-label">Cédula / trabajador_id</div>
+                <div class="data-field-value">1.023.456.789 (ID: 104)</div>
+              </div>
+              <div>
+                <div class="data-field-label">Teléfono</div>
+                <div class="data-field-value">+57 312 458 9021</div>
+              </div>
+              <div>
+                <div class="data-field-label">Email</div>
+                <div class="data-field-value">ana.martinez@email.com</div>
+              </div>
+              <div>
+                <div class="data-field-label">Localidad (Tabla Localidades)</div>
+                <div class="data-field-value">Chapinero, Bogotá D.C.</div>
+              </div>
+              <div>
+                <div class="data-field-label">Fecha registro</div>
+                <div class="data-field-value">12 mar 2026</div>
+              </div>
+              <div>
+                <div class="data-field-label">Último acceso</div>
+                <div class="data-field-value">Hoy, 09:42</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="white-card info-card-padded">
+            <h3 class="card-section-title">Estadísticas de actividad</h3>
+            <div class="mini-stats-grid">
+              <div class="mini-stat-box">
+                <div class="mini-stat-val">47</div>
+                <div class="mini-stat-lbl">Turnos totales</div>
+              </div>
+              <div class="mini-stat-box">
+                <div class="mini-stat-val">23</div>
+                <div class="mini-stat-lbl">Postulaciones</div>
+              </div>
+              <div class="mini-stat-box">
+                <div class="mini-stat-val">100%</div>
+                <div class="mini-stat-lbl">Tasa asistencia</div>
+              </div>
+              <div class="mini-stat-box">
+                <div class="mini-stat-val">$3.4M</div>
+                <div class="mini-stat-lbl">Ingresos COP</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="historial-actividad" class="white-card info-card-padded">
+            <h3 class="card-section-title">Historial de actividad y Calificaciones</h3>
+            <ul class="activity-list">
+              <li class="activity-item">
+                <span class="activity-left"><span class="activity-dot"></span> Completó turno en Café del Centro (Calificación: 5.0)</span>
+                <span class="activity-time">Hoy, 12:00</span>
+              </li>
+              <li class="activity-item">
+                <span class="activity-left"><span class="activity-dot"></span> Confirmó horario en vacantes_horarios (#HOR-208)</span>
+                <span class="activity-time">Hoy, 09:15</span>
+              </li>
+              <li class="activity-item">
+                <span class="activity-left"><span class="activity-dot muted"></span> Postulación registrada en vacante_postulante (Barista)</span>
+                <span class="activity-time">Ayer, 14:30</span>
+              </li>
+              <li class="activity-item">
+                <span class="activity-left"><span class="activity-dot muted"></span> Calificación recibida de Hotel Palace (valoracion: 4.8)</span>
+                <span class="activity-time">Hace 2 días</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

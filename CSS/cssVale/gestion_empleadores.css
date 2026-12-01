@@ -1,0 +1,46 @@
+/* =========================================================
+   TurnoLibre 2.0 - Estilos Gestión de Empleadores
+   Ubicación: CSS/cssVale/gestion_empleadores.css
+   ========================================================= */
+
+.company-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.company-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #1B4D5C;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.company-name {
+  font-weight: 600;
+  color: #0F172A;
+  font-size: 13.5px;
+}
+
+.company-sub {
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+.nit-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  color: #475569;
+}
+
+.num-bold {
+  font-weight: 600;
+  color: #0F172A;
+}
