@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moderación - Todos - TurnoLibre 2.0</title>
+  <link rel="stylesheet" href="../../CSS/cssVale/global_vale.css">
+  <link rel="stylesheet" href="../../CSS/cssVale/moderacion.css">
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="detalle_usuario.html" class="brand-mini">
+        <span class="brand-logo-box">TL</span>
+        <span>Turno Libre</span>
+      </a>
+      <div class="role-switch">
+        <span>Empleado</span>
+        <span>Empleador</span>
+        <span class="role-pill-active">Administrador</span>
+        <span class="breadcrumb-sep">&gt;</span>
+        <span class="breadcrumb-current">Moderación · Todos</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="moderacion_pendiente.html" class="screens-shortcut">Módulo Valentina · TurnoLibre 2.0</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Barra Lateral Izquierda -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div class="sidebar-title">Turno Libre</div>
+          <div class="sidebar-subtitle">Panel Administrador</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Usuarios</div>
+          <a href="detalle_usuario.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Detalle de Usuario</span>
+          </a>
+          <a href="cuenta_eliminada.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+            <span>Cuenta Eliminada</span>
+          </a>
+
+          <div class="nav-section-label">Empleadores</div>
+          <a href="gestion_empleadores.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/><path d="M3 15h6"/></svg>
+            <span>Gestión de Empleadores</span>
+          </a>
+
+          <div class="nav-section-label">Vacantes</div>
+          <a href="gestion_vacantes.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Gestión de Vacantes</span>
+          </a>
+
+          <div class="nav-section-label">Moderación</div>
+          <a href="moderacion_pendiente.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Pendientes</span>
+            <span class="nav-badge">4</span>
+          </a>
+          <a href="moderacion_todos.html" class="nav-link active">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Todos los Reportes</span>
+          </a>
+          <a href="ver_contenido.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Ver Contenido</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="admin-avatar">AS</div>
+        <div>
+          <div class="admin-info-name">Admin Sistema</div>
+          <div class="admin-info-role">Superadministrador</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+      
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Moderación de Contenido — Todos</h1>
+          <p class="page-subtitle">Historial completo de reportes pendientes y resueltos en TurnoLibre 2.0</p>
+        </div>
+        <span class="pending-counter-pill">7 reportes totales</span>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value">4</div>
+          <div class="kpi-label">Reportes pendientes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <span class="kpi-trend">+8</span>
+          </div>
+          <div class="kpi-value">23</div>
+          <div class="kpi-label">Resueltos esta semana</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value">7</div>
+          <div class="kpi-label">Vacantes eliminadas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value">3</div>
+          <div class="kpi-label">Cuentas suspendidas</div>
+        </div>
+      </div>
+
+      <div class="filter-tabs">
+        <a href="moderacion_pendiente.html" class="filter-tab">Pendientes (4)</a>
+        <a href="moderacion_todos.html" class="filter-tab active">Todos (7)</a>
+      </div>
+
+      <div class="white-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID Reporte</th>
+                <th>Contenido Reportado</th>
+                <th>Entidad / Localidad</th>
+                <th>Motivo</th>
+                <th>Prioridad</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-bold">#REP-107</td>
+                <td>Descripción de vacante</td>
+                <td>Food Corp Ltda. · Kennedy</td>
+                <td>Contenido engañoso</td>
+                <td><span class="pill pill-red">Alta</span></td>
+                <td><span class="pill pill-amber">Pendiente</span></td>
+                <td><a href="ver_contenido.html" class="mod-btn primary-inspect">Ver contenido</a></td>
+              </tr>
+              <tr>
+                <td class="num-bold">#REP-106</td>
+                <td>Comentario en calificación (#94)</td>
+                <td>Trabajador #104 · Chapinero</td>
+                <td>Lenguaje inapropiado</td>
+                <td><span class="pill pill-amber">Media</span></td>
+                <td><span class="pill pill-amber">Pendiente</span></td>
+                <td><a href="ver_contenido.html" class="mod-btn primary-inspect">Ver contenido</a></td>
+              </tr>
+              <tr>
+                <td class="num-bold">#REP-105</td>
+                <td>Perfil de empresa sospechoso</td>
+                <td>Empresa Rápida S.A.S. · Suba</td>
+                <td>Posible fraude NIT</td>
+                <td><span class="pill pill-red">Alta</span></td>
+                <td><span class="pill pill-amber">Pendiente</span></td>
+                <td><a href="ver_contenido.html" class="mod-btn primary-inspect">Ver contenido</a></td>
+              </tr>
+              <tr>
+                <td class="num-bold">#REP-104</td>
+                <td>Imagen de perfil</td>
+                <td>Carlos Rodríguez · Usaquén</td>
+                <td>Foto no válida</td>
+                <td><span class="pill pill-blue">Baja</span></td>
+                <td><span class="pill pill-amber">Pendiente</span></td>
+                <td><a href="ver_contenido.html" class="mod-btn primary-inspect">Ver contenido</a></td>
+              </tr>
+              <tr>
+                <td class="num-bold">#REP-103</td>
+                <td>Horario duplicado en vacante</td>
+                <td>LogiRápid S.A.S. · Fontibón</td>
+                <td>Turno inconsistente</td>
+                <td><span class="pill pill-blue">Baja</span></td>
+                <td><span class="pill pill-green">Resuelto</span></td>
+                <td><a href="ver_contenido.html" class="mod-btn">Ver contenido</a></td>
+              </tr>
+              <tr>
+                <td class="num-bold">#REP-102</td>
+                <td>Oferta sin remuneración clara</td>
+                <td>Comercializadora Sur · Kennedy</td>
+                <td>Incumple términos</td>
+                <td><span class="pill pill-red">Alta</span></td>
+                <td><span class="pill pill-red">Eliminado</span></td>
+                <td><a href="ver_contenido.html" class="mod-btn">Ver contenido</a></td>
+              </tr>
+              <tr>
+                <td class="num-bold">#REP-101</td>
+                <td>Calificación duplicada (#81)</td>
+                <td>Hotel Palace · Usaquén</td>
+                <td>Reporte sin sustento</td>
+                <td><span class="pill pill-blue">Baja</span></td>
+                <td><span class="pill pill-gray">Desestimado</span></td>
+                <td><a href="ver_contenido.html" class="mod-btn">Ver contenido</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

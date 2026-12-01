@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Vacantes - TurnoLibre 2.0</title>
+  <link rel="stylesheet" href="../../CSS/cssVale/global_vale.css">
+  <link rel="stylesheet" href="../../CSS/cssVale/gestion_vacantes.css">
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="detalle_usuario.html" class="brand-mini">
+        <span class="brand-logo-box">TL</span>
+        <span>Turno Libre</span>
+      </a>
+      <div class="role-switch">
+        <span>Empleado</span>
+        <span>Empleador</span>
+        <span class="role-pill-active">Administrador</span>
+        <span class="breadcrumb-sep">&gt;</span>
+        <span class="breadcrumb-current">Gestión de Vacantes</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="moderacion_pendiente.html" class="screens-shortcut">Módulo Valentina · TurnoLibre 2.0</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Barra Lateral Izquierda -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div class="sidebar-title">Turno Libre</div>
+          <div class="sidebar-subtitle">Panel Administrador</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Usuarios</div>
+          <a href="detalle_usuario.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Detalle de Usuario</span>
+          </a>
+          <a href="cuenta_eliminada.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+            <span>Cuenta Eliminada</span>
+          </a>
+
+          <div class="nav-section-label">Empleadores</div>
+          <a href="gestion_empleadores.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/><path d="M3 15h6"/></svg>
+            <span>Gestión de Empleadores</span>
+          </a>
+
+          <div class="nav-section-label">Vacantes</div>
+          <a href="gestion_vacantes.html" class="nav-link active">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Gestión de Vacantes</span>
+          </a>
+
+          <div class="nav-section-label">Moderación</div>
+          <a href="moderacion_pendiente.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Pendientes</span>
+            <span class="nav-badge">4</span>
+          </a>
+          <a href="moderacion_todos.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Todos los Reportes</span>
+          </a>
+          <a href="ver_contenido.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Ver Contenido</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="admin-avatar">AS</div>
+        <div>
+          <div class="admin-info-name">Admin Sistema</div>
+          <div class="admin-info-role">Superadministrador</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+      
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Gestión de Vacantes</h1>
+          <p class="page-subtitle">Supervisión y moderación de ofertas laborales, localidades y horarios</p>
+        </div>
+        <div class="search-box-dark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Buscar vacante o empresa...">
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+            <span class="kpi-trend">+12%</span>
+          </div>
+          <div class="kpi-value">247</div>
+          <div class="kpi-label">Total vacantes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value">189</div>
+          <div class="kpi-label">Activas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value">31</div>
+          <div class="kpi-label">Pendientes aprobación</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value">27</div>
+          <div class="kpi-label">Rechazadas</div>
+        </div>
+      </div>
+
+      <div class="filter-tabs">
+        <a href="gestion_vacantes.html" class="filter-tab active">Todas (6)</a>
+        <a href="gestion_vacantes.html" class="filter-tab">Activas (2)</a>
+        <a href="gestion_vacantes.html" class="filter-tab">Pendientes (2)</a>
+        <a href="gestion_vacantes.html" class="filter-tab">Cerradas (1)</a>
+        <a href="gestion_vacantes.html" class="filter-tab">Rechazadas (1)</a>
+      </div>
+
+      <div class="white-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Vacante / Horario</th>
+                <th>Empresa</th>
+                <th>Localidad</th>
+                <th>Rubro</th>
+                <th>Postulantes</th>
+                <th>Publicada</th>
+                <th>Cierre</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="vacante-title">Barista</div>
+                  <div class="vacante-horario-sub">Turno Mañana · 07:00 - 15:00</div>
+                </td>
+                <td>Café del Centro</td>
+                <td>Chapinero</td>
+                <td><span class="pill pill-blue">Gastronomía</span></td>
+                <td><span class="postulantes-badge">14</span></td>
+                <td class="date-text">28 oct 2026</td>
+                <td class="date-text">15 nov 2026</td>
+                <td><span class="pill pill-green">Activa</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="detalle_usuario.html" class="icon-btn" title="Ver postulantes">&#128065;</a>
+                    <a href="ver_contenido.html" class="icon-btn" title="Inspeccionar">&#128269;</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vacante-title">Guardia Nocturno</div>
+                  <div class="vacante-horario-sub">Turno Noche · 22:00 - 06:00</div>
+                </td>
+                <td>SecuriMax Ltda.</td>
+                <td>Kennedy</td>
+                <td><span class="pill pill-blue">Seguridad</span></td>
+                <td><span class="postulantes-badge">8</span></td>
+                <td class="date-text">28 oct 2026</td>
+                <td class="date-text">05 nov 2026</td>
+                <td><span class="pill pill-amber">Pendiente aprobación</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="ver_contenido.html" class="icon-btn" title="Revisar">&#128065;</a>
+                    <a href="gestion_vacantes.html" class="icon-btn approve" title="Aprobar">&#10003;</a>
+                    <a href="gestion_vacantes.html" class="icon-btn reject" title="Rechazar">&#10005;</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vacante-title">Recepcionista</div>
+                  <div class="vacante-horario-sub">Turno Tarde · 14:00 - 22:00</div>
+                </td>
+                <td>Hotel Palace Bogotá</td>
+                <td>Usaquén</td>
+                <td><span class="pill pill-blue">Hotelería</span></td>
+                <td><span class="postulantes-badge">22</span></td>
+                <td class="date-text">25 oct 2026</td>
+                <td class="date-text">10 nov 2026</td>
+                <td><span class="pill pill-green">Activa</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="detalle_usuario.html" class="icon-btn" title="Ver postulantes">&#128065;</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vacante-title">Promotor/a de Eventos</div>
+                  <div class="vacante-horario-sub">Fin de Semana · 10:00 - 19:00</div>
+                </td>
+                <td>Eventos Bogotá S.A.S.</td>
+                <td>Suba</td>
+                <td><span class="pill pill-blue">Eventos</span></td>
+                <td><span class="postulantes-badge">31</span></td>
+                <td class="date-text">15 oct 2026</td>
+                <td class="date-text">01 nov 2026</td>
+                <td><span class="pill pill-gray">Cerrada</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="detalle_usuario.html" class="icon-btn" title="Ver historial">&#128065;</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vacante-title">Auxiliar de Bodega</div>
+                  <div class="vacante-horario-sub">Turno Completo · 08:00 - 17:00</div>
+                </td>
+                <td>LogiRápid S.A.S.</td>
+                <td>Fontibón</td>
+                <td><span class="pill pill-blue">Logística</span></td>
+                <td><span class="postulantes-badge">7</span></td>
+                <td class="date-text">20 oct 2026</td>
+                <td class="date-text">30 oct 2026</td>
+                <td><span class="pill pill-red">Rechazada</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="ver_contenido.html" class="icon-btn" title="Ver motivo">&#128065;</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vacante-title">Cajero/a Punto de Venta</div>
+                  <div class="vacante-horario-sub">Turno Mixto · 11:00 - 20:00</div>
+                </td>
+                <td>Food Corp Ltda.</td>
+                <td>Kennedy</td>
+                <td><span class="pill pill-blue">Gastronomía</span></td>
+                <td><span class="postulantes-badge">0</span></td>
+                <td class="date-text">28 oct 2026</td>
+                <td class="date-text">15 nov 2026</td>
+                <td><span class="pill pill-amber">Pendiente aprobación</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="ver_contenido.html" class="icon-btn" title="Revisar">&#128065;</a>
+                    <a href="gestion_vacantes.html" class="icon-btn approve" title="Aprobar">&#10003;</a>
+                    <a href="gestion_vacantes.html" class="icon-btn reject" title="Rechazar">&#10005;</a>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

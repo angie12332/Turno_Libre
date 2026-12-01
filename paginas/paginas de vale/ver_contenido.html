@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ver Contenido Reportado - TurnoLibre 2.0</title>
+  <link rel="stylesheet" href="../../CSS/cssVale/global_vale.css">
+  <link rel="stylesheet" href="../../CSS/cssVale/moderacion.css">
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="detalle_usuario.html" class="brand-mini">
+        <span class="brand-logo-box">TL</span>
+        <span>Turno Libre</span>
+      </a>
+      <div class="role-switch">
+        <span>Empleado</span>
+        <span>Empleador</span>
+        <span class="role-pill-active">Administrador</span>
+        <span class="breadcrumb-sep">&gt;</span>
+        <span class="breadcrumb-current">Moderación · Ver Contenido</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="moderacion_pendiente.html" class="screens-shortcut">Módulo Valentina · TurnoLibre 2.0</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Barra Lateral Izquierda -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div class="sidebar-title">Turno Libre</div>
+          <div class="sidebar-subtitle">Panel Administrador</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Usuarios</div>
+          <a href="detalle_usuario.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Detalle de Usuario</span>
+          </a>
+          <a href="cuenta_eliminada.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+            <span>Cuenta Eliminada</span>
+          </a>
+
+          <div class="nav-section-label">Empleadores</div>
+          <a href="gestion_empleadores.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/><path d="M3 15h6"/></svg>
+            <span>Gestión de Empleadores</span>
+          </a>
+
+          <div class="nav-section-label">Vacantes</div>
+          <a href="gestion_vacantes.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Gestión de Vacantes</span>
+          </a>
+
+          <div class="nav-section-label">Moderación</div>
+          <a href="moderacion_pendiente.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Pendientes</span>
+            <span class="nav-badge">4</span>
+          </a>
+          <a href="moderacion_todos.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Todos los Reportes</span>
+          </a>
+          <a href="ver_contenido.html" class="nav-link active">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Ver Contenido</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="admin-avatar">AS</div>
+        <div>
+          <div class="admin-info-name">Admin Sistema</div>
+          <div class="admin-info-role">Superadministrador</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+      
+      <a href="moderacion_pendiente.html" class="back-link">&lt; Volver a Moderación</a>
+
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Inspección de Contenido Reportado</h1>
+          <p class="page-subtitle">Reporte #REP-107 · Revisión detallada antes de ejecutar acción administrativa</p>
+        </div>
+        <span class="pill pill-red">Prioridad Alta · Pendiente</span>
+      </div>
+
+      <div class="inspect-grid">
+        <!-- Columna Principal -->
+        <div class="white-card inspect-box">
+          <h3 class="card-section-title">Contenido bajo revisión: Descripción de vacante</h3>
+          <div class="personal-data-grid">
+            <div>
+              <div class="data-field-label">Empresa responsable</div>
+              <div class="data-field-value">Food Corp Ltda. (empresa_id: 31)</div>
+            </div>
+            <div>
+              <div class="data-field-label">NIT / Localidad</div>
+              <div class="data-field-value">900.456.789-1 · Kennedy, Bogotá</div>
+            </div>
+            <div>
+              <div class="data-field-label">Tabla relacional afectada</div>
+              <div class="data-field-value">vacantes &amp; vacantes_horarios</div>
+            </div>
+            <div>
+              <div class="data-field-label">Rating promedio (calificaciones)</div>
+              <div class="data-field-value">4.3 / 5.0 (18 evaluaciones)</div>
+            </div>
+          </div>
+
+          <div class="flagged-content-preview">
+            <div class="flagged-label">Extracto marcado como contenido engañoso</div>
+            <p class="flagged-text">
+              &ldquo;Se solicita personal urgente para turno de fin de semana en Kennedy. Pago de $180.000 por turno de 4 horas, pero se exige depósito previo de $45.000 por concepto de uniforme y carné de manipulación antes de iniciar.&rdquo;
+            </p>
+          </div>
+
+          <h4 class="card-section-title">Motivo y evidencia del denunciante</h4>
+          <p style="font-size: 13.5px; color: #475569; line-height: 1.6;">
+            El trabajador <strong>Juan García (trabajador_id: 109)</strong> reportó que la oferta solicita cobros previos a los postulantes, lo cual infringe las normas de contratación de <strong>TurnoLibre 2.0</strong>.
+          </p>
+        </div>
+
+        <!-- Columna Derecha: Metadata y Acciones -->
+        <div class="white-card inspect-box">
+          <h3 class="card-section-title">Metadata del reporte</h3>
+          <div class="meta-list">
+            <div class="meta-item">
+              <div class="data-field-label">ID Reporte</div>
+              <div class="data-field-value">#REP-107</div>
+            </div>
+            <div class="meta-item">
+              <div class="data-field-label">Reportado por</div>
+              <div class="data-field-value">Juan García (Trabajador)</div>
+            </div>
+            <div class="meta-item">
+              <div class="data-field-label">Fecha de reporte</div>
+              <div class="data-field-value">Hoy, 10:15</div>
+            </div>
+            <div class="meta-item">
+              <div class="data-field-label">Estado</div>
+              <div class="data-field-value"><span class="pill pill-amber">Pendiente de resolución</span></div>
+            </div>
+          </div>
+
+          <h3 class="card-section-title">Decisión de moderación</h3>
+          <div class="action-btn-stack">
+            <a href="moderacion_todos.html" class="btn-outline-action">Desestimar reporte</a>
+            <a href="moderacion_todos.html" class="btn-outline-action warn">Enviar advertencia al empleador</a>
+            <a href="moderacion_todos.html" class="btn-outline-action danger">Eliminar vacante reportada</a>
+            <a href="cuenta_eliminada.html" class="btn-outline-action danger">Suspender cuenta empleador</a>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>
