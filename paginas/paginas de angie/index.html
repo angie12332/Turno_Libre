@@ -1,187 +1,233 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>wwww.turno ibre</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turno Libre · Empleo temporal y flexible</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/cssAngie/index.css">
+
 </head>
 <body>
-<header>
-    <section>
-        <article>
-             <img src="" alt="logo">
-        </article>
 
-        <article>
-            <ul>
-            <li> <a href="">Inicio</a></li>
-            <li> <a href="">vacantes</a></li>
-            <li> <a href="">Como Funciona</a></li>
-            </ul>
-        </article>
-        <article>
-            <button>
-                <a href="">Iniciar Sesión</a>
-            </button>
-            <button>
-                <a href="">Registrarse</a>
-            </button>
-        </article>
-    </section>
-    <section>
-        <article>
-            <h4>
-                EMPLEO TEMPORAL Y FLEXIBLE
-            </h4>
-            <h2>
-                Conectamos talento con oportunidades flexibles
-            </h2>
-            <P>
-                Encuentra trabajos temporales adaptados a tu vida, o contrata personal calificado para tus turnos de forma rápida y sin papeleo.
-            </P>
-        </article>
-        <article>
-            <button>
-                <a href="">Explorar Vacantes</a>
-            </button>
-        </article>
-        <article>
-            <img src="" alt="imagen ">
-        </article>
-     </section>
-   <section class="como-funciona">
+<header class="header">
   <div class="contenedor">
-    <p class="etiqueta etiqueta--centro">Proceso simple</p>
-    <h2 class="titulo titulo--centro">¿Cómo funciona la plataforma?</h2>
-
-    <div class="pasos">
-      <article class="paso">
-        <div class="paso__cabecera">
-          <span class="icono icono--azul">👤</span>
-          <span class="paso__numero">01</span>
-        </div>
-        <h3>Crea tu perfil</h3>
-        <p>Regístrate en minutos como trabajador o empresa de forma gratuita y personalizada.</p>
-      </article>
-
-      <article class="paso">
-        <div class="paso__cabecera">
-          <span class="icono icono--verde">💼</span>
-          <span class="paso__numero">02</span>
-        </div>
-        <h3>Explora vacantes</h3>
-        <p>Filtra cientos de ofertas de trabajo temporal por categoría, ubicación y pago por hora.</p>
-      </article>
-
-      <article class="paso">
-        <div class="paso__cabecera">
-          <span class="icono icono--celeste">📅</span>
-          <span class="paso__numero">03</span>
-        </div>
-        <h3>Aplica y trabaja</h3>
-        <p>Postula al instante, coordina directamente con las empresas y recibe tus pagos de forma segura.</p>
-      </article>
-    </div>
+    <a href="#inicio" class="marca"><span class="logo">Turno<br>Libre</span></a>
+    <nav class="menu" id="menu">
+      <a href="#inicio" class="activo">Inicio</a>
+      <a href="#vacantes">Vacantes</a>
+      <a href="#como-funciona">Cómo funciona</a>
+    </nav>
+    <div class="acciones" id="acciones"></div>
+    <button class="hamburguesa" id="hamburguesa" aria-label="Menú">☰</button>
   </div>
-</section>
+</header>
 
-<!-- ===== ÚLTIMAS VACANTES ===== -->
-<section class="vacantes">
-  <div class="contenedor">
-    <div class="vacantes__encabezado">
+<main>
+  <section class="hero" id="inicio">
+    <div class="contenedor">
       <div>
-        <p class="etiqueta">Oportunidades activas</p>
-        <h2 class="titulo">Últimas vacantes publicadas</h2>
+        <span class="etiqueta">EMPLEO TEMPORAL &amp; FLEXIBLE</span>
+        <h1>Conectamos talento con oportunidades flexibles</h1>
+        <p>Encuentra trabajos temporales adaptados a tu vida, o contrata personal calificado para tus turnos de forma rápida y sin papeleo.</p>
+        <div class="hero-cta">
+          <button class="btn btn-oscuro" id="btnExplorar">Explorar vacantes</button>
+          <div class="dato"><b>+10,000</b><span>Turnos completados</span></div>
+        </div>
       </div>
-      <a href="#" class="ver-todas">Ver todas ⊙</a>
+      <div class="hero-img">
+        <!-- Coloca tu imagen en la carpeta img/hero.jpg -->
+        <img src="img/hero.jpg" alt="Equipo de trabajo en una oficina" onerror="this.style.display='none'">
+      </div>
     </div>
+  </section>
 
-    <div class="vacantes__grid">
-      <article class="vacante">
-        <div class="vacante__top">
-          <span class="chip">Gastronomía</span>
-          <span class="vacante__pago">$35.000 / Turno</span>
-        </div>
-        <h3>Garzón de Eventos Premium</h3>
-        <p class="vacante__empresa">Hotel Hyatt Centric</p>
-        <ul class="vacante__datos">
-          <li>📍 Santiago, Chile</li>
-          <li>🗓 Sábado 24, 18:00 - 02:00</li>
-        </ul>
-        <button class="btn-aplicar">Aplicar ahora</button>
-      </article>
-
-      <article class="vacante">
-        <div class="vacante__top">
-          <span class="chip">Logística</span>
-          <span class="vacante__pago">$45.000 / Día</span>
-        </div>
-        <h3>Asistente de Logística Temporal</h3>
-        <p class="vacante__empresa">Mercado Libre</p>
-        <ul class="vacante__datos">
-          <li>📍 Pudahuel, Santiago</li>
-          <li>🗓 Lunes a Viernes, Turno AM</li>
-        </ul>
-        <button class="btn-aplicar">Aplicar ahora</button>
-      </article>
-
-      <article class="vacante">
-        <div class="vacante__top">
-          <span class="chip">Ventas</span>
-          <span class="vacante__pago">$40.000 / Día</span>
-        </div>
-        <h3>Promotor de Tecnología Fin de Semana</h3>
-        <p class="vacante__empresa">Samsung Retail</p>
-        <ul class="vacante__datos">
-          <li>📍 Las Condes, Chile</li>
-          <li>🗓 Sáb y Dom, 10:00 - 20:00</li>
-        </ul>
-        <button class="btn-aplicar">Aplicar ahora</button>
-      </article>
+  <section id="como-funciona">
+    <div class="contenedor centro">
+      <span class="sobretitulo">Proceso simple</span>
+      <h2 class="titulo">¿Cómo funciona la plataforma?</h2>
+      <div class="pasos">
+        <div class="paso" data-paso="1"><div class="paso-top"><div class="icono">👤</div><span class="num">01</span></div><h3>Crea tu perfil</h3><p>Regístrate en minutos como trabajador o empresa de forma gratuita y personalizada.</p></div>
+        <div class="paso" data-paso="2"><div class="paso-top"><div class="icono verde">💼</div><span class="num">02</span></div><h3>Explora vacantes</h3><p>Filtra cientos de ofertas de trabajo temporal por categoría, ubicación y pago por hora.</p></div>
+        <div class="paso" data-paso="3"><div class="paso-top"><div class="icono">💳</div><span class="num">03</span></div><h3>Aplica y trabaja</h3><p>Postula al instante, coordina directamente con las empresas y recibe tus pagos de forma segura.</p></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section id="vacantes">
+    <div class="contenedor">
+      <div class="vac-head">
+        <div><span class="sobretitulo">Oportunidades activas</span><h2 class="titulo">Últimas vacantes publicadas</h2></div>
+        <button class="ver-todas" id="verTodas">Ver todas ⊕</button>
+      </div>
+      <div class="vacantes" id="listaVacantes"></div>
+    </div>
+  </section>
+</main>
 
 <footer class="footer">
   <div class="contenedor">
-    <div class="footer__grid">
-      <div class="footer__marca">
-        <a href="#" class="logo">
-          <span class="logo__icono">💼</span> Turno Libre
-        </a>
+    <div class="footer-grid">
+      <div>
+        <div class="marca"><span class="ico-f">💼</span> Turno Libre</div>
         <p>La plataforma de vinculación laboral para trabajos temporales y turnos flexibles en Bogotá.</p>
         <div class="redes">
-          <a href="#" aria-label="Facebook">f</a>
-          <a href="#" aria-label="Instagram">◎</a>
-          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" data-red="Facebook" aria-label="Facebook">f</a>
+          <a href="#" data-red="Instagram" aria-label="Instagram">ig</a>
+          <a href="#" data-red="LinkedIn" aria-label="LinkedIn">in</a>
         </div>
       </div>
-
-      <nav class="footer__col">
-        <h4>Plataforma</h4>
-        <a href="#">Explorar vacantes</a>
-        <a href="#">Cómo funciona</a>
-        <a href="#">Preguntas frecuentes</a>
-      </nav>
-
-      <nav class="footer__col">
-        <h4>Empresa</h4>
-        <a href="#">Publicar turno</a>
-        <a href="#">Soluciones</a>
-        <a href="#">Salario</a>
-      </nav>
-
-      <nav class="footer__col">
-        <h4>Legal</h4>
-        <a href="#">Términos y condiciones</a>
-        <a href="#">Privacidad de datos</a>
-        <a href="#">Soporte</a>
-      </nav>
+      <div><h4>Plataforma</h4><ul>
+        <li><button data-ir="#vacantes">Explorar vacantes</button></li>
+        <li><button data-ir="#como-funciona">Cómo funciona</button></li>
+        <li><button data-info="faq">Preguntas frecuentes</button></li></ul></div>
+      <div><h4>Empresa</h4><ul>
+        <li><button data-info="publicar">Publicar turno</button></li>
+        <li><button data-info="soluciones">Soluciones</button></li>
+        <li><button data-info="salarios">Salarios</button></li></ul></div>
+      <div><h4>Legal</h4><ul>
+        <li><button data-info="terminos">Términos y condiciones</button></li>
+        <li><button data-info="privacidad">Privacidad de datos</button></li>
+        <li><button data-info="soporte">Soporte</button></li></ul></div>
     </div>
-
-    <p class="footer__copy">© 2025 Turno Libre. Todos los derechos reservados.</p>
+    <p class="copy">© <span id="anio"></span> Turno Libre. Todos los derechos reservados.</p>
   </div>
 </footer>
-</header>
+
+<div class="modal-fondo" id="modal"><div class="modal"><button class="cerrar" id="cerrar" aria-label="Cerrar">×</button><h2 id="mTitulo"></h2><div id="mCuerpo"></div></div></div>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+
+/* ---------- Datos ---------- */
+const vacantes = [
+ {id:1,cat:'Gastronomía',precio:'$35.000 / Turno',t:'Garzón de Eventos Premium',emp:'Hotel Hyatt Centric',lugar:'Santiago, Chile',hora:'Sábado 24, 18:00 - 02:00'},
+ {id:2,cat:'Logística',precio:'$45.000 / Día',t:'Asistente de Logística Temporal',emp:'Mercado Libre',lugar:'Pudahuel, Santiago',hora:'Lunes a Viernes, Turno AM'},
+ {id:3,cat:'Ventas',precio:'$40.000 / Día',t:'Promotor de Tecnología Fin de Semana',emp:'Samsung Retail',lugar:'Las Condes, Chile',hora:'Sáb y Dom, 10:00 - 20:00'},
+ {id:4,cat:'Aseo',precio:'$30.000 / Día',t:'Auxiliar de Aseo Corporativo',emp:'Clean Corp',lugar:'Providencia, Santiago',hora:'Lunes a Viernes, 07:00 - 15:00'},
+ {id:5,cat:'Comercio',precio:'$32.000 / Turno',t:'Cajero de Temporada',emp:'Falabella',lugar:'Maipú, Santiago',hora:'Fin de semana, 11:00 - 19:00'},
+ {id:6,cat:'Logística',precio:'$42.000 / Turno',t:'Bodeguero Nocturno',emp:'Walmart Chile',lugar:'Quilicura, Santiago',hora:'Martes a Sábado, 22:00 - 06:00'}];
+
+const textos = {
+ publicar:['Publicar turno','Para publicar un turno, crea tu cuenta de empresa y completa el formulario con el cargo, el pago y el horario. Tu vacante se revisa y se publica en minutos.'],
+ soluciones:['Soluciones','Ofrecemos personal temporal por días, semanas o turnos: eventos, logística, comercio, aseo y más, sin papeleo.'],
+ salarios:['Salarios','Cada vacante muestra el pago por turno o por día antes de postular, para que decidas con total claridad.'],
+ terminos:['Términos y condiciones','Al usar Turno Libre aceptas publicar información veraz, respetar los turnos acordados y tratar con respeto a trabajadores y empresas.'],
+ privacidad:['Privacidad de datos','Tus datos personales se usan solo para conectar trabajadores con empresas y no se comparten con terceros sin tu autorización.'],
+ soporte:['Soporte','¿Necesitas ayuda? Escríbenos a soporte@turnolibre.com y te responderemos en menos de 24 horas.']};
+
+const faq = [
+ ['¿Registrarme tiene costo?','No. Crear tu perfil como trabajador o empresa es gratuito.'],
+ ['¿Cómo recibo mi pago?','Coordinas con la empresa y recibes tu pago de forma segura al completar el turno.'],
+ ['¿Puedo postular a varias vacantes?','Sí, puedes postular a todas las vacantes que se ajusten a tu disponibilidad.']];
+
+let sesion = null, pendiente = null, verTodas = false;
+const postulados = new Set();
+
+/* ---------- Utilidades ---------- */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('ver');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('ver'),2600)}
+function abrir(titulo,html){$('#mTitulo').textContent=titulo;$('#mCuerpo').innerHTML=html;$('#modal').classList.add('abierto')}
+function cerrar(){$('#modal').classList.remove('abierto')}
+function irA(sel){$(sel).scrollIntoView({behavior:'smooth'});$('#menu').classList.remove('abierto')}
+$('#cerrar').onclick=cerrar;
+$('#modal').onclick=e=>{if(e.target.id==='modal')cerrar()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+$('#anio').textContent=new Date().getFullYear();
+
+/* ---------- Encabezado ---------- */
+function pintarAcciones(){
+  const a=$('#acciones');
+  if(sesion){
+    a.innerHTML='<span class="saludo"></span><button class="btn btn-borde" id="bSalir">Cerrar sesión</button>';
+    a.querySelector('.saludo').textContent='Hola, '+sesion.nombre;
+    $('#bSalir').onclick=()=>{sesion=null;pendiente=null;postulados.clear();pintarAcciones();pintarVacantes();toast('Sesión cerrada')};
+  }else{
+    a.innerHTML='<button class="btn btn-borde" id="bLogin">Iniciar sesión</button><button class="btn btn-oscuro" id="bReg">Registrarse</button>';
+    $('#bLogin').onclick=()=>formLogin();
+    $('#bReg').onclick=()=>formRegistro();
+  }
+}
+$('#hamburguesa').onclick=()=>$('#menu').classList.toggle('abierto');
+$$('.menu a').forEach(a=>a.onclick=()=>{$$('.menu a').forEach(x=>x.classList.remove('activo'));a.classList.add('activo');$('#menu').classList.remove('abierto')});
+
+/* ---------- Formularios ---------- */
+function iniciar(nombre,email){
+  sesion={nombre,email};cerrar();pintarAcciones();
+  if(pendiente){const id=pendiente;pendiente=null;postular(id)}else toast('¡Bienvenido, '+nombre+'!');
+}
+function formLogin(aviso){
+  abrir('Iniciar sesión',`${aviso?`<p class="nota">${aviso}</p>`:''}
+   <form id="fLogin" novalidate>
+    <div class="campo"><label>Correo electrónico</label><input type="email" id="lEmail" placeholder="tucorreo@email.com"></div>
+    <div class="campo"><label>Contraseña</label><input type="password" id="lPass" placeholder="Mínimo 6 caracteres"></div>
+    <div class="error" id="lErr"></div><button class="btn btn-azul">Entrar</button></form>
+   <p class="cambiar">¿No tienes cuenta? <button id="aReg">Regístrate</button></p>`);
+  $('#aReg').onclick=()=>formRegistro();
+  $('#fLogin').onsubmit=e=>{
+    e.preventDefault();const em=$('#lEmail').value.trim(),pw=$('#lPass').value;
+    if(!/^\S+@\S+\.\S+$/.test(em)) return $('#lErr').textContent='Ingresa un correo válido.';
+    if(pw.length<6) return $('#lErr').textContent='La contraseña debe tener al menos 6 caracteres.';
+    iniciar(em.split('@')[0],em);
+  };
+}
+function formRegistro(){
+  abrir('Crear cuenta',`<form id="fReg" novalidate>
+    <div class="campo"><label>Nombre completo</label><input id="rNom" placeholder="Tu nombre"></div>
+    <div class="campo"><label>Correo electrónico</label><input type="email" id="rEmail" placeholder="tucorreo@email.com"></div>
+    <div class="campo"><label>Contraseña</label><input type="password" id="rPass" placeholder="Mínimo 6 caracteres"></div>
+    <div class="campo"><label>Quiero registrarme como</label><select id="rRol"><option>Trabajador</option><option>Empleador</option></select></div>
+    <div class="error" id="rErr"></div><button class="btn btn-azul">Crear cuenta</button></form>
+   <p class="cambiar">¿Ya tienes cuenta? <button id="aLog">Inicia sesión</button></p>`);
+  $('#aLog').onclick=()=>formLogin();
+  $('#fReg').onsubmit=e=>{
+    e.preventDefault();const n=$('#rNom').value.trim(),em=$('#rEmail').value.trim(),pw=$('#rPass').value;
+    if(n.length<3) return $('#rErr').textContent='Escribe tu nombre completo.';
+    if(!/^\S+@\S+\.\S+$/.test(em)) return $('#rErr').textContent='Ingresa un correo válido.';
+    if(pw.length<6) return $('#rErr').textContent='La contraseña debe tener al menos 6 caracteres.';
+    const rol=$('#rRol').value;iniciar(n.split(' ')[0],em);if(!postulados.size)toast('Cuenta creada como '+rol);
+  };
+}
+
+/* ---------- Vacantes ---------- */
+const iPin='<svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const iCal='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+function pintarVacantes(){
+  const lista=verTodas?vacantes:vacantes.slice(0,3);
+  $('#listaVacantes').innerHTML=lista.map(v=>`<article class="vac">
+    <div class="vac-top"><span class="cat">${v.cat}</span><span class="precio">${v.precio}</span></div>
+    <h3>${v.t}</h3><div class="empresa">${v.emp}</div>
+    <div class="info">${iPin}${v.lugar}</div><div class="info">${iCal}${v.hora}</div>
+    <button class="btn btn-azul" data-id="${v.id}" ${postulados.has(v.id)?'disabled':''}>${postulados.has(v.id)?'Postulado ✓':'Aplicar ahora'}</button></article>`).join('');
+  $$('#listaVacantes [data-id]').forEach(b=>b.onclick=()=>aplicar(+b.dataset.id));
+  $('#verTodas').textContent=verTodas?'Ver menos ⊖':'Ver todas ⊕';
+}
+function aplicar(id){
+  if(!sesion){pendiente=id;formLogin('Inicia sesión para aplicar a esta vacante.');return}
+  postular(id);
+}
+function postular(id){
+  const v=vacantes.find(x=>x.id===id);postulados.add(id);pintarVacantes();toast('Postulación enviada a '+v.emp);
+}
+$('#verTodas').onclick=()=>{verTodas=!verTodas;pintarVacantes()};
+
+/* ---------- Botones generales ---------- */
+$('#btnExplorar').onclick=()=>irA('#vacantes');
+$$('.paso').forEach(p=>p.onclick=()=>{
+  const n=p.dataset.paso;
+  if(n==='1') sesion?toast('Ya tienes tu perfil creado'):formRegistro();
+  else if(n==='2') irA('#vacantes');
+  else irA('#vacantes');
+});
+$$('[data-ir]').forEach(b=>b.onclick=()=>irA(b.dataset.ir));
+$$('[data-red]').forEach(a=>a.onclick=e=>{e.preventDefault();toast(a.dataset.red+' estará disponible pronto')});
+$$('[data-info]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.info;
+  if(k==='faq') abrir('Preguntas frecuentes',faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join(''));
+  else abrir(textos[k][0],`<p class="nota">${textos[k][1]}</p>`);
+});
+
+pintarAcciones();pintarVacantes();
+</script>
 </body>
 </html>

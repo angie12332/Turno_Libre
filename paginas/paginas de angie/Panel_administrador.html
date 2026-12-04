@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turno Libre · Panel Administrador</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/cssAngie/panel_administrador.css">
+
+
+</head>
+<body>
+
+<header class="topbar">
+  <button class="burger" id="burger" aria-label="Menú">☰</button>
+  <div class="brand"><div class="logo">≡</div>Turno Libre</div>
+  <button class="role" id="roleBtn">Administrador</button>
+  <span class="crumb">› <span id="crumb">Panel</span></span>
+</header>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head"><h2>Turno Libre</h2><span>Panel Administrador</span></div>
+    <nav>
+      <div class="group">GENERAL</div>
+      <button class="nav-btn active" data-view="panel">▦ Panel Administrador</button>
+      <div class="group">USUARIOS</div>
+      <button class="nav-btn" data-view="usuarios">👥 Gestión de Usuarios</button>
+      <button class="nav-btn" data-view="detalle">👤 Detalle de Usuario</button>
+      <div class="group">EMPLEADORES</div>
+      <button class="nav-btn" data-view="empleadores">🏢 Gestión de Empleadores</button>
+      <div class="group">VACANTES</div>
+      <button class="nav-btn" data-view="vacantes">💼 Gestión de Vacantes</button>
+      <div class="group">MODERACIÓN</div>
+      <button class="nav-btn" data-view="moderacion">🛡 Moderación</button>
+    </nav>
+    <button class="user" id="userBtn"><div class="avatar">AS</div><div>Admin Sistema<small>Superadministrador</small></div></button>
+  </aside>
+
+  <main>
+    <!-- PANEL -->
+    <section class="view active" id="panel">
+      <h1>Panel Administrador</h1>
+      <p class="sub" id="fecha"></p>
+      <div class="kpis">
+        <div class="kpi" data-go="usuarios"><div class="kpi-top"><div class="ico">👥</div><span class="up">↑ 12%</span></div><b>3.842</b><span>Usuarios activos</span></div>
+        <div class="kpi" data-go="vacantes"><div class="kpi-top"><div class="ico">💼</div><span class="up">↑ 8%</span></div><b>247</b><span>Vacantes publicadas</span></div>
+        <div class="kpi" data-toast="1.204 turnos completados este año"><div class="kpi-top"><div class="ico">📅</div><span class="up">↑ 18%</span></div><b>1.204</b><span>Turnos completados</span></div>
+        <div class="kpi" data-go="empleadores"><div class="kpi-top"><div class="ico">🏢</div><span class="up">↑ 5%</span></div><b>312</b><span>Empleadores activos</span></div>
+      </div>
+      <div class="row">
+        <div class="panel chart">
+          <div class="head"><div><h3>Turnos completados</h3><span class="sm">Últimos 12 meses</span></div><span class="pill">↑ 18% vs año anterior</span></div>
+          <svg id="chart" viewBox="0 0 600 120" preserveAspectRatio="none"></svg>
+          <div class="stats">
+            <div class="stat"><b>1.204</b><span>Total año</span></div>
+            <div class="stat"><b>100</b><span>Promedio mes</span></div>
+            <div class="stat"><b>131</b><span>Mejor mes (Ago)</span></div>
+            <div class="stat"><b>18%</b><span>Crecimiento</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Distribución de usuarios</h3><span class="sm">Por rol en la plataforma</span>
+          <div class="bar-item"><div class="l"><span>Trabajadores</span><span>3.412</span></div><div class="track"><div class="fill" style="width:89%;background:#2dd4bf"></div></div><span class="sm">89% del total</span></div>
+          <div class="bar-item"><div class="l"><span>Empleadores</span><span>312</span></div><div class="track"><div class="fill" style="width:8%;background:#1e3a5f"></div></div><span class="sm">8% del total</span></div>
+          <div class="bar-item"><div class="l"><span>Administradores</span><span>118</span></div><div class="track"><div class="fill" style="width:3%;background:#f59e0b"></div></div><span class="sm">3% del total</span></div>
+          <div class="total"><b>3.842</b><span class="sm">usuarios totales en la plataforma</span></div>
+        </div>
+      </div>
+      <div class="row eq">
+        <div class="panel"><h3>⚠ Alertas activas</h3><div id="alertas"></div></div>
+        <div class="panel"><h3>🕒 Actividad reciente</h3><div id="actividad"></div><button class="full" id="verMas">Ver toda la actividad</button></div>
+      </div>
+    </section>
+
+    <!-- USUARIOS -->
+    <section class="view" id="usuarios">
+      <h1>Gestión de Usuarios</h1><p class="sub">Administra trabajadores y empleadores de la plataforma</p>
+      <div class="tools"><input id="buscaU" placeholder="Buscar por nombre, correo o ciudad…"><select id="filtroU"><option value="">Todos los roles</option><option>Trabajador</option><option>Empleador</option></select><select id="filtroE"><option value="">Todos los estados</option><option>Activo</option><option>Suspendido</option><option>Pendiente verificación</option></select></div>
+      <div class="panel flush"><div class="scroll">
+        <table class="tbl"><thead><tr><th>Usuario</th><th>Rol</th><th>Ciudad</th><th>Turnos/Vacantes</th><th>Registro</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tbU"></tbody></table>
+      </div></div>
+    </section>
+
+    <!-- DETALLE -->
+    <section class="view" id="detalle">
+      <h1>Detalle de Usuario</h1><p class="sub">Información del usuario seleccionado</p>
+      <div class="panel" id="detCard"></div>
+    </section>
+
+    <!-- EMPLEADORES -->
+    <section class="view" id="empleadores">
+      <h1>Gestión de Empleadores</h1><p class="sub">Verifica y administra las empresas registradas</p>
+      <div class="panel"><table><thead><tr><th>Empresa</th><th>Sector</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tbE"></tbody></table></div>
+    </section>
+
+    <!-- VACANTES -->
+    <section class="view" id="vacantes">
+      <h1>Gestión de Vacantes</h1><p class="sub">Revisa las vacantes publicadas</p>
+      <div class="panel"><table><thead><tr><th>Vacante</th><th>Empresa</th><th>Tipo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tbV"></tbody></table></div>
+    </section>
+
+    <!-- MODERACIÓN -->
+    <section class="view" id="moderacion">
+      <h1>Moderación</h1><p class="sub">Contenido reportado por la comunidad</p>
+      <div class="panel"><table><thead><tr><th>Reporte</th><th>Motivo</th><th>Acciones</th></tr></thead><tbody id="tbM"></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-bg" id="modalBg"><div class="modal"><h3 id="mTitle"></h3><p id="mText"></p><input id="mInput"><div class="btns"><button class="btn" id="mCancel">Cerrar</button><button class="btn primary" id="mOk">Resolver</button></div></div></div>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+const titulos = {panel:'Panel',usuarios:'Gestión de Usuarios',detalle:'Detalle de Usuario',empleadores:'Gestión de Empleadores',vacantes:'Gestión de Vacantes',moderacion:'Moderación'};
+
+/* Datos de ejemplo */
+let usuarios = [
+ {id:1,n:'Ana Martínez',email:'ana.martinez@email.com',rol:'Trabajador',ciudad:'Ñuñoa',ac:'47 turnos',reg:'12 mar 2024',estado:'Activo'},
+ {id:2,n:'Juan García',email:'juan.garcia@email.com',rol:'Trabajador',ciudad:'Santiago',ac:'34 turnos',reg:'5 ene 2024',estado:'Activo'},
+ {id:3,n:'Andrea Molina',email:'andrea@cafecentro.cl',rol:'Empleador',ciudad:'Providencia',ac:'—',reg:'1 feb 2023',estado:'Activo'},
+ {id:4,n:'Carlos Rodríguez',email:'carlos.rodriguez@email.com',rol:'Trabajador',ciudad:'Las Condes',ac:'12 turnos',reg:'20 abr 2024',estado:'Activo'},
+ {id:5,n:'Diego Fuentes',email:'diego.fuentes@email.com',rol:'Trabajador',ciudad:'Maipú',ac:'3 turnos',reg:'8 jun 2024',estado:'Suspendido'},
+ {id:6,n:'María López',email:'maria.lopez@email.com',rol:'Trabajador',ciudad:'Providencia',ac:'21 turnos',reg:'15 may 2024',estado:'Activo'},
+ {id:7,n:'Roberto Soto',email:'rsoto@hotelpalace.cl',rol:'Empleador',ciudad:'Bellavista',ac:'—',reg:'28 ago 2025',estado:'Pendiente verificación'}];
+const adminSel={id:0,n:'Admin Sistema',email:'admin@turnolibre.com',rol:'Administrador',ciudad:'Bogotá',ac:'—',reg:'1 ene 2023',estado:'Activo'};
+let empresas = [
+ {n:'LogiFood SpA',s:'Logística',v:false},{n:'Café del Centro',s:'Gastronomía',v:true},
+ {n:'Hotel Palace',s:'Hotelería',v:true},{n:'SecuriMax',s:'Seguridad',v:true}];
+let vacs = [
+ {t:'Barista',e:'Café del Centro',tp:'Part-time',ok:true},{t:'Guardia de seguridad',e:'SecuriMax',tp:'Turno 20 sep',ok:true},
+ {t:'Auxiliar de bodega',e:'LogiFood SpA',tp:'Por días',ok:true},{t:'Mesero',e:'Hotel Palace',tp:'Fin de semana',ok:true}];
+let reportes = [{id:4821,m:'Contenido inapropiado en postulación #4821'},{id:4790,m:'Vacante con información falsa'}];
+let alertas = [
+ {id:'a1',c:'r',t:'Empresa sin verificar',d:'LogiFood SpA lleva 5 días sin verificación de documentos.',go:'empleadores'},
+ {id:'a2',c:'a',t:'Vacante reportada',d:'Postulación #4821 fue reportada por contenido inapropiado.',go:'moderacion'},
+ {id:'a3',c:'b',t:'Nuevo empleador',d:'3 nuevas empresas registradas esperan revisión.',go:'empleadores'}];
+const actividad = [
+ ['CD','Café del Centro','Publicó una vacante','Barista · Part-time','Hace 5 min'],
+ ['AM','Ana Martínez','Confirmó asistencia a turno','Turno #TRN-4821','Hace 12 min'],
+ ['HP','Hotel Palace','Calificó a trabajador','Juan García · ⭐ 5.0','Hace 30 min'],
+ ['CR','Carlos Rodríguez','Completó su perfil','Trabajador verificado','Hace 1 hora'],
+ ['S','SecuriMax','Asignó trabajador','Turno guardia · 20 sep','Hace 2 horas'],
+ ['LG','Laura Gómez','Se postuló a una vacante','Auxiliar de bodega','Hace 3 horas'],
+ ['PS','Pedro Suárez','Actualizó su empresa','Datos de contacto','Hace 5 horas']];
+let verTodo = false, usuarioSel = usuarios[0];
+
+/* Utilidades */
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2500)}
+function ir(v){
+  $$('.view').forEach(e=>e.classList.toggle('active',e.id===v));
+  $$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  $('#crumb').textContent = titulos[v];
+  $('#sidebar').classList.remove('open');
+  if(v==='detalle') pintarDetalle();
+  $('main').scrollTop = 0;
+}
+function modal(titulo,texto,onOk,o={}){
+  $('#mTitle').textContent=titulo;$('#mText').textContent=texto;
+  const inp=$('#mInput');inp.style.display=o.input!==undefined?'block':'none';inp.value=o.input||'';
+  $('#mOk').textContent=o.ok||'Resolver';
+  $('#mCancel').textContent='Cerrar';$('#mCancel').onclick=()=>$('#modalBg').classList.remove('open');
+  $('#modalBg').classList.add('open');
+  $('#mOk').onclick=()=>{$('#modalBg').classList.remove('open');onOk&&onOk(inp.value.trim())};
+}
+$('#modalBg').onclick=e=>{if(e.target.id==='modalBg')e.target.classList.remove('open')};
+
+/* Fecha en español */
+const f = new Date().toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+$('#fecha').textContent = 'Resumen de plataforma · ' + f;
+
+/* Gráfica */
+(function(){
+  const d=[85,92,88,70,95,98,104,131,110,118,122,129];
+  const max=140,min=60,w=600,h=120;
+  const pts=d.map((v,i)=>[i*(w/(d.length-1)),h-((v-min)/(max-min))*h*0.9-4]);
+  const linea=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  $('#chart').innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".25"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs><path d="${linea} L${w} ${h} L0 ${h} Z" fill="url(#g)"/><path d="${linea}" fill="none" stroke="#2dd4bf" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+})();
+
+/* Alertas */
+function pintarAlertas(){
+  $('#alertas').innerHTML = alertas.length ? alertas.map(a=>`<div class="alert ${a.c}"><div><b>● ${a.t}</b>${a.d}</div><button data-al="${a.id}">Revisar</button></div>`).join('') : '<p class="empty">✅ No hay alertas activas</p>';
+  $$('[data-al]').forEach(b=>b.onclick=()=>{
+    const a=alertas.find(x=>x.id===b.dataset.al);
+    modal(a.t,a.d+' ¿Deseas marcarla como resuelta o ir a la sección?',()=>{alertas=alertas.filter(x=>x!==a);pintarAlertas();toast('Alerta resuelta')});
+    $('#mCancel').textContent='Ir a la sección';
+    $('#mCancel').onclick=()=>{$('#modalBg').classList.remove('open');ir(a.go)};
+  });
+}
+
+/* Actividad */
+function pintarActividad(){
+  const lista = verTodo ? actividad : actividad.slice(0,5);
+  $('#actividad').innerHTML = lista.map(a=>`<div class="act"><div class="avatar">${a[0]}</div><div>${a[1]} ${a[2]}<small>${a[3]}</small></div><time>${a[4]}</time></div>`).join('');
+  $('#verMas').textContent = verTodo ? 'Ver menos' : 'Ver toda la actividad';
+}
+$('#verMas').onclick=()=>{verTodo=!verTodo;pintarActividad()};
+
+/* Usuarios */
+const svg=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const IC={
+ ver:svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+ edit:svg('<path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>'),
+ warn:svg('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>'),
+ ok:svg('<path d="M20 6 9 17l-5-5"/>'),
+ del:svg('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>')};
+const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+const tagE={'Activo':'ok','Suspendido':'no','Pendiente verificación':'wait'};
+const ib=(a,id,t,c='')=>`<button class="ib ${c}" title="${t}" data-a="${a}" data-id="${id}">${IC[a]}</button>`;
+
+function pintarUsuarios(){
+  const q=$('#buscaU').value.toLowerCase(), r=$('#filtroU').value, e=$('#filtroE').value;
+  const lista=usuarios.filter(u=>(u.n+u.email+u.ciudad).toLowerCase().includes(q)&&(!r||u.rol===r)&&(!e||u.estado===e));
+  $('#tbU').innerHTML = lista.map(u=>`<tr>
+   <td><div class="uc"><div class="avatar">${ini(u.n)}</div><div><b>${u.n}</b><small>${u.email}</small></div></div></td>
+   <td><span class="badge ${u.rol==='Empleador'?'rol-e':'rol-t'}">${u.rol}</span></td>
+   <td>${u.ciudad}</td><td>${u.ac}</td><td class="mut">${u.reg}</td>
+   <td><span class="badge ${tagE[u.estado]}">${u.estado}</span></td>
+   <td>${ib('ver',u.id,'Ver detalle')}${ib('edit',u.id,'Editar')}${u.estado==='Activo'?ib('warn',u.id,'Suspender','warn-i'):''}${u.estado==='Suspendido'?ib('ok',u.id,'Reactivar','ok-i'):''}${ib('del',u.id,'Eliminar','del-i')}</td></tr>`).join('')
+   || '<tr><td colspan="7" class="empty">Sin resultados</td></tr>';
+}
+function cambiarEstado(u,nuevo){u.estado=nuevo;pintarUsuarios();pintarDetalle();toast(u.n+(nuevo==='Activo'?' reactivado':' suspendido'))}
+$('#tbU').onclick=ev=>{
+  const b=ev.target.closest('.ib');if(!b)return;
+  const u=usuarios.find(x=>x.id==b.dataset.id);
+  switch(b.dataset.a){
+    case 'ver': usuarioSel=u;ir('detalle');break;
+    case 'edit': modal('Editar usuario','Cambia el nombre de '+u.n+':',v=>{if(v){u.n=v;pintarUsuarios();toast('Usuario actualizado')}},{input:u.n,ok:'Guardar'});break;
+    case 'warn': modal('Suspender usuario','¿Seguro que deseas suspender a '+u.n+'?',()=>cambiarEstado(u,'Suspendido'),{ok:'Suspender'});break;
+    case 'ok': cambiarEstado(u,'Activo');break;
+    case 'del': modal('Eliminar usuario','Se eliminará a '+u.n+'. Esta acción no se puede deshacer.',()=>{usuarios=usuarios.filter(x=>x!==u);pintarUsuarios();toast('Usuario eliminado')},{ok:'Eliminar'});break;
+  }
+};
+$('#buscaU').oninput=pintarUsuarios;$('#filtroU').onchange=pintarUsuarios;$('#filtroE').onchange=pintarUsuarios;
+
+function pintarDetalle(){
+  const u=usuarioSel;
+  $('#detCard').innerHTML=`<div class="uc"><div class="avatar">${ini(u.n)}</div><div><h3>${u.n}</h3><small>${u.email}</small></div></div>
+   <table style="margin:18px 0"><tr><td><b>Rol</b></td><td>${u.rol}</td></tr><tr><td><b>Ciudad</b></td><td>${u.ciudad}</td></tr><tr><td><b>Turnos/Vacantes</b></td><td>${u.ac}</td></tr><tr><td><b>Registro</b></td><td>${u.reg}</td></tr>
+   <tr><td><b>Estado</b></td><td><span class="badge ${tagE[u.estado]}">${u.estado}</span></td></tr></table>
+   ${u.estado==='Activo'&&u.rol!=='Administrador'?'<button class="act-btn danger" id="dSus">Suspender cuenta</button>':''}${u.estado==='Suspendido'?'<button class="act-btn" id="dSus">Reactivar cuenta</button>':''}<button class="act-btn" id="dVol">← Volver a usuarios</button>`;
+  if($('#dSus'))$('#dSus').onclick=()=>cambiarEstado(u,u.estado==='Activo'?'Suspendido':'Activo');
+  $('#dVol').onclick=()=>ir('usuarios');
+}
+
+/* Empleadores */
+function pintarEmp(){
+  $('#tbE').innerHTML=empresas.map((e,i)=>`<tr><td>${e.n}</td><td>${e.s}</td><td><span class="badge ${e.v?'ok':'wait'}">${e.v?'Verificada':'Pendiente'}</span></td>
+   <td><button class="act-btn" data-ve="${i}">${e.v?'Quitar verificación':'Verificar'}</button></td></tr>`).join('');
+  $$('[data-ve]').forEach(b=>b.onclick=()=>{const e=empresas[b.dataset.ve];e.v=!e.v;pintarEmp();toast(e.n+(e.v?' verificada':' pendiente'))});
+}
+
+/* Vacantes */
+function pintarVac(){
+  $('#tbV').innerHTML=vacs.map((v,i)=>`<tr><td>${v.t}</td><td>${v.e}</td><td>${v.tp}</td><td><span class="badge ${v.ok?'ok':'no'}">${v.ok?'Publicada':'Pausada'}</span></td>
+   <td><button class="act-btn" data-vv="${i}">${v.ok?'Pausar':'Publicar'}</button><button class="act-btn danger" data-vd="${i}">Eliminar</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">No hay vacantes</td></tr>';
+  $$('[data-vv]').forEach(b=>b.onclick=()=>{vacs[b.dataset.vv].ok=!vacs[b.dataset.vv].ok;pintarVac()});
+  $$('[data-vd]').forEach(b=>b.onclick=()=>modal('Eliminar vacante','Esta acción no se puede deshacer.',()=>{vacs.splice(b.dataset.vd,1);pintarVac();toast('Vacante eliminada')},{ok:'Eliminar'}));
+}
+
+/* Moderación */
+function pintarMod(){
+  $('#tbM').innerHTML=reportes.map(r=>`<tr><td>#${r.id}</td><td>${r.m}</td><td><button class="act-btn" data-ap="${r.id}">Aprobar</button><button class="act-btn danger" data-rm="${r.id}">Eliminar contenido</button></td></tr>`).join('') || '<tr><td colspan="3" class="empty">✅ No hay reportes pendientes</td></tr>';
+  const quitar=(id,msg)=>{reportes=reportes.filter(r=>r.id!=id);pintarMod();toast(msg)};
+  $$('[data-ap]').forEach(b=>b.onclick=()=>quitar(b.dataset.ap,'Contenido aprobado'));
+  $$('[data-rm]').forEach(b=>b.onclick=()=>quitar(b.dataset.rm,'Contenido eliminado'));
+}
+
+/* Eventos generales */
+$$('.nav-btn').forEach(b=>b.onclick=()=>ir(b.dataset.view));
+$$('[data-go]').forEach(k=>k.onclick=()=>ir(k.dataset.go));
+$$('[data-toast]').forEach(k=>k.onclick=()=>toast(k.dataset.toast));
+$('#burger').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#roleBtn').onclick=()=>ir('panel');
+$('#userBtn').onclick=()=>{usuarioSel=adminSel;ir('detalle')};
+
+pintarAlertas();pintarActividad();pintarUsuarios();pintarEmp();pintarVac();pintarMod();
+</script>
+</body>
+</html>
