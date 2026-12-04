@@ -1,11 +1,223 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Editar Perfil | Turno Libre</title>
+    <link rel="stylesheet" href="../../CSS/cssKaren/editar_perfil.css">
+    <link rel="stylesheet" href="../../CSS/pantallas.css">
+
 </head>
-<body>
-    
+<body class="portal-empleado">
+
+    <!-- ========== BARRA SUPERIOR ========== -->
+    <header>
+        <article>
+            <h2>Turno Libre</h2>
+        </article>
+
+        <ul>
+            <li class="activo"><a href="">Empleado</a></li>
+            <li><a href="">Empleador</a></li>
+            <li><a href="">Administrador</a></li>
+        </ul>
+
+        <p class="migas">› Editar Perfil</p>
+
+    </header>
+
+    <!-- ========== MENÚ LATERAL ========== -->
+    <aside>
+        <section class="lateral_arriba">
+            <h1>Turno Libre</h1>
+            <p>Portal del empleado</p>
+        </section>
+
+        <nav class="menu">
+            <h5>Turnos</h5>
+            <ul>
+                <li><a href="">📅 Mis Turnos</a></li>
+                <li><a href="">🕒 Detalle de Turno</a></li>
+            </ul>
+
+            <h5>Comunicación</h5>
+            <ul>
+                <li><a href="">💬 Mensajería</a></li>
+                <li><a href="">🔔 Notificaciones</a></li>
+            </ul>
+
+            <h5>Cuenta</h5>
+            <ul>
+                <li><a href="Mi_perfil.html">👤 Mi Perfil</a></li>
+                <li><a href="Editar_perfil.html" class="activo">✏️ Editar Perfil</a></li>
+                <li><a href="Disponibilidad.html">📅 Disponibilidad</a></li>
+                <li><a href="experiencia.html">💼 Experiencia</a></li>
+                <li><a href="Calificaciones.html">⭐ Calificaciones</a></li>
+            </ul>
+        </nav>
+
+        <article class="usuario">
+            <img class="avatar-mini" src="../../img/kaaaaa.jpg" alt="Foto de Karen Melo">
+            <p>
+                <strong>Karen Melo</strong>
+                <span>Empleado</span>
+            </p>
+        </article>
+    </aside>
+
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <main>
+
+        <!-- Título de la página + botón cancelar -->
+        <header class="pagina-header">
+            <hgroup>
+                <h2>Editar Perfil</h2>
+                <p>Actualiza tu información personal y profesional</p>
+            </hgroup>
+            <a href="Mi_perfil.html" class="btn-cancelar">Cancelar</a>
+        </header>
+
+        <!-- El <form> agrupa todos los campos que se envían al guardar -->
+        <form action="#" method="post" enctype="multipart/form-data">
+
+            <!-- ---------- Foto de perfil ---------- -->
+            <section class="tarjeta">
+                <h3>Foto de perfil</h3>
+
+                <article class="foto-fila">
+                    <figure class="foto-perfil">
+                        <img src="../../img/kaaaaa.jpg" alt="Foto actual de Karen Melo" width="80" height="80">
+                    </figure>
+
+                    <article class="foto-subir">
+                        <input type="file" id="foto" name="foto" accept="image/png, image/jpeg" class="oculto">
+                        <label for="foto" class="btn-secundario">⬆ Subir nueva foto</label>
+                        <p>JPG o PNG. Máximo 2MB. Recomendado: 400×400px.</p>
+                    </article>
+                </article>
+            </section>
+
+            <!-- ---------- Datos personales ---------- -->
+            <section class="tarjeta">
+                <h3>Datos personales</h3>
+
+                <article class="campos">
+                    <label class="campo">
+                        <span>Nombre</span>
+                        <input type="text" name="nombre" value="Karen" autocomplete="given-name" required>
+                    </label>
+
+                    <label class="campo">
+                        <span>Apellidos</span>
+                        <input type="text" name="apellidos" value="Melo" autocomplete="family-name" required>
+                    </label>
+
+                    <label class="campo">
+                        <span>Identificación</span>
+                        <input type="text" name="identificacion" value="1021679273" inputmode="numeric">
+                    </label>
+
+                    <label class="campo">
+                        <span>Fecha de nacimiento</span>
+                        <input type="date" name="fecha_nacimiento" value="1995-05-12">
+                    </label>
+
+                    <label class="campo">
+                        <span>Teléfono</span>
+                        <input type="tel" name="telefono" value="+57 321 934 7606" autocomplete="tel" required>
+                    </label>
+
+                    <label class="campo">
+                        <span>Email</span>
+                        <input type="email" name="email" value="karenmelo123@email.com" autocomplete="email" required>
+                    </label>
+
+                    <label class="campo campo-completo">
+                        <span>Ciudad</span>
+                        <select name="ciudad">
+                            <option value="bogota" selected>Bogotá</option>
+                            <option value="medellin">Medellín</option>
+                            <option value="cali">Cali</option>
+                            <option value="barranquilla">Barranquilla</option>
+                            <option value="cartagena">Cartagena</option>
+                        </select>
+                    </label>
+                </article>
+            </section>
+
+            <!-- ---------- Perfil profesional ---------- -->
+            <section class="tarjeta">
+                <h3>Perfil profesional</h3>
+
+                <article class="campos">
+                    <label class="campo campo-completo">
+                        <span>Descripción profesional</span>
+                        <textarea name="descripcion" rows="4">Profesional versátil con más de 3 años de experiencia en gastronomía y servicios...</textarea>
+                    </label>
+
+                    <label class="campo campo-completo">
+                        <span>Habilidades (separar con coma)</span>
+                        <input type="text" name="habilidades" value="Café de especialidad, Atención al cliente, Servicio de mesa, Caja registradora, Inglés intermedio">
+                    </label>
+
+                    <fieldset class="campo-completo">
+                        <legend>Rubros de interés</legend>
+
+                        <ul class="rubros">
+                            <li>
+                                <label class="chip">
+                                    <input type="checkbox" name="rubros" value="gastronomia" checked> Gastronomía
+                                </label>
+                            </li>
+                            <li>
+                                <label class="chip">
+                                    <input type="checkbox" name="rubros" value="retail" checked> Retail
+                                </label>
+                            </li>
+                            <li>
+                                <label class="chip">
+                                    <input type="checkbox" name="rubros" value="hoteleria" checked> Hotelería
+                                </label>
+                            </li>
+                            <li>
+                                <label class="chip">
+                                    <input type="checkbox" name="rubros" value="logistica"> Logística
+                                </label>
+                            </li>
+                            <li>
+                                <label class="chip">
+                                    <input type="checkbox" name="rubros" value="eventos"> Eventos
+                                </label>
+                            </li>
+                            <li>
+                                <label class="chip">
+                                    <input type="checkbox" name="rubros" value="seguridad"> Seguridad
+                                </label>
+                            </li>
+                            <li>
+                                <label class="chip">
+                                    <input type="checkbox" name="rubros" value="salud"> Salud
+                                </label>
+                            </li>
+                            <li>
+                                <label class="chip">
+                                    <input type="checkbox" name="rubros" value="educacion"> Educación
+                                </label>
+                            </li>
+                        </ul>
+                    </fieldset>
+                </article>
+            </section>
+
+            <!-- ---------- Botones finales ---------- -->
+            <footer class="acciones">
+                <a href="Mi_perfil.html" class="btn-cancelar">Cancelar</a>
+                <button type="submit" class="btn"><a href="Mi_perfil.html">✓ Guardar cambios</a></button>
+            </footer>
+
+        </form>
+    </main>
+</body>
+</html>
 </body>
 </html>

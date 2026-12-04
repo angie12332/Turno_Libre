@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Disponibilidad | Turno Libre</title>
+    <link rel="stylesheet" href="../../CSS/cssKaren/disponibilidad.css">
+    <link rel="stylesheet" href="../../CSS/pantallas.css">
+
+</head>
+<body class="portal-empleado">
+
+    <!-- ========== BARRA SUPERIOR ========== -->
+    <header>
+        <article>
+            <h2>Turno Libre</h2>
+        </article>
+
+        <ul>
+            <li class="activo"><a href="">Empleado</a></li>
+            <li><a href="">Empleador</a></li>
+            <li><a href="">Administrador</a></li>
+        </ul>
+
+        <p class="migas">› Disponibilidad</p>
+    </header>
+
+    <!-- ========== MENÚ LATERAL ========== -->
+    <aside>
+        <section class="lateral_arriba">
+            <h1>Turno Libre</h1>
+            <p>Portal del empleado</p>
+        </section>
+
+        <nav class="menu">
+            <h5>Turnos</h5>
+            <ul>
+                <li><a href="">📅 Mis Turnos</a></li>
+                <li><a href="">🕒 Detalle de Turno</a></li>
+            </ul>
+
+            <h5>Comunicación</h5>
+            <ul>
+                <li><a href="">💬 Mensajería</a></li>
+                <li><a href="">🔔 Notificaciones</a></li>
+            </ul>
+
+            <h5>Cuenta</h5>
+            <ul>
+                <li><a href="Mi_perfil.html">👤 Mi Perfil</a></li>
+                <li><a href="Editar_perfil.html">✏️ Editar Perfil</a></li>
+                <li><a href="Disponibilidad.html" class="activo">📅 Disponibilidad</a></li>
+                <li><a href="experiencia.html">💼 Experiencia</a></li>
+                <li><a href="Calificaciones.html">⭐ Calificaciones</a></li>
+            </ul>
+        </nav>
+
+        <article class="usuario">
+            <img class="avatar-mini" src="../../img/kaaaaa.jpg" alt="Foto de Karen Melo">
+            <p>
+                <strong>Karen Melo</strong>
+                <span>Empleado</span>
+            </p>
+        </article>
+    </aside>
+
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <main>
+
+        <header class="pagina-header">
+            <hgroup>
+                <h2>Mi Disponibilidad</h2>
+                <p>Define cuándo puedes trabajar cada semana</p>
+            </hgroup>
+        </header>
+
+        <form action="#" method="post">
+
+            <!-- ---------- Disponibilidad semanal ---------- -->
+            <section class="tarjeta tarjeta-tabla">
+
+                <header class="tarjeta-cabecera">
+                    <hgroup>
+                        <h3>Disponibilidad semanal</h3>
+                        <p>Haz clic en cada celda para marcar/desmarcar tu disponibilidad</p>
+                    </hgroup>
+
+                    <ul class="leyenda">
+                        <li class="ley-disponible">Disponible</li>
+                        <li class="ley-no">No disponible</li>
+                    </ul>
+                </header>
+
+                <!-- Este contenedor permite hacer scroll lateral en celulares -->
+                <article class="tabla-scroll">
+                    <table class="tabla-disponibilidad">
+                        <thead>
+                            <tr>
+                                <th scope="col">Turno</th>
+                                <th scope="col">Lunes</th>
+                                <th scope="col">Martes</th>
+                                <th scope="col">Miércoles</th>
+                                <th scope="col">Jueves</th>
+                                <th scope="col">Viernes</th>
+                                <th scope="col">Sábado</th>
+                                <th scope="col">Domingo</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <th scope="row">Madrugada <span>00:00–06:00</span></th>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="lunes-madrugada" class="oculto" aria-label="Lunes, madrugada" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="martes-madrugada" class="oculto" aria-label="Martes, madrugada" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="miercoles-madrugada" class="oculto" aria-label="Miércoles, madrugada" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="jueves-madrugada" class="oculto" aria-label="Jueves, madrugada" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="viernes-madrugada" class="oculto" aria-label="Viernes, madrugada" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="sabado-madrugada" class="oculto" aria-label="Sábado, madrugada"><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="domingo-madrugada" class="oculto" aria-label="Domingo, madrugada"><span class="caja"></span></label></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Mañana <span>06:00–12:00</span></th>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="lunes-manana" class="oculto" aria-label="Lunes, mañana" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="martes-manana" class="oculto" aria-label="Martes, mañana" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="miercoles-manana" class="oculto" aria-label="Miércoles, mañana" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="jueves-manana" class="oculto" aria-label="Jueves, mañana"><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="viernes-manana" class="oculto" aria-label="Viernes, mañana" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="sabado-manana" class="oculto" aria-label="Sábado, mañana" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="domingo-manana" class="oculto" aria-label="Domingo, mañana"><span class="caja"></span></label></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Tarde <span>12:00–18:00</span></th>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="lunes-tarde" class="oculto" aria-label="Lunes, tarde" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="martes-tarde" class="oculto" aria-label="Martes, tarde" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="miercoles-tarde" class="oculto" aria-label="Miércoles, tarde" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="jueves-tarde" class="oculto" aria-label="Jueves, tarde" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="viernes-tarde" class="oculto" aria-label="Viernes, tarde" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="sabado-tarde" class="oculto" aria-label="Sábado, tarde"><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="domingo-tarde" class="oculto" aria-label="Domingo, tarde"><span class="caja"></span></label></td>
+                            </tr>
+
+                            <tr>
+                                <th scope="row">Noche <span>18:00–00:00</span></th>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="lunes-noche" class="oculto" aria-label="Lunes, noche" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="martes-noche" class="oculto" aria-label="Martes, noche" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="miercoles-noche" class="oculto" aria-label="Miércoles, noche"><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="jueves-noche" class="oculto" aria-label="Jueves, noche" checked><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="viernes-noche" class="oculto" aria-label="Viernes, noche"><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="sabado-noche" class="oculto" aria-label="Sábado, noche"><span class="caja"></span></label></td>
+                                <td><label class="celda"><input type="checkbox" name="disponibilidad" value="domingo-noche" class="oculto" aria-label="Domingo, noche"><span class="caja"></span></label></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </article>
+
+                <footer class="resumen">
+                    <p aria-live="polite">
+                        Tienes disponibilidad en <strong id="total-turnos">18 turnos</strong> de la semana.
+                    </p>
+                    <a href="Mi_perfil.html" class="btn">✓ Guardar disponibilidad</a>
+                </footer>
+
+            </section>
+
+            <!-- ---------- Preferencias adicionales ---------- -->
+            <section class="tarjeta">
+                <h3>Preferencias adicionales</h3>
+
+                <article class="campos">
+                    <label class="campo">
+                        <span>Radio de desplazamiento</span>
+                        <select name="radio">
+                            <option value="5" selected>Hasta 5 km</option>
+                            <option value="10">Hasta 10 km</option>
+                            <option value="20">Hasta 20 km</option>
+                            <option value="sin-limite">Sin límite</option>
+                        </select>
+                    </label>
+
+                    <label class="campo">
+                        <span>Mínimo de horas por turno</span>
+                        <select name="minimo_horas">
+                            <option value="4" selected>4 horas</option>
+                            <option value="5">5 horas</option>
+                            <option value="6">6 horas</option>
+                            <option value="8">8 horas</option>
+                        </select>
+                    </label>
+
+                    <label class="campo">
+                        <span>Máximo de turnos por semana</span>
+                        <select name="maximo_turnos">
+                            <option value="1-2" selected>1–2 turnos</option>
+                            <option value="3-4">3–4 turnos</option>
+                            <option value="5-mas">5 o más</option>
+                        </select>
+                    </label>
+
+                    <label class="campo">
+                        <span>Disponibilidad para fines de semana</span>
+                        <select name="fines_semana">
+                            <option value="ambos" selected>Ambos días</option>
+                            <option value="sabado">Solo sábado</option>
+                            <option value="domingo">Solo domingo</option>
+                            <option value="ninguno">No disponible</option>
+                        </select>
+                    </label>
+                </article>
+            </section>
+
+        </form>
+    </main>
+
+    <!-- ========== JAVASCRIPT: actualiza el contador de turnos ========== -->
+    <script>
+        // 1. Buscamos en la página los elementos que vamos a usar
+        const casillas = document.querySelectorAll('.tabla-disponibilidad input[type="checkbox"]');
+        const textoTotal = document.getElementById('total-turnos');
+
+        // 2. Esta función cuenta cuántas casillas están marcadas y escribe el resultado
+        function actualizarTotal() {
+            const marcadas = document.querySelectorAll('.tabla-disponibilidad input:checked').length;
+            textoTotal.textContent = marcadas + (marcadas === 1 ? ' turno' : ' turnos');
+        }
+
+        // 3. Cada vez que cambia una casilla, volvemos a contar
+        casillas.forEach(function (casilla) {
+            casilla.addEventListener('change', actualizarTotal);
+        });
+
+        // 4. Contamos una vez al cargar la página
+        actualizarTotal();
+    </script>
+
+</body>
+</html>

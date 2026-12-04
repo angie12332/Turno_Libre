@@ -122,6 +122,8 @@ body > aside {
   grid-area: menu;
   background-color: #1b3a4b;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 /* parte de arriba: título y línea divisoria */
@@ -183,6 +185,32 @@ body > aside {
 .menu a.activo {
   background: #23505d;
   color: #4ecdc4;
+}
+
+.usuario {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid #23505d;
+}
+
+.usuario p {
+  display: block;
+  line-height: 1.35;
+}
+
+.usuario strong {
+  display: block;
+  color: #fff;
+  font-size: 14px;
+}
+
+.usuario p span {
+  display: block;
+  color: #8fb0c0;
+  font-size: 12px;
 }
 
 

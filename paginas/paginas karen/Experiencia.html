@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencia y Formación | Turno Libre</title>
+    <link rel="stylesheet" href="../../CSS/cssKaren/experiencia.css">
+    <link rel="stylesheet" href="../../CSS/pantallas.css">
+
+</head>
+<body class="portal-empleado">
+
+    <!-- ========== ÍCONOS (se definen una vez y se reutilizan con <use>) ========== -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="icono-maletin" viewBox="0 0 24 24">
+            <rect width="20" height="14" x="2" y="7" rx="2" ry="2"/>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </symbol>
+        <symbol id="icono-premio" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+        </symbol>
+        <symbol id="icono-mas" viewBox="0 0 24 24">
+            <path d="M5 12h14"/>
+            <path d="M12 5v14"/>
+        </symbol>
+        <symbol id="icono-check" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"/>
+        </symbol>
+        <symbol id="icono-editar" viewBox="0 0 24 24">
+            <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>
+        </symbol>
+        <symbol id="icono-papelera" viewBox="0 0 24 24">
+            <path d="M3 6h18"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+            <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            <line x1="10" x2="10" y1="11" y2="17"/>
+            <line x1="14" x2="14" y1="11" y2="17"/>
+        </symbol>
+    </svg>
+
+    <!-- ========== BARRA SUPERIOR ========== -->
+    <header>
+        <article>
+            <h2>Turno Libre</h2>
+        </article>
+
+        <ul>
+            <li class="activo"><a href="">Empleado</a></li>
+            <li><a href="">Empleador</a></li>
+            <li><a href="">Administrador</a></li>
+        </ul>
+
+        <p class="migas">› Experiencia y Formación</p>
+    </header>
+
+    <!-- ========== MENÚ LATERAL ========== -->
+    <aside>
+        <section class="lateral_arriba">
+            <h1>Turno Libre</h1>
+            <p>Portal del empleado</p>
+        </section>
+
+        <nav class="menu">
+            <h5>Turnos</h5>
+            <ul>
+                <li><a href="">📅 Mis Turnos</a></li>
+                <li><a href="">🕒 Detalle de Turno</a></li>
+            </ul>
+
+            <h5>Comunicación</h5>
+            <ul>
+                <li><a href="">💬 Mensajería</a></li>
+                <li><a href="">🔔 Notificaciones</a></li>
+            </ul>
+
+            <h5>Cuenta</h5>
+            <ul>
+                <li><a href="Mi_perfil.html">👤 Mi Perfil</a></li>
+                <li><a href="Editar_perfil.html">✏️ Editar Perfil</a></li>
+                <li><a href="Disponibilidad.html">📅 Disponibilidad</a></li>
+                <li><a href="experiencia.html" class="activo">💼 Experiencia</a></li>
+                <li><a href="Calificaciones.html">⭐ Calificaciones</a></li>
+            </ul>
+        </nav>
+
+        <article class="usuario">
+            <img class="avatar-mini" src="../../img/kaaaaa.jpg" alt="Foto de Karen Melo">
+            <p>
+                <strong>Karen Melo</strong>
+                <span>Empleado</span>
+            </p>
+        </article>
+    </aside>
+
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <main>
+
+        <header class="pagina-header">
+            <hgroup>
+                <h2>Experiencia y Formación</h2>
+                <p>Muestra tu historial profesional y académico</p>
+            </hgroup>
+        </header>
+
+        <!-- ================= EXPERIENCIA LABORAL ================= -->
+        <section class="tarjeta">
+
+            <header class="tarjeta-cabecera">
+                <h3>
+                    <svg class="icono icono-turquesa"><use href="#icono-maletin"/></svg>
+                    Experiencia laboral
+                </h3>
+                <button type="button" class="btn-agregar" aria-controls="form-experiencia" aria-expanded="false">
+                    <svg class="icono"><use href="#icono-mas"/></svg>
+                    Agregar
+                </button>
+            </header>
+
+            <!-- Formulario oculto (atributo hidden). Aparece al pulsar "Agregar" -->
+            <form id="form-experiencia" class="formulario" hidden>
+                <h4>Nueva experiencia</h4>
+
+                <article class="campos">
+                    <label class="campo">
+                        <span>Cargo</span>
+                        <input type="text" name="cargo" placeholder="Ej: Barista" required>
+                    </label>
+
+                    <label class="campo">
+                        <span>Empresa</span>
+                        <input type="text" name="empresa" placeholder="Nombre de la empresa" required>
+                    </label>
+
+                    <label class="campo">
+                        <span>Inicio</span>
+                        <input type="month" name="inicio" required>
+                    </label>
+
+                    <label class="campo">
+                        <span>Fin (déjalo vacío si sigues trabajando ahí)</span>
+                        <input type="month" name="fin">
+                    </label>
+
+                    <label class="campo campo-completo">
+                        <span>Descripción</span>
+                        <textarea name="descripcion" rows="3" placeholder="Describe tus responsabilidades y logros..."></textarea>
+                    </label>
+                </article>
+
+                <article class="botones-form">
+                    <button type="submit" class="btn">
+                        <svg class="icono"><use href="#icono-check"/></svg>
+                        Guardar
+                    </button>
+                    <button type="button" class="btn-claro" data-cancelar>Cancelar</button>
+                </article>
+            </form>
+
+            <ul class="lista-experiencia" id="lista-experiencia">
+                <li class="experiencia-item" data-inicio="2023-01" data-fin="">
+                    <h4 class="item-titulo">Barista Especialista</h4>
+                    <p class="item-empresa">Café Orgánico Ltda.</p>
+                    <p class="item-periodo">Ene 2023 – Presente</p>
+                    <p class="item-descripcion">Preparación de bebidas de especialidad, atención al cliente y gestión de inventario diario.</p>
+
+                    <article class="acciones-item">
+                        <button type="button" class="btn-icono btn-editar" aria-label="Editar experiencia">
+                            <svg class="icono"><use href="#icono-editar"/></svg>
+                        </button>
+                        <button type="button" class="btn-icono btn-eliminar" aria-label="Eliminar experiencia">
+                            <svg class="icono"><use href="#icono-papelera"/></svg>
+                        </button>
+                    </article>
+                </li>
+
+                <li class="experiencia-item" data-inicio="2021-03" data-fin="2022-12">
+                    <h4 class="item-titulo">Mozo de Salón</h4>
+                    <p class="item-empresa">Restaurant Palacios</p>
+                    <p class="item-periodo">Mar 2021 – Dic 2022</p>
+                    <p class="item-descripcion">Servicio en comedor de 80 cubiertos, manejo de caja y coordinación con cocina.</p>
+
+                    <article class="acciones-item">
+                        <button type="button" class="btn-icono btn-editar" aria-label="Editar experiencia">
+                            <svg class="icono"><use href="#icono-editar"/></svg>
+                        </button>
+                        <button type="button" class="btn-icono btn-eliminar" aria-label="Eliminar experiencia">
+                            <svg class="icono"><use href="#icono-papelera"/></svg>
+                        </button>
+                    </article>
+                </li>
+            </ul>
+
+            <p class="vacio" hidden>Aún no has agregado experiencia laboral.</p>
+        </section>
+
+        <!-- ================= FORMACIÓN Y CERTIFICACIONES ================= -->
+        <section class="tarjeta">
+
+            <header class="tarjeta-cabecera">
+                <h3>
+                    <svg class="icono icono-turquesa"><use href="#icono-premio"/></svg>
+                    Formación y certificaciones
+                </h3>
+                <button type="button" class="btn-agregar" aria-controls="form-formacion" aria-expanded="false">
+                    <svg class="icono"><use href="#icono-mas"/></svg>
+                    Agregar
+                </button>
+            </header>
+
+            <form id="form-formacion" class="formulario" hidden>
+                <h4>Nueva formación</h4>
+                <article class="campos">
+                    <label class="campo">
+                        <span>Título / Certificación</span>
+                        <input type="text" name="titulo" placeholder="Ej: Técnico en Gastronomía" required>
+                    </label>
+
+                    <label class="campo">
+                        <span>Institución</span>
+                        <input type="text" name="institucion" placeholder="Nombre de la institución" required>
+                    </label>
+
+                    <label class="campo">
+                        <span>Periodo</span>
+                        <input type="text" name="periodo" placeholder="Ej: 2019 – 2021">
+                    </label>
+
+                    <label class="campo">
+                        <span>Estado</span>
+                        <select name="estado">
+                            <option value="titulado" selected>Titulado</option>
+                            <option value="certificado">Certificado</option>
+                            <option value="en-curso">En curso</option>
+                        </select>
+                    </label>
+                </article>
+
+                <article class="botones-form">
+                    <button type="submit" class="btn">
+                        <svg class="icono"><use href="#icono-check"/></svg>
+                        Guardar
+                    </button>
+                    <button type="button" class="btn-claro" data-cancelar>Cancelar</button>
+                </article>
+            </form>
+
+            <ul class="lista-formacion" id="lista-formacion">
+                <li class="formacion-item" data-institucion="INACAP Santiago" data-periodo="2019 – 2021" data-estado="titulado">
+                    <span class="formacion-icono">
+                        <svg class="icono"><use href="#icono-premio"/></svg>
+                    </span>
+                    <article class="formacion-datos">
+                        <h4 class="item-titulo">Técnico en Gastronomía</h4>
+                        <p class="item-detalle">INACAP Santiago · 2019 – 2021</p>
+                    </article>
+                    <span class="insignia">Titulado</span>
+
+                    <article class="acciones-item">
+                        <button type="button" class="btn-icono btn-editar" aria-label="Editar formación">
+                            <svg class="icono"><use href="#icono-editar"/></svg>
+                        </button>
+                        <button type="button" class="btn-icono btn-eliminar" aria-label="Eliminar formación">
+                            <svg class="icono"><use href="#icono-papelera"/></svg>
+                        </button>
+                    </article>
+                </li>
+
+                <li class="formacion-item" data-institucion="Specialty Coffee Association" data-periodo="2022" data-estado="certificado">
+                    <span class="formacion-icono">
+                        <svg class="icono"><use href="#icono-premio"/></svg>
+                    </span>
+                    <article class="formacion-datos">
+                        <h4 class="item-titulo">Barista Certificado (SCA)</h4>
+                        <p class="item-detalle">Specialty Coffee Association · 2022</p>
+                    </article>
+                    <span class="insignia">Certificado</span>
+
+                    <article class="acciones-item">
+                        <button type="button" class="btn-icono btn-editar" aria-label="Editar formación">
+                            <svg class="icono"><use href="#icono-editar"/></svg>
+                        </button>
+                        <button type="button" class="btn-icono btn-eliminar" aria-label="Eliminar formación">
+                            <svg class="icono"><use href="#icono-papelera"/></svg>
+                        </button>
+                    </article>
+                </li>
+            </ul>
+
+            <p class="vacio" hidden>Aún no has agregado formación ni certificaciones.</p>
+        </section>
+
+    </main>
+
+    <!-- ========== MINI PANTALLA PARA CONFIRMAR ELIMINAR ========== -->
+    <dialog id="dialogo-eliminar" aria-labelledby="dialogo-titulo">
+        <h3 id="dialogo-titulo">¿Eliminar?</h3>
+        <p id="dialogo-texto"></p>
+
+        <article class="dialogo-botones">
+            <button type="button" class="btn-claro" id="btn-cancelar-eliminar">Cancelar</button>
+            <button type="button" class="btn-peligro" id="btn-confirmar-eliminar">Eliminar</button>
+        </article>
+    </dialog>
+
+    <!-- ========== MINI PANTALLA PARA EDITAR ========== -->
+    <dialog id="dialogo-editar" aria-labelledby="dialogo-editar-titulo">
+        <form id="form-editar" class="formulario formulario-editar">
+            <h3 id="dialogo-editar-titulo">Editar</h3>
+
+            <fieldset id="campos-editar-experiencia" class="campos" disabled hidden>
+                <label class="campo">
+                    <span>Cargo</span>
+                    <input type="text" name="cargo" required>
+                </label>
+                <label class="campo">
+                    <span>Empresa</span>
+                    <input type="text" name="empresa" required>
+                </label>
+                <label class="campo">
+                    <span>Inicio</span>
+                    <input type="month" name="inicio" required>
+                </label>
+                <label class="campo">
+                    <span>Fin (déjalo vacío si sigues trabajando ahí)</span>
+                    <input type="month" name="fin">
+                </label>
+                <label class="campo campo-completo">
+                    <span>Descripción</span>
+                    <textarea name="descripcion" rows="3"></textarea>
+                </label>
+            </fieldset>
+
+            <fieldset id="campos-editar-formacion" class="campos" disabled hidden>
+                <label class="campo">
+                    <span>Título / Certificación</span>
+                    <input type="text" name="titulo" required>
+                </label>
+                <label class="campo">
+                    <span>Institución</span>
+                    <input type="text" name="institucion" required>
+                </label>
+                <label class="campo">
+                    <span>Periodo</span>
+                    <input type="text" name="periodo">
+                </label>
+                <label class="campo">
+                    <span>Estado</span>
+                    <select name="estado">
+                        <option value="titulado">Titulado</option>
+                        <option value="certificado">Certificado</option>
+                        <option value="en-curso">En curso</option>
+                    </select>
+                </label>
+            </fieldset>
+
+            <article class="dialogo-botones">
+                <button type="button" class="btn-claro" id="btn-cancelar-edicion">Cancelar</button>
+                <button type="submit" class="btn">Guardar cambios</button>
+            </article>
+        </form>
+    </dialog>
+
+    <!-- ========== PLANTILLAS: moldes para crear elementos nuevos con JavaScript ========== -->
+    <template id="plantilla-experiencia">
+        <li class="experiencia-item">
+            <h4 class="item-titulo"></h4>
+            <p class="item-empresa"></p>
+            <p class="item-periodo"></p>
+            <p class="item-descripcion"></p>
+
+            <article class="acciones-item">
+                <button type="button" class="btn-icono btn-editar" aria-label="Editar experiencia">
+                    <svg class="icono"><use href="#icono-editar"/></svg>
+                </button>
+                <button type="button" class="btn-icono btn-eliminar" aria-label="Eliminar experiencia">
+                    <svg class="icono"><use href="#icono-papelera"/></svg>
+                </button>
+            </article>
+        </li>
+    </template>
+
+    <template id="plantilla-formacion">
+        <li class="formacion-item">
+            <span class="formacion-icono">
+                <svg class="icono"><use href="#icono-premio"/></svg>
+            </span>
+            <article class="formacion-datos">
+                <h4 class="item-titulo"></h4>
+                <p class="item-detalle"></p>
+            </article>
+            <span class="insignia"></span>
+
+            <article class="acciones-item">
+                <button type="button" class="btn-icono btn-editar" aria-label="Editar formación">
+                    <svg class="icono"><use href="#icono-editar"/></svg>
+                </button>
+                <button type="button" class="btn-icono btn-eliminar" aria-label="Eliminar formación">
+                    <svg class="icono"><use href="#icono-papelera"/></svg>
+                </button>
+            </article>
+        </li>
+    </template>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ---------- 1. Buscamos en la página los elementos que vamos a usar ----------
+        const formExperiencia = document.getElementById('form-experiencia');
+        const formFormacion = document.getElementById('form-formacion');
+        const listaExperiencia = document.getElementById('lista-experiencia');
+        const listaFormacion = document.getElementById('lista-formacion');
+        const plantillaExperiencia = document.getElementById('plantilla-experiencia');
+        const plantillaFormacion = document.getElementById('plantilla-formacion');
+
+        const dialogo = document.getElementById('dialogo-eliminar');
+        const dialogoTitulo = document.getElementById('dialogo-titulo');
+        const dialogoTexto = document.getElementById('dialogo-texto');
+        const dialogoEditar = document.getElementById('dialogo-editar');
+        const dialogoEditarTitulo = document.getElementById('dialogo-editar-titulo');
+        const formEditar = document.getElementById('form-editar');
+        const camposEditarExperiencia = document.getElementById('campos-editar-experiencia');
+        const camposEditarFormacion = document.getElementById('campos-editar-formacion');
+
+        // Aquí guardamos qué elemento se quiere eliminar mientras se muestra la pregunta
+        let elementoAEliminar = null;
+        let elementoAEditar = null;
+        let tipoAEditar = null;
+
+        const MESES = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+
+        // ---------- 2. Funciones de ayuda ----------
+
+        // Convierte "2023-01" en "Ene 2023"
+        function formatearMes(valor) {
+            const partes = valor.split('-');
+            return MESES[Number(partes[1]) - 1] + ' ' + partes[0];
+        }
+
+        // Muestra el mensaje "Aún no has agregado..." solo si la lista quedó vacía
+        function actualizarVacio(lista) {
+            const aviso = lista.closest('section').querySelector('.vacio');
+            aviso.hidden = lista.children.length > 0;
+        }
+
+        // Cierra un formulario, borra lo escrito y devuelve el botón "Agregar" a su estado normal
+        function cerrarFormulario(formulario) {
+            formulario.reset();
+            formulario.hidden = true;
+            document.querySelector('[aria-controls="' + formulario.id + '"]').setAttribute('aria-expanded', 'false');
+        }
+
+
+        // ---------- 3. Botón "Agregar": muestra el formulario ----------
+        document.querySelectorAll('.btn-agregar').forEach(function (boton) {
+            boton.addEventListener('click', function () {
+                const formulario = document.getElementById(boton.getAttribute('aria-controls'));
+                formulario.hidden = false;
+                boton.setAttribute('aria-expanded', 'true');
+                formulario.querySelector('input').focus();
+            });
+        });
+
+
+        // ---------- 4. Botón "Cancelar" del formulario: lo oculta y borra lo escrito ----------
+        document.querySelectorAll('[data-cancelar]').forEach(function (boton) {
+            boton.addEventListener('click', function () {
+                cerrarFormulario(boton.closest('form'));
+            });
+        });
+
+
+        // ---------- 5. Guardar una EXPERIENCIA nueva ----------
+        const campoFin = formExperiencia.elements.fin;
+
+        // Si la persona corrige la fecha, quitamos el mensaje de error
+        campoFin.addEventListener('input', function () {
+            campoFin.setCustomValidity('');
+        });
+
+        formExperiencia.addEventListener('submit', function (evento) {
+            evento.preventDefault(); // evita que la página se recargue
+
+            const inicio = formExperiencia.elements.inicio.value;
+            const fin = campoFin.value;
+
+            // La fecha de fin no puede ser anterior a la de inicio
+            if (fin && fin < inicio) {
+                campoFin.setCustomValidity('La fecha de fin no puede ser anterior al inicio.');
+                campoFin.reportValidity();
+                return;
+            }
+
+            // Copiamos el molde y le ponemos los datos escritos
+            const nuevo = plantillaExperiencia.content.firstElementChild.cloneNode(true);
+            nuevo.dataset.inicio = inicio;
+            nuevo.dataset.fin = fin;
+            nuevo.querySelector('.item-titulo').textContent = formExperiencia.elements.cargo.value.trim();
+            nuevo.querySelector('.item-empresa').textContent = formExperiencia.elements.empresa.value.trim();
+            nuevo.querySelector('.item-periodo').textContent =
+                formatearMes(inicio) + ' – ' + (fin ? formatearMes(fin) : 'Presente');
+
+            const descripcion = formExperiencia.elements.descripcion.value.trim();
+            if (descripcion) {
+                nuevo.querySelector('.item-descripcion').textContent = descripcion;
+            } else {
+                nuevo.querySelector('.item-descripcion').remove();
+            }
+
+            listaExperiencia.prepend(nuevo); // lo ponemos de primero
+            cerrarFormulario(formExperiencia);
+            actualizarVacio(listaExperiencia);
+        });
+
+
+        // ---------- 6. Guardar una FORMACIÓN nueva ----------
+        formFormacion.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+
+            const nuevo = plantillaFormacion.content.firstElementChild.cloneNode(true);
+            const periodo = formFormacion.elements.periodo.value.trim();
+            const institucion = formFormacion.elements.institucion.value.trim();
+            const estado = formFormacion.elements.estado.value;
+
+            nuevo.dataset.institucion = institucion;
+            nuevo.dataset.periodo = periodo;
+            nuevo.dataset.estado = estado;
+            nuevo.querySelector('.item-titulo').textContent = formFormacion.elements.titulo.value.trim();
+            nuevo.querySelector('.item-detalle').textContent = periodo ? institucion + ' · ' + periodo : institucion;
+            nuevo.querySelector('.insignia').textContent = formFormacion.elements.estado.selectedOptions[0].textContent;
+
+            listaFormacion.prepend(nuevo);
+            cerrarFormulario(formFormacion);
+            actualizarVacio(listaFormacion);
+        });
+
+        // ---------- 7. Botón editar: abre el formulario correspondiente ----------
+        document.addEventListener('click', function (evento) {
+            const boton = evento.target.closest('.btn-editar');
+            if (!boton) return;
+
+            elementoAEditar = boton.closest('li');
+            const esExperiencia = elementoAEditar.classList.contains('experiencia-item');
+            tipoAEditar = esExperiencia ? 'experiencia' : 'formacion';
+
+            formEditar.reset();
+            camposEditarExperiencia.disabled = !esExperiencia;
+            camposEditarExperiencia.hidden = !esExperiencia;
+            camposEditarFormacion.disabled = esExperiencia;
+            camposEditarFormacion.hidden = esExperiencia;
+
+            if (esExperiencia) {
+                dialogoEditarTitulo.textContent = 'Editar experiencia';
+                formEditar.elements.cargo.value = elementoAEditar.querySelector('.item-titulo').textContent;
+                formEditar.elements.empresa.value = elementoAEditar.querySelector('.item-empresa').textContent;
+                formEditar.elements.inicio.value = elementoAEditar.dataset.inicio || '';
+                formEditar.elements.fin.value = elementoAEditar.dataset.fin || '';
+                const descripcion = elementoAEditar.querySelector('.item-descripcion');
+                formEditar.elements.descripcion.value = descripcion ? descripcion.textContent : '';
+            } else {
+                dialogoEditarTitulo.textContent = 'Editar formación';
+                formEditar.elements.titulo.value = elementoAEditar.querySelector('.item-titulo').textContent;
+                formEditar.elements.institucion.value = elementoAEditar.dataset.institucion || '';
+                formEditar.elements.periodo.value = elementoAEditar.dataset.periodo || '';
+                formEditar.elements.estado.value = elementoAEditar.dataset.estado || 'titulado';
+            }
+
+            dialogoEditar.showModal();
+            (esExperiencia ? formEditar.elements.cargo : formEditar.elements.titulo).focus();
+        });
+
+        const campoFinEditar = formEditar.elements.fin;
+        campoFinEditar.addEventListener('input', function () {
+            campoFinEditar.setCustomValidity('');
+        });
+
+        formEditar.addEventListener('submit', function (evento) {
+            evento.preventDefault();
+            if (!elementoAEditar || !tipoAEditar) return;
+
+            if (tipoAEditar === 'experiencia') {
+                const inicio = formEditar.elements.inicio.value;
+                const fin = campoFinEditar.value;
+                if (fin && fin < inicio) {
+                    campoFinEditar.setCustomValidity('La fecha de fin no puede ser anterior al inicio.');
+                    campoFinEditar.reportValidity();
+                    return;
+                }
+
+                elementoAEditar.dataset.inicio = inicio;
+                elementoAEditar.dataset.fin = fin;
+                elementoAEditar.querySelector('.item-titulo').textContent = formEditar.elements.cargo.value.trim();
+                elementoAEditar.querySelector('.item-empresa').textContent = formEditar.elements.empresa.value.trim();
+                elementoAEditar.querySelector('.item-periodo').textContent =
+                    formatearMes(inicio) + ' – ' + (fin ? formatearMes(fin) : 'Presente');
+
+                const descripcion = formEditar.elements.descripcion.value.trim();
+                let parrafoDescripcion = elementoAEditar.querySelector('.item-descripcion');
+                if (descripcion) {
+                    if (!parrafoDescripcion) {
+                        parrafoDescripcion = document.createElement('p');
+                        parrafoDescripcion.className = 'item-descripcion';
+                        elementoAEditar.insertBefore(parrafoDescripcion, elementoAEditar.querySelector('.acciones-item'));
+                    }
+                    parrafoDescripcion.textContent = descripcion;
+                } else if (parrafoDescripcion) {
+                    parrafoDescripcion.remove();
+                }
+            } else {
+                const institucion = formEditar.elements.institucion.value.trim();
+                const periodo = formEditar.elements.periodo.value.trim();
+                const estado = formEditar.elements.estado.value;
+
+                elementoAEditar.dataset.institucion = institucion;
+                elementoAEditar.dataset.periodo = periodo;
+                elementoAEditar.dataset.estado = estado;
+                elementoAEditar.querySelector('.item-titulo').textContent = formEditar.elements.titulo.value.trim();
+                elementoAEditar.querySelector('.item-detalle').textContent =
+                    periodo ? institucion + ' · ' + periodo : institucion;
+                elementoAEditar.querySelector('.insignia').textContent =
+                    formEditar.elements.estado.selectedOptions[0].textContent;
+            }
+
+            dialogoEditar.close();
+        });
+
+        document.getElementById('btn-cancelar-edicion').addEventListener('click', function () {
+            dialogoEditar.close();
+        });
+
+        dialogoEditar.addEventListener('close', function () {
+            formEditar.reset();
+            camposEditarExperiencia.disabled = true;
+            camposEditarExperiencia.hidden = true;
+            camposEditarFormacion.disabled = true;
+            camposEditarFormacion.hidden = true;
+            elementoAEditar = null;
+            tipoAEditar = null;
+        });
+
+        // ---------- 8. Botón de eliminar (papelera): abre la mini pantalla ----------
+        // Escuchamos los clics en toda la página para que también funcione
+        // con los elementos que se agreguen después.
+        document.addEventListener('click', function (evento) {
+            const boton = evento.target.closest('.btn-eliminar');
+            if (!boton) return; // si no se hizo clic en una papelera, no hacemos nada
+
+            elementoAEliminar = boton.closest('li');
+            const esExperiencia = elementoAEliminar.classList.contains('experiencia-item');
+            const nombre = elementoAEliminar.querySelector('.item-titulo').textContent;
+
+            dialogoTitulo.textContent = esExperiencia ? '¿Eliminar esta experiencia?' : '¿Eliminar esta formación?';
+            dialogoTexto.textContent = 'Se eliminará «' + nombre + '». Esta acción no se puede deshacer.';
+            dialogo.showModal();
+        });
+
+        // "Eliminar" en la mini pantalla: borra el elemento
+        document.getElementById('btn-confirmar-eliminar').addEventListener('click', function () {
+            const lista = elementoAEliminar.parentElement;
+            elementoAEliminar.remove();
+            elementoAEliminar = null;
+            actualizarVacio(lista);
+            dialogo.close();
+        });
+
+        // "Cancelar" en la mini pantalla: solo la cierra
+        document.getElementById('btn-cancelar-eliminar').addEventListener('click', function () {
+            dialogo.close();
+        });
+
+        // Si se cierra de cualquier forma (por ejemplo con la tecla Esc), olvidamos el elemento
+        dialogo.addEventListener('close', function () {
+            elementoAEliminar = null;
+        });
+    </script>
+
+</body>
+</html>

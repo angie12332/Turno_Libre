@@ -5,8 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mi Perfil | Turno Libre</title>
     <link rel="stylesheet" href="../../CSS/cssKaren/mi_perfil.css">
+    <link rel="stylesheet" href="../../CSS/pantallas.css">
+
 </head>
-<body>
+<body class="portal-empleado">
+
 
     <!-- ========== BARRA SUPERIOR ========== -->
     <header>
@@ -19,29 +22,47 @@
             <li><a href="">Empleador</a></li>
             <li><a href="">Administrador</a></li>
         </ul>
+
+        <p class="migas">› Editar Perfil</p>
     </header>
 
     <!-- ========== MENÚ LATERAL ========== -->
     <aside>
         <section class="lateral_arriba">
             <h1>Turno Libre</h1>
-            <p>Portal del empleador</p>
+            <p>Portal del empleado</p>
         </section>
 
         <nav class="menu">
-            <h5>Vacantes</h5>
-            <ul>
-                <li><a href="" class="activo">👤 Mi Perfil</a></li>
-                <li><a href="">✏️ Editar Perfil</a></li>
-            </ul>
-
-            <!-- Para agregar un grupo nuevo, copia esto y cambia los textos:
             <h5>Turnos</h5>
             <ul>
-                <li><a href="gestion_turnos.html">📅 Gestión de Turnos</a></li>
+                <li><a href="">📅 Mis Turnos</a></li>
+                <li><a href="">🕒 Detalle de Turno</a></li>
             </ul>
-            -->
+
+            <h5>Comunicación</h5>
+            <ul>
+                <li><a href="">💬 Mensajería</a></li>
+                <li><a href="">🔔 Notificaciones</a></li>
+            </ul>
+
+            <h5>Cuenta</h5>
+            <ul>
+                <li><a href="Mi_perfil.html" class="activo">👤 Mi Perfil</a></li>
+                <li><a href="Editar_perfil.html">✏️ Editar Perfil</a></li>
+                <li><a href="Disponibilidad.html">📅 Disponibilidad</a></li>
+                <li><a href="experiencia.html">💼 Experiencia</a></li>
+                <li><a href="Calificaciones.html">⭐ Calificaciones</a></li>
+            </ul>
         </nav>
+
+       <article class="usuario">
+            <img class="avatar-mini" src="../../img/kaaaaa.jpg" alt="Foto de Karen Melo">
+            <p>
+                <strong>Karen Melo</strong>
+                <span>Empleado</span>
+            </p>
+        </article>
     </aside>
 
     <!-- ========== CONTENIDO PRINCIPAL ========== -->
@@ -53,7 +74,7 @@
                 <h2>Mi Perfil</h2>
                 <p>Información pública visible para empleadores</p>
             </hgroup>
-            <a href="editar_perfil.html" class="btn">Editar perfil</a>
+            <a href="Editar_perfil.html" class="btn">Editar perfil</a>
         </header>
 
         <!-- ---------- Columna izquierda ---------- -->
@@ -194,7 +215,7 @@
             <section class="disponibilidad">
                 <header>
                     <h2>Disponibilidad</h2>
-                    <a href="disponibilidad.html" class="btn-secundario">Editar</a>
+                    <a href="Disponibilidad.html" class="btn-secundario">Editar</a>
                 </header>
 
                 <ul class="dias">
@@ -207,9 +228,7 @@
                     <li class="unavailable"><abbr title="Domingo">D</abbr></li>
                 </ul>
             </section>
-
         </section>
-
     </main>
 </body>
 </html>
