@@ -40,7 +40,7 @@
             </p>
 
             <!-- Formulario -->
-            <form>
+            <form id="form-login">
 
                 <!-- Correo -->
                 <div class="mb-3">
@@ -106,7 +106,7 @@
             <!-- Registro -->
             <p class="registro">
                 ¿No tienes cuenta?
-                <a href="paginas/paginas de alexa/sing-up.html">Regístrate</a>
+                <a href="../paginas de alexa/sing-up.html">Regístrate</a>
             </p>
 
         </div>
@@ -114,6 +114,11 @@
     </div>
 
     <script>
+        document.getElementById("form-login").addEventListener("submit", function (evento) {
+            evento.preventDefault();
+            window.location.href = "../paginas de angie/index.html";
+        });
+
         function mostrarContrasena() {
             const campo = document.getElementById("contrasena");
             const icono = document.getElementById("icono-ojo");
