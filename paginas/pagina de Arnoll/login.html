@@ -40,7 +40,7 @@
             </p>
 
             <!-- Formulario -->
-            <form id="form-login">
+            <form id="form-login" action="../paginas de angie/index.html" method="get">
 
                 <!-- Correo -->
                 <div class="mb-3">
@@ -114,11 +114,6 @@
     </div>
 
     <script>
-        document.getElementById("form-login").addEventListener("submit", function (evento) {
-            evento.preventDefault();
-            window.location.href = "../paginas de angie/index.html";
-        });
-
         function mostrarContrasena() {
             const campo = document.getElementById("contrasena");
             const icono = document.getElementById("icono-ojo");
