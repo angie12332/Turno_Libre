@@ -1,0 +1,539 @@
+/* ==========================================================
+   TURNO LIBRE · Pantalla "Editar Perfil"
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. VARIABLES
+   ---------------------------------------------------------- */
+:root {
+  --fondo-pagina: #0b1a28;
+  --tarjeta: #ffffff;
+
+  --texto: #0f2233;
+  --texto-suave: #6b7f95;
+  --linea: #dfe5ec;
+
+  --turquesa: #3dd6c3;
+  --turquesa-oscuro: #0f2233;
+  --azul-claro: #4a9fd4;
+
+  --radio: 12px;
+  --espacio: 16px;
+}
+
+
+/* ----------------------------------------------------------
+   2. REINICIO BÁSICO + ESTRUCTURA DEL BODY
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo-pagina);
+
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 56px 1fr;
+  grid-template-areas:
+    "cabecera cabecera"
+    "menu     principal";
+  min-height: 100vh;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+
+/* ----------------------------------------------------------
+   3. BARRA SUPERIOR
+   "body > header" = solo el header que es hijo directo del body
+   ---------------------------------------------------------- */
+body > header {
+  grid-area: cabecera;
+  background-color: #070e16;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 24px;
+}
+
+body > header h2 {
+  font-size: 20px;
+  color: white;
+}
+
+body > header ul {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+body > header li {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #9bb3a6;
+}
+
+body > header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body > header a:hover {
+  color: white;
+}
+
+body > header li.activo {
+  background: #1e3a5f;
+  color: #60a5fa;
+}
+
+/* "› Editar Perfil" (dónde estás) */
+.migas {
+  font-size: 14px;
+  color: #7f9bb0;
+}
+
+/* Botón de la derecha. margin-left:auto lo empuja al extremo */
+.todas-pantallas {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid #23505d;
+  border-radius: 8px;
+  background: transparent;
+  color: #b6c8d4;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.todas-pantallas:hover {
+  color: white;
+  border-color: #3a7384;
+}
+
+
+/* ----------------------------------------------------------
+   4. MENÚ LATERAL
+   ---------------------------------------------------------- */
+body > aside {
+  grid-area: menu;
+  background-color: #1b3a4b;
+  display: flex;
+  flex-direction: column;   /* apila: título, menú, usuario */
+}
+
+.lateral_arriba {
+  padding: 24px;
+  border-bottom: 1px solid #23505d;
+}
+
+.lateral_arriba h1 {
+  font-size: 22px;
+  color: white;
+}
+
+.lateral_arriba p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #4ec3a6;
+}
+
+.menu {
+  padding: 24px 16px 0;
+}
+
+.menu h5 {
+  margin: 0 0 12px 8px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7f9bb0;
+}
+
+.menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
+  list-style: none;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  color: #b6c8d4;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.menu a.activo {
+  background: #23505d;
+  color: #4ecdc4;
+}
+
+/* Usuario al final del menú. margin-top:auto lo manda abajo del todo */
+.usuario {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid #23505d;
+}
+
+.avatar-mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e3f6e, var(--turquesa));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.usuario strong {
+  display: block;
+  color: white;
+  font-size: 14px;
+}
+
+.usuario p span {
+  display: block;
+  font-size: 12px;
+  color: #8fb0c0;
+}
+
+
+/* ----------------------------------------------------------
+   5. CONTENIDO PRINCIPAL
+   ---------------------------------------------------------- */
+main {
+  grid-area: principal;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.pagina-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espacio);
+  margin-bottom: 24px;
+}
+
+.pagina-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.pagina-header p {
+  font-size: 14px;
+  color: #8da2b5;
+}
+
+/* El formulario apila las tarjetas con espacio entre ellas */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio);
+}
+
+
+/* ----------------------------------------------------------
+   6. TARJETAS
+   ---------------------------------------------------------- */
+.tarjeta {
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  padding: 24px;
+}
+
+.tarjeta h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+
+/* ----------------------------------------------------------
+   7. BOTONES
+   ---------------------------------------------------------- */
+.btn,
+.btn-secundario,
+.btn-cancelar {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Guardar cambios (turquesa) */
+.btn {
+  background: var(--turquesa);
+  color: var(--turquesa-oscuro);
+  border: 1px solid var(--turquesa);
+}
+
+/* Subir nueva foto (blanco con borde oscuro) */
+.btn-secundario {
+  background: #fff;
+  color: var(--texto);
+  border: 1px solid var(--texto);
+}
+
+/* Cancelar (sobre el fondo oscuro) */
+.btn-cancelar {
+  background: transparent;
+  color: #8da2b5;
+  border: 1px solid #dfe8ef;
+}
+
+.btn:hover,
+.btn-secundario:hover,
+.btn-cancelar:hover {
+  opacity: 0.85;
+}
+
+.btn:focus-visible,
+.btn-secundario:focus-visible,
+.btn-cancelar:focus-visible {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+
+/* ----------------------------------------------------------
+   8. FOTO DE PERFIL
+   ---------------------------------------------------------- */
+.foto-fila {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.foto-perfil {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;           /* que no se encoja si falta espacio */
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e3f6e, var(--turquesa));
+}
+
+.foto-perfil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.foto-subir {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.foto-subir p {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+/* El <input type="file"> real se oculta visualmente (pero sigue
+   funcionando con teclado y lectores de pantalla). El <label>
+   hace de botón bonito. */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.oculto:focus-visible + label {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+
+/* ----------------------------------------------------------
+   9. CAMPOS DEL FORMULARIO
+   ---------------------------------------------------------- */
+
+/* Cuadrícula de 2 columnas */
+.campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Un campo que ocupa las 2 columnas */
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+/* Cada campo = etiqueta arriba + caja debajo */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo span,
+legend {
+  font-size: 14px;
+  color: #2a3b4d;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+  font: inherit;
+  font-size: 14px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;         /* solo se puede estirar hacia abajo */
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid rgba(61, 214, 195, 0.4);
+  border-color: var(--turquesa);
+}
+
+
+/* ----------------------------------------------------------
+   10. RUBROS DE INTERÉS (casillas en forma de pastilla)
+   ---------------------------------------------------------- */
+.rubros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid #e3e8ee;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.chip input {
+  accent-color: var(--turquesa);  /* color de la casilla marcada */
+  margin: 0;
+}
+
+.chip:hover {
+  border-color: var(--turquesa);
+}
+
+
+/* ----------------------------------------------------------
+   11. BOTONES FINALES
+   ---------------------------------------------------------- */
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+
+/* ----------------------------------------------------------
+   12. VERSIÓN PARA CELULAR (800px o menos)
+   ---------------------------------------------------------- */
+@media (max-width: 800px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 56px auto 1fr;
+    grid-template-areas:
+      "cabecera"
+      "menu"
+      "principal";
+  }
+
+  .migas,
+  .todas-pantallas {
+    display: none;
+  }
+
+  main {
+    padding: 20px 16px;
+  }
+
+  .campos {
+    grid-template-columns: 1fr;   /* una sola columna */
+  }
+
+  .foto-fila {
+    flex-wrap: wrap;
+  }
+}

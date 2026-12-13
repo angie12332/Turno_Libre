@@ -1,0 +1,150 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  width: 100%;
+  max-width: 1440px;
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+body > main {
+  width: 100% !important;
+  max-width: 1440px !important;
+  margin-right: 0 !important;
+  margin-left: 0 !important;
+}
+
+body:has(> aside) {
+  grid-template-columns: 250px minmax(0, 1fr) !important;
+  grid-template-rows: 56px minmax(calc(100vh - 56px), auto) !important;
+}
+
+body:has(> aside) > aside {
+  min-height: calc(100vh - 56px);
+}
+
+body.portal-empleado {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+body.portal-empleado > header {
+  font-size: 14px;
+}
+
+body.portal-empleado > header > article h2,
+body.portal-empleado .marca {
+  font-size: clamp(14px, 1.3vw, 20px) !important;
+}
+
+body.portal-empleado > header ul a {
+  font-size: 14px !important;
+}
+
+body.portal-empleado .selector-rol a {
+  font-size: 14px;
+}
+
+body.portal-empleado .migas {
+  font-size: 14px;
+}
+
+body.portal-empleado .menu h5,
+body.portal-empleado .menu h2 {
+  font-size: 13px;
+}
+
+body.portal-empleado .menu a {
+  font-size: 16px !important;
+}
+
+body.portal-empleado .usuario strong {
+  font-size: 14px;
+}
+
+body.portal-empleado .usuario p span {
+  font-size: 12px;
+}
+
+body.portal-empleado .avatar-mini {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+body.portal-empleado > main > .perfil-header h2,
+body.portal-empleado > main > .pagina-header h2 {
+  font-size: clamp(21px, 2vw, 24px) !important;
+}
+
+body.portal-empleado > main > .perfil-header p,
+body.portal-empleado > main > .pagina-header p {
+  font-size: clamp(13px, 1vw, 14px) !important;
+}
+
+main,
+section,
+article,
+header,
+aside,
+nav {
+  min-width: 0;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
+
+@media (max-width: 800px) {
+  body:has(> aside) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: 56px auto minmax(0, 1fr) !important;
+    grid-template-areas:
+      "cabecera"
+      "menu"
+      "principal" !important;
+  }
+
+  body:has(> aside) > aside {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  body.portal-empleado > header {
+    gap: 8px;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  body.portal-empleado > header > article h2,
+  body.portal-empleado .marca {
+    font-size: 14px !important;
+  }
+
+  body.portal-empleado > header ul a,
+  body.portal-empleado .selector-rol a {
+    font-size: 10px !important;
+  }
+
+  body.portal-empleado .migas {
+    display: none;
+  }
+}

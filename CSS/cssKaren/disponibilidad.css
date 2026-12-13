@@ -1,0 +1,556 @@
+/* ==========================================================
+   TURNO LIBRE · Pantalla "Mi Disponibilidad"
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. VARIABLES
+   ---------------------------------------------------------- */
+:root {
+  --fondo-pagina: #0b1a28;
+  --tarjeta: #ffffff;
+
+  --texto: #0f2233;
+  --texto-suave: #6b7f95;
+  --linea: #dfe5ec;
+  --linea-suave: #eef1f5;
+
+  --turquesa: #3dd6c3;
+  --turquesa-oscuro: #0f2233;
+  --azul-claro: #4a9fd4;
+  --verde-celda: #05d78f;       /* verde de las casillas marcadas */
+
+  --radio: 14px;
+  --espacio: 16px;
+}
+
+
+/* ----------------------------------------------------------
+   2. REINICIO BÁSICO + ESTRUCTURA DEL BODY
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo-pagina);
+
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 56px 1fr;
+  grid-template-areas:
+    "cabecera cabecera"
+    "menu     principal";
+  min-height: 100vh;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+
+/* ----------------------------------------------------------
+   3. BARRA SUPERIOR
+   ---------------------------------------------------------- */
+body > header {
+  grid-area: cabecera;
+  background-color: #070e16;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 24px;
+}
+
+body > header h2 {
+  font-size: 20px;
+  color: white;
+}
+
+body > header ul {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+body > header li {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #9bb3a6;
+}
+
+body > header a {
+  color: inherit;
+  text-decoration: none;
+}
+
+body > header a:hover {
+  color: white;
+}
+
+body > header li.activo {
+  background: #1e3a5f;
+  color: #60a5fa;
+}
+
+/* "› Disponibilidad" (dónde estás) */
+.migas {
+  font-size: 14px;
+  color: #7f9bb0;
+}
+
+
+/* ----------------------------------------------------------
+   4. MENÚ LATERAL
+   ---------------------------------------------------------- */
+body > aside {
+  grid-area: menu;
+  background-color: #1b3a4b;
+  display: flex;
+  flex-direction: column;
+}
+
+.lateral_arriba {
+  padding: 24px;
+  border-bottom: 1px solid #23505d;
+}
+
+.lateral_arriba h1 {
+  font-size: 22px;
+  color: white;
+}
+
+.lateral_arriba p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #4ec3a6;
+}
+
+.menu {
+  padding: 24px 16px 0;
+}
+
+.menu h5 {
+  margin: 0 0 12px 8px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #7f9bb0;
+}
+
+.menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 24px;
+  list-style: none;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  color: #b6c8d4;
+  font-size: 16px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.menu a.activo {
+  background: #23505d;
+  color: #4ecdc4;
+}
+
+.usuario {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid #23505d;
+}
+
+.avatar-mini {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1e3f6e, var(--turquesa));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.usuario strong {
+  display: block;
+  color: white;
+  font-size: 14px;
+}
+
+.usuario p span {
+  display: block;
+  font-size: 12px;
+  color: #8fb0c0;
+}
+
+
+/* ----------------------------------------------------------
+   5. CONTENIDO PRINCIPAL
+   ---------------------------------------------------------- */
+main {
+  grid-area: principal;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.pagina-header {
+  margin-bottom: 24px;
+}
+
+.pagina-header h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.pagina-header p {
+  font-size: 15px;
+  color: #8da2b5;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio);
+}
+
+
+/* ----------------------------------------------------------
+   6. TARJETAS
+   ---------------------------------------------------------- */
+.tarjeta {
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  padding: 24px;
+}
+
+.tarjeta h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+/* La tarjeta de la tabla no tiene padding: cada parte lo pone
+   por su cuenta, y overflow:hidden recorta las esquinas. */
+.tarjeta-tabla {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tarjeta-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--linea-suave);
+}
+
+.tarjeta-cabecera h3 {
+  margin-bottom: 2px;
+}
+
+.tarjeta-cabecera p {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+
+/* ----------------------------------------------------------
+   7. LEYENDA (cuadritos "Disponible" / "No disponible")
+   ---------------------------------------------------------- */
+.leyenda {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leyenda li::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+.ley-disponible::before {
+  background: var(--verde-celda);
+}
+
+.ley-no::before {
+  background: #e6ebf1;
+}
+
+
+/* ----------------------------------------------------------
+   8. TABLA DE DISPONIBILIDAD
+   ---------------------------------------------------------- */
+.tabla-scroll {
+  overflow-x: auto;          /* en pantallas chicas, scroll lateral */
+}
+
+.tabla-disponibilidad {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse; /* une los bordes de las celdas */
+}
+
+/* Encabezados de las columnas (Lunes, Martes...) */
+.tabla-disponibilidad thead th {
+  padding: 16px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5b6d;
+  text-align: center;
+}
+
+.tabla-disponibilidad thead th:first-child {
+  padding-left: 24px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+/* Cada fila */
+.tabla-disponibilidad tbody tr {
+  border-top: 1px solid var(--linea-suave);
+}
+
+/* Nombre del turno (Madrugada, Mañana...) */
+.tabla-disponibilidad tbody th {
+  padding: 14px 8px 14px 24px;
+  width: 22%;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2a3b4d;
+}
+
+/* La hora debajo del nombre */
+.tabla-disponibilidad tbody th span {
+  display: block;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.tabla-disponibilidad td {
+  padding: 10px 8px;
+  text-align: center;
+}
+
+
+/* ----------------------------------------------------------
+   9. CASILLAS-CELDA
+   El <input type="checkbox"> real se oculta y se dibuja un
+   cuadro (.caja) que cambia según esté marcado o no.
+   ---------------------------------------------------------- */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.celda {
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* Cuadro vacío (no disponible) */
+.caja {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e8ecf1;
+  border-radius: 10px;
+  background: #f5f7fa;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.celda:hover .caja {
+  border-color: var(--verde-celda);
+}
+
+/* Cuadro marcado (disponible): fondo verde y palomita */
+.oculto:checked + .caja {
+  background: var(--verde-celda);
+  border-color: var(--verde-celda);
+}
+
+.oculto:checked + .caja::after {
+  content: "✓";
+}
+
+/* Para quien navega con teclado */
+.oculto:focus-visible + .caja {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+
+/* ----------------------------------------------------------
+   10. RESUMEN + BOTÓN GUARDAR
+   ---------------------------------------------------------- */
+.resumen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  background: #f8fafc;
+  border-top: 1px solid var(--linea-suave);
+}
+
+.resumen p {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.resumen strong {
+  color: var(--texto);
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--turquesa);
+  border-radius: 8px;
+  background: var(--turquesa);
+  color: var(--turquesa-oscuro);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+
+/* ----------------------------------------------------------
+   11. PREFERENCIAS ADICIONALES (selects)
+   ---------------------------------------------------------- */
+.campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo span {
+  font-size: 14px;
+  color: #2a3b4d;
+}
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+select:focus {
+  outline: 2px solid rgba(61, 214, 195, 0.4);
+  border-color: var(--turquesa);
+}
+
+
+/* ----------------------------------------------------------
+   12. VERSIÓN PARA CELULAR (800px o menos)
+   ---------------------------------------------------------- */
+@media (max-width: 800px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 56px auto 1fr;
+    grid-template-areas:
+      "cabecera"
+      "menu"
+      "principal";
+  }
+
+  .migas {
+    display: none;
+  }
+
+  main {
+    padding: 20px 16px;
+  }
+
+  .tarjeta-cabecera,
+  .resumen {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .campos {
+    grid-template-columns: 1fr;
+  }
+}

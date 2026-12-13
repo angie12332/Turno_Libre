@@ -1,0 +1,295 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #101b2d;
+    color: white;
+}
+
+.pagina {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* BARRA LATERAL */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    background-color: #111c30;
+    padding: 30px 22px;
+    border-right: 1px solid #293750;
+}
+
+.sidebar h5 {
+    font-size: 17px;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.grupo-filtro {
+    margin-bottom: 22px;
+}
+
+.grupo-filtro > label {
+    display: block;
+    font-size: 11px;
+    color: #aebbd0;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.grupo-filtro .form-select {
+    background-color: #f1f1f1;
+    font-size: 13px;
+    border-radius: 9px;
+    padding: 10px;
+}
+
+.opcion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.opcion input {
+    width: 16px;
+    height: 16px;
+    accent-color: #4d83ce;
+}
+
+.opcion label {
+    color: #d5deeb;
+}
+
+.btn-limpiar {
+    width: 100%;
+    font-size: 12px;
+    padding: 9px;
+    border-radius: 7px;
+}
+
+
+/* CONTENIDO PRINCIPAL */
+
+.contenido {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 28px;
+}
+
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #aebbd0;
+}
+
+.buscador input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.buscador input::placeholder {
+    color: #aebbd0;
+}
+
+.ordenar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #aebbd0;
+}
+
+.ordenar select {
+    background: transparent;
+    border: none;
+    color: #cbd8ed;
+    outline: none;
+    font-size: 14px;
+}
+
+.ordenar option {
+    color: #111;
+}
+
+
+/* TARJETAS DE EMPLEOS */
+
+.lista-empleos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.tarjeta-empleo {
+    background-color: #f7f7f3;
+    color: #26354a;
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.parte-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+.letra {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #315d9e, #173c70);
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.favorito {
+    font-size: 17px;
+    color: #b8c0c8;
+    cursor: pointer;
+}
+
+.favorito.activo {
+    color: #d66c78;
+}
+
+.tarjeta-empleo h5 {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.empresa {
+    color: #7e8997;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.dato {
+    color: #8995a4;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.dato i {
+    margin-right: 5px;
+}
+
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 13px;
+    margin-bottom: 20px;
+}
+
+.etiquetas span {
+    font-size: 10px;
+    color: #63758d;
+    padding: 5px 8px;
+    border-radius: 15px;
+    background-color: #edf0f4;
+}
+
+.etiquetas span:first-child {
+    background-color: #e1edf9;
+    color: #3e79b9;
+}
+
+.calificacion {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.calificacion span {
+    color: #e6b93e;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.calificacion small {
+    font-size: 10px;
+    color: #8b95a2;
+}
+
+.calificacion small:last-child {
+    margin-left: auto;
+}
+
+.boton-detalles {
+    display: block;
+    width: 100%;
+    background-color: #315f9b;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.boton-detalles:hover {
+    background-color: #244875;
+    color: white;
+}
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .lista-empleos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .pagina {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        border-right: none;
+        border-bottom: 1px solid #293750;
+    }
+
+    .contenido {
+        padding: 22px 15px;
+    }
+
+    .lista-empleos {
+        grid-template-columns: 1fr;
+    }
+
+    .encabezado {
+        flex-wrap: wrap;
+    }
+}
