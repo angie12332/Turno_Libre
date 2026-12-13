@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mensajería</title>
+</head>
+<body>
+
+    <!-- Lista de conversaciones -->
+    <aside aria-label="Conversaciones">
+        <h2>Mensajería</h2>
+
+        <form role="search">
+            <label for="buscar">Buscar conversación</label>
+            <input type="search" id="buscar" placeholder="Buscar...">
+        </form>
+
+        <ul>
+            <!-- Conversación activa -->
+            <li>
+                <a href="#" aria-current="true">
+                    <span>AM</span>
+                    <strong>Ana Martínez</strong>
+                    <time datetime="11:00">11:00</time>
+                    <p>Perfecto, estaré puntual el martes.</p>
+                    <small>Barista</small>
+                    <span aria-label="1 mensaje sin leer">1</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <span>JG</span>
+                    <strong>Juan García</strong>
+                    <time>Ayer</time>
+                    <p>Muchas gracias, hasta el martes</p>
+                    <small>Barista</small>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Conversación -->
+    <main>
+
+        <header>
+            <span>AM</span>
+            <h1>Ana Martínez</h1>
+            <p>Barista</p>
+        </header>
+
+        <section aria-label="Mensajes">
+
+            <!-- Enviado por el empleador -->
+            <article class="enviado">
+                <p>Hola Ana, te contactamos porque tu postulación al cargo de Barista fue aprobada.</p>
+                <time datetime="10:00">10:00</time>
+            </article>
+
+            <!-- Recibido -->
+            <article class="recibido">
+                <p>¡Qué buena noticia! Gracias por considerar mi postulación.</p>
+                <time datetime="10:30">10:30</time>
+            </article>
+
+            <article class="enviado">
+                <p>El turno sería el martes 2 de septiembre a las 07:00 en nuestra sucursal de Providencia.</p>
+                <time datetime="10:45">10:45</time>
+            </article>
+
+            <article class="recibido">
+                <p>Perfecto, estaré puntual el martes.</p>
+                <time datetime="11:00">11:00</time>
+            </article>
+
+        </section>
+
+        <!-- Escribir mensaje -->
+        <form>
+            <label for="mensaje">Mensaje</label>
+            <input type="text" id="mensaje" placeholder="Escribe un mensaje...">
+            <button type="submit" aria-label="Enviar mensaje">Enviar</button>
+        </form>
+
+    </main>
+
+</body>
+</html>
+
+
+</body>
+</html>
