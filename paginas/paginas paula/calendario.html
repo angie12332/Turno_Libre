@@ -1,125 +1,115 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calificaciones</title>
-    <link rel="stylesheet" href="../../CSS/base.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turno Libre · Calendario de turnos</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/cssPaula/calendario.css">
 </head>
-<body>
-    <header>
-        <img class="header-logo" src="../../img/logo.jpeg" alt="Turno Libre">
-        <article><h2>Turno Libre</h2></article>
-        <ul>
-            <li><a href="../paginas karen/Mi_perfil.html">Empleado</a></li>
-            <li class="activo">Empleador</li>
-            <li><a href="../paginas de angie/Panel_administrador.html">Administrador</a></li>
-        </ul>
-    </header>
-    <aside>
-        <section class="lateral_arriba">
-            <h1>Turno Libre</h1>
-            <p>Portal del empleador</p>
-        </section>
-        <nav class="menu">
-            <h5>Vacantes</h5>
-            <ul>
-                <li><a href="../paginas de alexa/mis_vacantes.html">💼 Mis Vacantes</a></li>
-                <li><a href="../paginas de alexa/postulantes.html">👥 Postulantes</a></li>
-            </ul>
-            <h5>Turnos</h5>
-            <ul><li><a href="gestion-turnos.html">📅 Gestión de Turnos</a></li></ul>
-            <h5>Comunicación</h5>
-            <ul>
-                <li><a href="mensajeria.html">💬 Mensajería</a></li>
-                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
-            </ul>
-        </nav>
-    </aside>
+<body class="demo">
+<main class="pagina">
+  <h1>Mis turnos</h1>
+  <p class="sub">Navega por los meses con las flechas ‹ ›. Pasa el cursor sobre un turno para ver la empresa y el horario.</p>
 
-    <main>
+  <!-- ====== COMPONENTE CALENDARIO: copia desde aquí ====== -->
+<section class="cal" id="calendario">
+  <input type="radio" name="mes" id="m01" class="mr">
+  <input type="radio" name="mes" id="m02" class="mr">
+  <input type="radio" name="mes" id="m03" class="mr" checked>
+  <input type="radio" name="mes" id="m04" class="mr">
+  <input type="radio" name="mes" id="m05" class="mr">
+  <input type="radio" name="mes" id="m06" class="mr">
+  <input type="radio" name="mes" id="m07" class="mr">
+  <input type="radio" name="mes" id="m08" class="mr">
+  <input type="radio" name="mes" id="m09" class="mr">
+  <input type="radio" name="mes" id="m10" class="mr">
+  <input type="radio" name="mes" id="m11" class="mr">
+  <input type="radio" name="mes" id="m12" class="mr">
+  <input type="radio" name="mes" id="m13" class="mr">
+  <input type="radio" name="mes" id="m14" class="mr">
+  <input type="radio" name="mes" id="m15" class="mr">
 
-        <header>
-            <h1>Calificaciones</h1>
-            <p>Evaluaciones de tu empresa como empleador</p>
-        </header>
+  <div class="mes m01">
+    <div class="cab"><h2>Octubre 2026</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><span class="b off">‹</span><label for="m02" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:4">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30<li>31</ol>
+  </div>
+  <div class="mes m02">
+    <div class="cab"><h2>Noviembre 2026</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m01" class="b" aria-label="Mes anterior">‹</label><label for="m03" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:7">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30</ol>
+  </div>
+  <div class="mes m03">
+    <div class="cab"><h2>Diciembre 2026</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m02" class="b" aria-label="Mes anterior">‹</label><label for="m04" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:2">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li class="hoy">14<li>15<b class="ok" title="Hotel Hyatt Centric · 18:00 - 02:00">Garzón de Eventos</b><li>16<li>17<li>18<b class="pe" title="Samsung Retail · 10:00 - 20:00">Promotor Samsung</b><b class="ok" title="Falabella · 21:00 - 23:00">Cajero de Temporada</b><li>19<li>20<li>21<li>22<b class="pe" title="Walmart · 22:00 - 06:00">Bodeguero Nocturno</b><li>23<li>24<li>25<li>26<li>27<li>28<b class="ok" title="Mercado Libre · 07:00 - 15:00">Asistente de Logística</b><li>29<li>30<li>31</ol>
+  </div>
+  <div class="mes m04">
+    <div class="cab"><h2>Enero 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m03" class="b" aria-label="Mes anterior">‹</label><label for="m05" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:5">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<b class="ok" title="Hotel Hyatt Centric · 18:00 - 02:00">Garzón de Eventos</b><li>10<li>11<li>12<li>13<li>14<li>15<li>16<b class="pe" title="Samsung Retail · 10:00 - 20:00">Promotor Samsung</b><li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30<li>31</ol>
+  </div>
+  <div class="mes m05">
+    <div class="cab"><h2>Febrero 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m04" class="b" aria-label="Mes anterior">‹</label><label for="m06" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:1">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28</ol>
+  </div>
+  <div class="mes m06">
+    <div class="cab"><h2>Marzo 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m05" class="b" aria-label="Mes anterior">‹</label><label for="m07" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:1">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30<li>31</ol>
+  </div>
+  <div class="mes m07">
+    <div class="cab"><h2>Abril 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m06" class="b" aria-label="Mes anterior">‹</label><label for="m08" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:4">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30</ol>
+  </div>
+  <div class="mes m08">
+    <div class="cab"><h2>Mayo 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m07" class="b" aria-label="Mes anterior">‹</label><label for="m09" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:6">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30<li>31</ol>
+  </div>
+  <div class="mes m09">
+    <div class="cab"><h2>Junio 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m08" class="b" aria-label="Mes anterior">‹</label><label for="m10" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:2">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30</ol>
+  </div>
+  <div class="mes m10">
+    <div class="cab"><h2>Julio 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m09" class="b" aria-label="Mes anterior">‹</label><label for="m11" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:4">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30<li>31</ol>
+  </div>
+  <div class="mes m11">
+    <div class="cab"><h2>Agosto 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m10" class="b" aria-label="Mes anterior">‹</label><label for="m12" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:7">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30<li>31</ol>
+  </div>
+  <div class="mes m12">
+    <div class="cab"><h2>Septiembre 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m11" class="b" aria-label="Mes anterior">‹</label><label for="m13" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:3">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30</ol>
+  </div>
+  <div class="mes m13">
+    <div class="cab"><h2>Octubre 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m12" class="b" aria-label="Mes anterior">‹</label><label for="m14" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:5">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30<li>31</ol>
+  </div>
+  <div class="mes m14">
+    <div class="cab"><h2>Noviembre 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m13" class="b" aria-label="Mes anterior">‹</label><label for="m15" class="b" aria-label="Mes siguiente">›</label></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:1">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30</ol>
+  </div>
+  <div class="mes m15">
+    <div class="cab"><h2>Diciembre 2027</h2><div class="nav"><label for="m03" class="b hoy-b">Hoy</label><label for="m14" class="b" aria-label="Mes anterior">‹</label><span class="b off">›</span></div></div>
+    <ol class="sem"><li>Lun<li>Mar<li>Mié<li>Jue<li>Vie<li>Sáb<li>Dom</ol>
+    <ol class="dias"><li style="grid-column:3">1<li>2<li>3<li>4<li>5<li>6<li>7<li>8<li>9<li>10<li>11<li>12<li>13<li>14<li>15<li>16<li>17<li>18<li>19<li>20<li>21<li>22<li>23<li>24<li>25<li>26<li>27<li>28<li>29<li>30<li>31</ol>
+  </div>
+  <a href="/paginas/paginas paula/gestion-turnos.html" class="btn btn--secundario">Volver</a>
 
-        <!-- Resumen -->
-        <section aria-label="Resumen">
-            <article>
-                <span aria-hidden="true">☆</span>
-                <p>4.7</p>
-                <p>Calificación promedio</p>
-            </article>
-
-            <article>
-                <span aria-hidden="true">👥</span>
-                <p>138</p>
-                <p>Total reseñas</p>
-            </article>
-
-            <article>
-                <span aria-hidden="true">↗</span>
-                <p>#12</p>
-                <p>Posición ranking</p>
-            </article>
-        </section>
-
-        <!-- Pestañas -->
-        <nav aria-label="Tipo de calificaciones">
-            <button type="button" aria-pressed="true">Reseñas recibidas</button>
-            <button type="button" aria-pressed="false">Calificaciones emitidas</button>
-        </nav>
-
-        <!-- Lista de reseñas -->
-        <section aria-label="Reseñas recibidas">
-
-            <article>
-                <header>
-                    <span>JG</span>
-                    <div>
-                        <h2>Juan García</h2>
-                        <p>Barista · <time datetime="2025-08-25">25 ago 2025</time></p>
-                    </div>
-                    <p aria-label="5 de 5 estrellas">★★★★★</p>
-                </header>
-                <blockquote>
-                    <p>"Excelente trato con el equipo. Muy organizado y buen ambiente de trabajo."</p>
-                </blockquote>
-            </article>
-
-            <article>
-                <header>
-                    <span>AM</span>
-                    <div>
-                        <h2>Ana Martínez</h2>
-                        <p>Barista · <time datetime="2025-08-20">20 ago 2025</time></p>
-                    </div>
-                    <p aria-label="5 de 5 estrellas">★★★★★</p>
-                </header>
-                <blockquote>
-                    <p>"Pago puntual y trato respetuoso. ¡Recomiendo trabajar aquí!"</p>
-                </blockquote>
-            </article>
-
-            <article>
-                <header>
-                    <span>CR</span>
-                    <div>
-                        <h2>Carlos Rodríguez</h2>
-                        <p>Mozo · <time datetime="2025-08-15">15 ago 2025</time></p>
-                    </div>
-                    <p aria-label="4 de 5 estrellas">★★★★☆</p>
-                </header>
-                <blockquote>
-                    <!-- El comentario no se alcanza a ver en la captura: escríbelo aquí -->
-                    <p>"Comentario de la reseña."</p>
-                </blockquote>
-            </article>
-
-        </section>
-
-    </main>
-
+  <p class="leyenda"><i class="ok"></i> Confirmado <i class="pe"></i> Pendiente</p>
+</section>
+  <!-- ====== hasta aquí ====== -->
+</main>
 </body>
 </html>

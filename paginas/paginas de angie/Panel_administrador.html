@@ -23,15 +23,15 @@
 <input type="checkbox" id="menuChk" class="check">
 
 <header class="topbar">
-<<<<<<< HEAD
+
   <label for="menuChk" class="burger" aria-label="Menú">☰</label>
-=======
+
   <img class="header-logo" src="../../img/logo.jpeg" alt="Turno Libre">
   <button class="burger" id="burger" aria-label="Menú">☰</button>
->>>>>>> a28b77dbd7321aa9ac81dd1c81768521b2d95051
+
   <div class="brand"><div class="logo">≡</div>Turno Libre</div>
   <a href="#panel" class="role">Administrador</a>
-  <span class="crumb">› <span class="c-panel">Panel</span><span class="c-usuarios">Gestión de Usuarios</span><span class="c-detalle">Detalle de Usuario</span><span class="c-empleadores">Gestión de Empleadores</span><span class="c-vacantes">Gestión de Vacantes</span><span class="c-moderacion">Moderación</span></span>
+  <span class="crumb"> <span class="c-panel">Panel</span><span class="c-usuarios">Gestión de Usuarios</span><span class="c-detalle">Detalle de Usuario</span><span class="c-empleadores">Gestión de Empleadores</span><span class="c-vacantes">Gestión de Vacantes</span><span class="c-moderacion">Moderación</span></span>
 </header>
 
 <div class="app">
@@ -43,12 +43,8 @@
       <div class="group">USUARIOS</div>
       <a class="nav-btn" href="#usuarios">👥 Gestión de Usuarios</a>
       <a class="nav-btn" href="#detalle">👤 Detalle de Usuario</a>
-      <div class="group">EMPLEADORES</div>
-      <a class="nav-btn" href="#empleadores">🏢 Gestión de Empleadores</a>
-      <div class="group">VACANTES</div>
-      <a class="nav-btn" href="#vacantes">💼 Gestión de Vacantes</a>
-      <div class="group">MODERACIÓN</div>
-      <a class="nav-btn" href="#moderacion">🛡 Moderación</a>
+      
+  
     </nav>
     <a class="user" href="#panel"><div class="avatar">AS</div><div>Admin Sistema<small>Superadministrador</small></div></a>
   </aside>
@@ -60,7 +56,7 @@
       <p class="sub">Resumen de plataforma · sábado, 12 de diciembre de 2026</p>
       <div class="kpis">
         <a class="kpi" href="#usuarios"><div class="kpi-top"><div class="ico">👥</div><span class="up">↑ 12%</span></div><b>3.842</b><span>Usuarios activos</span></a>
-        <a class="kpi" href="#vacantes"><div class="kpi-top"><div class="ico">💼</div><span class="up">↑ 8%</span></div><b>247</b><span>Vacantes publicadas</span></a>
+  
         <a class="kpi" href="#panel"><div class="kpi-top"><div class="ico">📅</div><span class="up">↑ 18%</span></div><b>1.204</b><span>Turnos completados</span></a>
         <a class="kpi" href="#empleadores"><div class="kpi-top"><div class="ico">🏢</div><span class="up">↑ 5%</span></div><b>312</b><span>Empleadores activos</span></a>
       </div>
@@ -154,80 +150,10 @@
       </div>
     </section>
 
-    <!-- ================= EMPLEADORES ================= -->
-    <section class="view" id="empleadores">
-      <h1>Gestión de Empleadores</h1><p class="sub">Verifica y administra las empresas registradas</p>
-      <div class="panel"><table>
-        <thead><tr><th>Empresa</th><th>Sector</th><th>Estado</th><th>Acciones</th></tr></thead>
-        <tbody>
-          <tr><td>LogiFood SpA</td><td>Logística</td><td><span class="badge wait">Pendiente</span></td><td><label for="m-verificar" class="act-btn">Verificar</label></td></tr>
-          <tr><td>Café del Centro</td><td>Gastronomía</td><td><span class="badge ok">Verificada</span></td><td><label for="m-verificar" class="act-btn">Quitar verificación</label></td></tr>
-          <tr><td>Hotel Palace</td><td>Hotelería</td><td><span class="badge ok">Verificada</span></td><td><label for="m-verificar" class="act-btn">Quitar verificación</label></td></tr>
-          <tr><td>SecuriMax</td><td>Seguridad</td><td><span class="badge ok">Verificada</span></td><td><label for="m-verificar" class="act-btn">Quitar verificación</label></td></tr>
-        </tbody></table></div>
-    </section>
+    
 
-    <!-- ================= VACANTES ================= -->
-    <section class="view" id="vacantes">
-      <h1>Gestión de Vacantes</h1><p class="sub">Revisa las vacantes publicadas</p>
-      <div class="panel"><table>
-        <thead><tr><th>Vacante</th><th>Empresa</th><th>Tipo</th><th>Estado</th><th>Acciones</th></tr></thead>
-        <tbody>
-          <tr><td>Barista</td><td>Café del Centro</td><td>Part-time</td><td><span class="badge ok">Publicada</span></td><td><label for="m-pausar" class="act-btn">Pausar</label><label for="m-eliminar" class="act-btn danger">Eliminar</label></td></tr>
-          <tr><td>Guardia de seguridad</td><td>SecuriMax</td><td>Turno 20 sep</td><td><span class="badge ok">Publicada</span></td><td><label for="m-pausar" class="act-btn">Pausar</label><label for="m-eliminar" class="act-btn danger">Eliminar</label></td></tr>
-          <tr><td>Auxiliar de bodega</td><td>LogiFood SpA</td><td>Por días</td><td><span class="badge ok">Publicada</span></td><td><label for="m-pausar" class="act-btn">Pausar</label><label for="m-eliminar" class="act-btn danger">Eliminar</label></td></tr>
-          <tr><td>Mesero</td><td>Hotel Palace</td><td>Fin de semana</td><td><span class="badge ok">Publicada</span></td><td><label for="m-pausar" class="act-btn">Pausar</label><label for="m-eliminar" class="act-btn danger">Eliminar</label></td></tr>
-        </tbody></table></div>
-    </section>
-
-    <!-- ================= MODERACIÓN ================= -->
-    <section class="view" id="moderacion">
-      <h1>Moderación</h1><p class="sub">Contenido reportado por la comunidad</p>
-      <div class="panel"><table>
-        <thead><tr><th>Reporte</th><th>Motivo</th><th>Acciones</th></tr></thead>
-        <tbody>
-          <tr><td>#4821</td><td>Contenido inapropiado en postulación #4821</td><td><label for="m-aprobar" class="act-btn">Aprobar</label><label for="m-eliminar" class="act-btn danger">Eliminar contenido</label></td></tr>
-          <tr><td>#4790</td><td>Vacante con información falsa</td><td><label for="m-aprobar" class="act-btn">Aprobar</label><label for="m-eliminar" class="act-btn danger">Eliminar contenido</label></td></tr>
-        </tbody></table></div>
-    </section>
   </main>
 </div>
-
-<!-- ============ Ventanas emergentes (solo CSS) ============ -->
-<input type="checkbox" id="m-editar" class="mchk">
-<div class="modal-fondo"><div class="modal"><label for="m-editar" class="cerrar">×</label>
-  <h3>Editar usuario</h3><p>Cambia el nombre del usuario:</p><input placeholder="Nombre completo" value="Ana Martínez">
-  <div class="btns"><label for="m-editar" class="btn">Cancelar</label><label for="m-editar" class="btn primary">Guardar</label></div></div></div>
-
-<input type="checkbox" id="m-suspender" class="mchk">
-<div class="modal-fondo"><div class="modal"><label for="m-suspender" class="cerrar">×</label>
-  <h3>Suspender usuario</h3><p>¿Seguro que deseas suspender esta cuenta?</p>
-  <div class="btns"><label for="m-suspender" class="btn">Cancelar</label><label for="m-suspender" class="btn primary">Suspender</label></div></div></div>
-
-<input type="checkbox" id="m-reactivar" class="mchk">
-<div class="modal-fondo"><div class="modal"><label for="m-reactivar" class="cerrar">×</label>
-  <h3>Reactivar usuario</h3><p>¿Deseas reactivar esta cuenta?</p>
-  <div class="btns"><label for="m-reactivar" class="btn">Cancelar</label><label for="m-reactivar" class="btn primary">Reactivar</label></div></div></div>
-
-<input type="checkbox" id="m-eliminar" class="mchk">
-<div class="modal-fondo"><div class="modal"><label for="m-eliminar" class="cerrar">×</label>
-  <h3>Eliminar</h3><p>Esta acción no se puede deshacer. ¿Deseas continuar?</p>
-  <div class="btns"><label for="m-eliminar" class="btn">Cancelar</label><label for="m-eliminar" class="btn primary">Eliminar</label></div></div></div>
-
-<input type="checkbox" id="m-verificar" class="mchk">
-<div class="modal-fondo"><div class="modal"><label for="m-verificar" class="cerrar">×</label>
-  <h3>Verificación de empresa</h3><p>¿Deseas cambiar el estado de verificación de esta empresa?</p>
-  <div class="btns"><label for="m-verificar" class="btn">Cancelar</label><label for="m-verificar" class="btn primary">Confirmar</label></div></div></div>
-
-<input type="checkbox" id="m-pausar" class="mchk">
-<div class="modal-fondo"><div class="modal"><label for="m-pausar" class="cerrar">×</label>
-  <h3>Pausar vacante</h3><p>La vacante dejará de mostrarse a los trabajadores.</p>
-  <div class="btns"><label for="m-pausar" class="btn">Cancelar</label><label for="m-pausar" class="btn primary">Pausar</label></div></div></div>
-
-<input type="checkbox" id="m-aprobar" class="mchk">
-<div class="modal-fondo"><div class="modal"><label for="m-aprobar" class="cerrar">×</label>
-  <h3>Aprobar contenido</h3><p>El contenido reportado se mantendrá publicado.</p>
-  <div class="btns"><label for="m-aprobar" class="btn">Cancelar</label><label for="m-aprobar" class="btn primary">Aprobar</label></div></div></div>
 
 </body>
 </html>
