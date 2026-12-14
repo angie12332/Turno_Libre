@@ -57,8 +57,26 @@ body > header a:hover,
 }
 
 body > header li.activo {
-    background: #1e3a5f;
-    color: #60a5fa;
+    background: #12333a;
+    color: #4ecdc4;
+}
+
+body:has(> aside > .usuario) {
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: 56px 1fr;
+}
+
+body:has(> aside > .usuario) > header {
+    height: 56px;
+    gap: 14px;
+    padding: 0 16px;
+}
+
+body:has(> aside > .usuario) > aside {
+    width: 250px;
+    min-height: calc(100vh - 56px);
+    height: auto;
+    overflow: visible;
 }
 
 .header-logo {
@@ -74,6 +92,11 @@ body > aside {
     grid-area: menu;
     background-color: #1b3a4b;
     position: relative;
+}
+
+body > aside:has(> .usuario) {
+    display: flex;
+    flex-direction: column;
 }
 
 .lateral_arriba {
@@ -94,6 +117,10 @@ body > aside {
 
 .menu {
     padding: 24px 16px 0;
+}
+
+body > aside:has(> .usuario) .menu {
+    flex: 1;
 }
 
 .menu h5 {
@@ -131,6 +158,39 @@ body > aside {
 .menu a.activo {
     background: #23505d;
     color: #4ecdc4;
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding: 16px 24px;
+    border-top: 1px solid #23505d;
+}
+
+.usuario p {
+    line-height: 1.35;
+}
+
+.usuario strong {
+    display: block;
+    color: #fff;
+    font-size: 14px;
+}
+
+.usuario span {
+    display: block;
+    color: #8fb0c0;
+    font-size: 12px;
+}
+
+.avatar-mini {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 body > main {

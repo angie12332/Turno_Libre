@@ -1,0 +1,139 @@
+body {
+    background: #0d1b2a !important;
+}
+
+.encabezado p,
+.contenedor > .encabezado p {
+    color: #8fa6b8;
+}
+
+.btn-regresar,
+.btn-calendario {
+    background: #1b4a58;
+    color: #e6eef5;
+}
+
+.btn-regresar:hover,
+.btn-calendario:hover {
+    background: #23505d;
+    color: #fff;
+}
+
+.botones .btn-detalles {
+    background-color: #1b4a58 !important;
+}
+
+.botones .btn-detalles:hover {
+    background-color: #23505d !important;
+}
+
+.botones .btn-postular,
+.btn-turno,
+.btn-mensaje {
+    background-color: #4ecdc4 !important;
+    color: #0f2233 !important;
+}
+
+.botones .btn-postular:hover,
+.btn-turno:hover,
+.btn-mensaje:hover {
+    background-color: #35ad9d !important;
+    color: #0f2233 !important;
+}
+
+.empresa-icono,
+.logo-empresa {
+    background: #1b3a4b !important;
+}
+
+.tipo {
+    background: #d9f1ee !important;
+    color: #245b59 !important;
+}
+
+.pestana.activa,
+.btn-vista.activo {
+    background: #1b4a58;
+    color: #4ecdc4;
+}
+
+.pestana:hover {
+    background: rgba(78, 205, 196, 0.14);
+}
+
+.tarjeta-resumen {
+    background: #1b3a4b;
+    border-color: #23505d;
+}
+
+.tarjeta-resumen i,
+.icono-resumen {
+    color: #4ecdc4;
+}
+
+.tarjeta-resumen p {
+    color: #b6c8d4;
+}
+
+.icono-turno {
+    background: #d9f1ee;
+    color: #287c78;
+}
+
+.panel-conversaciones {
+    background: #102b38;
+    border-color: #23505d;
+}
+
+.conversacion:hover,
+.conversacion.activa {
+    background: #1b4a58;
+}
+
+.avatar {
+    background: linear-gradient(135deg, #4ecdc4, #1b4a58);
+}
+
+.hora-conversacion b,
+.punto-no-leido {
+    background: #4ecdc4;
+    color: #0f2233;
+}
+
+.enviado .burbuja {
+    background: #1b4a58;
+}
+
+.formulario-mensaje input[type="text"] {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(78, 205, 196, 0.35);
+}
+
+.formulario-mensaje input:focus {
+    border-color: #4ecdc4;
+}
+
+.dia-mes.es-hoy .numero-dia {
+    background: #4ecdc4;
+    color: #0f2233;
+}
+
+.tarjeta-mes:hover {
+    border-color: #4ecdc4;
+    background: #f0f8f7;
+}
+
+.barra-mes div {
+    background: #4ecdc4;
+}
+
+.mini-evento.finalizado {
+    background: #d9f1ee;
+    color: #287c78;
+}
+
+.evento.finalizado {
+    border-left-color: #4ecdc4;
+    background: #e3f6f3;
+    color: #287c78;
+}

@@ -5,7 +5,7 @@ body { margin: 0; }
 /* Marco compartido del portal de empleador */
 .portal-empresa .topbar { height: 56px; gap: 14px; padding: 0 16px; }
 .portal-empresa .brand { gap: 8px; white-space: nowrap; }
-.portal-empresa .brand .logo { width: 44px; height: 44px; }
+.portal-empresa .brand .header-logo { width: 44px; height: 44px; }
 .portal-empresa .role { white-space: nowrap; }
 .portal-empresa .crumb { margin-left: 8px; white-space: nowrap; }
 .portal-empresa .sidebar { width: 250px; }
