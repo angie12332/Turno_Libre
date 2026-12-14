@@ -2,6 +2,22 @@
 
 body { margin: 0; }
 
+/* Marco compartido del portal de empleador */
+.portal-empresa .topbar { height: 56px; gap: 14px; padding: 0 16px; }
+.portal-empresa .brand { gap: 8px; white-space: nowrap; }
+.portal-empresa .brand .logo { width: 44px; height: 44px; }
+.portal-empresa .role { white-space: nowrap; }
+.portal-empresa .crumb { margin-left: 8px; white-space: nowrap; }
+.portal-empresa .sidebar { width: 250px; }
+.portal-empresa .side-head { padding: 24px 20px 20px; }
+.portal-empresa .side-head h2 { font-size: 20px; }
+.portal-empresa .side-head span { font-size: 13px; }
+.portal-empresa .sidebar nav { padding: 10px 12px; }
+.portal-empresa .sidebar .group { margin: 10px 8px 8px; font-size: 12px; }
+.portal-empresa .sidebar .nav-btn { gap: 10px; padding: 9px 10px; font-size: 14px; }
+.portal-empresa > .app { min-height: 0; }
+.portal-empresa .empresa { min-height: calc(100vh - 56px); background: #0d1b2a; }
+
 /* Todo empieza por .empresa para no afectar tu header ni tu aside */
 .empresa, .empresa * { box-sizing: border-box; }
 .empresa { min-height: 100vh; padding: 32px; background: #0f1b2b; color: #2b3a4f; font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; }
@@ -53,4 +69,16 @@ body { margin: 0; }
   .empresa { padding: 16px; }
   .empresa .columnas, .empresa .campos { grid-template-columns: 1fr; }
   .empresa .cifras { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 800px) {
+  .portal-empresa .sidebar { width: 280px; }
+  .portal-empresa .empresa { min-height: calc(100vh - 56px); }
+}
+
+@media (max-width: 600px) {
+  .portal-empresa .topbar { gap: 8px; padding: 0 10px; }
+  .portal-empresa .brand { font-size: 13px; }
+  .portal-empresa .role { padding: 6px 7px; font-size: 11px; }
+  .portal-empresa .crumb { display: none; }
 }

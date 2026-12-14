@@ -4,9 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Editar Empresa | Turno Libre</title>
+  <link rel="stylesheet" href="../../CSS/cssPaula/base-empleador.css">
   <link rel="stylesheet" href="../../CSS/cssKaren/empresa.css">
 </head>
-<body>
+<body class="portal-empresa">
+<input type="checkbox" id="menuChk" class="chk">
+<header class="topbar">
+  <label for="menuChk" class="burger" aria-label="Abrir menú">☰</label>
+  <a class="brand" href="Gestion_empresa.html"><span class="logo"><img src="../../img/logo.png" alt=""></span>Turno Libre</a>
+  <a class="role" href="Mi_perfil.html">Empleado</a>
+  <a class="role activo" href="../paginas de alexa/mis_vacantes.html">Empleador</a>
+  <a class="role" href="../paginas de angie/Panel_administrador.html">Administrador</a>
+  <span class="crumb">› Editar Empresa</span>
+</header>
+<div class="app">
+<aside class="sidebar">
+  <div class="side-head"><h2>Turno Libre</h2><span>Portal del empleador</span></div>
+  <nav aria-label="Navegación del empleador">
+    <div class="group">Mi empresa</div>
+    <a class="nav-btn" href="Gestion_empresa.html">▣ Gestión de Empresa</a>
+    <a class="nav-btn activo" href="Editar_empresa.html" aria-current="page">✎ Editar Empresa</a>
+    <div class="group">Vacantes</div>
+    <a class="nav-btn" href="../paginas de alexa/mis_vacantes.html">▣ Mis Vacantes</a>
+    <a class="nav-btn" href="../paginas de alexa/Crear_Vacante.html">＋ Crear Vacante</a>
+    <a class="nav-btn" href="../paginas de alexa/postulantes.html">♧ Postulantes</a>
+    <a class="nav-btn" href="../paginas de alexa/Detalle_Candidato.html">♙ Detalle Candidato</a>
+    <a class="nav-btn" href="../paginas paula/asignar trabajdor.html">♙ Asignar Trabajador</a>
+    <div class="group">Turnos</div>
+    <a class="nav-btn" href="../paginas paula/gestion-turnos.html">▦ Gestión de Turnos</a>
+  </nav>
+</aside>
 <main class="empresa">
 <section class="angosto">
 
@@ -15,7 +42,7 @@
       <h1>Editar Empresa</h1>
       <p>Actualiza la información de tu organización</p>
     </article>
-    <a class="boton oscuro" href="../paginas karen/Gestion_Empresa.html">Cancelar</a>
+    <a class="boton oscuro" href="Gestion_empresa.html">Cancelar</a>
   </section>
 
   <form id="formulario">
@@ -86,12 +113,13 @@
     </article>
 
     <section class="acciones">
-      <a class="boton oscuro" href="../paginas karen/Gestion_empresa.html">Cancelar</a>
+      <a class="boton oscuro" href="Gestion_empresa.html">Cancelar</a>
       <button type="submit" class="boton principal">✓ Guardar cambios</button>
     </section>
   </form>
 </section>
 </main>
+</div>
 
 <script>
   const formulario = document.getElementById("formulario");
@@ -138,7 +166,7 @@
     } catch (error) {
       console.log("No se pudieron guardar los datos");
     }
-    window.location.href = "Gestion_Empresa.html";
+    window.location.href = "Gestion_empresa.html";
   });
 </script>
 </body>

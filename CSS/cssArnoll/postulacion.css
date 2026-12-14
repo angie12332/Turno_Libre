@@ -59,7 +59,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #263d60;
+    background: #1e3a5f;
     color: white;
     font-weight: bold;
 }
@@ -71,7 +71,7 @@
 
 .paso.activo span,
 .paso.completado span {
-    background: #48c5c5;
+    background: #4ecdc4;
     color: white;
 }
 
@@ -110,7 +110,7 @@
     width: 55px;
     height: 55px;
     border-radius: 50%;
-    background: #62a8c5;
+    background: #1b3a4b;
     color: white;
     display: flex;
     align-items: center;
@@ -207,7 +207,7 @@
 .opcion-horario input {
     width: 19px;
     height: 19px;
-    accent-color: #48bdbd;
+    accent-color: #4ecdc4;
 }
 
 .opcion-horario span {
@@ -226,7 +226,7 @@
 }
 
 .compatibilidad {
-    color: #42a99e;
+    color: #0f938c;
     font-size: 14px;
     margin-top: 30px;
 }
@@ -267,7 +267,7 @@
 }
 
 .terminos input {
-    accent-color: #48bdbd;
+    accent-color: #4ecdc4;
     margin-top: 3px;
 }
 
@@ -297,13 +297,13 @@
 }
 
 .boton-continuar {
-    background: #55c4c5;
-    color: white;
+    background: #4ecdc4;
+    color: #0f2233;
     border: none;
 }
 
 .boton-continuar:hover {
-    background: #39adaf;
+    background: #2dd4bf;
 }
 
 .boton-volver {

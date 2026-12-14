@@ -5,39 +5,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mis Vacantes</title>
     <link rel="stylesheet" href="../../CSS/cssAlexa/misVacantes.css">
-
-    <link rel="stylesheet" href="../../CSS/base.css">
-
+    <link rel="stylesheet" href="../../CSS/cssPaula/base-empleador.css">
+    <link rel="stylesheet" href="../../CSS/cssAlexa/portalEmpleador.css">
 </head>
-<body>
-    <header>
-        <img class="header-logo" src="../../img/logo.png" alt="Turno Libre">
-        <article class="iconos">
-            <h2>Turno Libre</h2>
-        </article>
-
-        <ul class="navegacion">
-            <li><a href="../paginas karen/Mi_perfil.html">Empleado</a></li>
-            <li class="activo"><a href="mis_vacantes.html">Empleador</a></li>
-            <li><a href="../paginas de angie/Panel_administrador.html">Administrador</a></li>
-        </ul>
+<body class="portal-alexa">
+    <input type="checkbox" id="menuChk" class="chk">
+    <header class="topbar">
+        <label for="menuChk" class="burger" aria-label="Abrir menú">☰</label>
+        <a class="brand" href="mis_vacantes.html"><span class="logo"><img src="../../img/logo.png" alt=""></span>Turno Libre</a>
+        <a class="role" href="../paginas karen/Mi_perfil.html">Empleado</a>
+        <a class="role activo" href="mis_vacantes.html">Empleador</a>
+        <a class="role" href="../paginas de angie/Panel_administrador.html">Administrador</a>
+        <span class="crumb">› Mis Vacantes</span>
     </header>
-
-        <aside>
-            <section class="lateral_arriba">
-                <h1>Turno Libre</h1>
-                <p>Portal del empleador</p>
-            </section>
-
-            <nav class="menu">
-                <h5>Vacantes</h5>
-                <ul>
-                    <li><a href="../paginas de alexa/mis_vacantes.html" class="activo">💼 Mis Vacantes</a></li>
-                    <li><a href="../paginas de alexa/postulantes.html">👥 Postulantes</a></li>
-                </ul>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="side-head"><h2>Turno Libre</h2><span>Portal del empleador</span></div>
+            <nav aria-label="Navegación del empleador">
+                <div class="group">Mi empresa</div>
+                <a class="nav-btn" href="../paginas karen/Gestion_empresa.html">▣ Gestión de Empresa</a>
+                <a class="nav-btn" href="../paginas karen/Editar_empresa.html">✎ Editar Empresa</a>
+                <div class="group">Vacantes</div>
+                <a class="nav-btn activo" href="mis_vacantes.html" aria-current="page">▣ Mis Vacantes</a>
+                <a class="nav-btn" href="Crear_Vacante.html">＋ Crear Vacante</a>
+                <a class="nav-btn" href="postulantes.html">♧ Postulantes</a>
+                <a class="nav-btn" href="Detalle_Candidato.html">♙ Detalle Candidato</a>
+                <a class="nav-btn" href="../paginas paula/asignar trabajdor.html">♙ Asignar Trabajador</a>
+                <div class="group">Turnos</div>
+                <a class="nav-btn" href="../paginas paula/gestion-turnos.html">▦ Gestión de Turnos</a>
             </nav>
         </aside>
-
     <main>
         <section class="parteDelTitulo">
             <article>
@@ -110,11 +107,12 @@
                     <td>2</td>
                     <td>15 sep 2025</td>
                     <td><span class="estado">Activa</span></td>
-                    <td>iconos aquí</td>
+                    <td><a class="accion-vacante" href="postulantes.html">Ver postulantes</a></td>
                 </tr>
                 </tbody>
             </table>
         </section>
     </main>
+    </div>
 </body>
 </html>

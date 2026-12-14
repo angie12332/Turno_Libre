@@ -54,6 +54,19 @@ main {
     font-weight: 700;
 }
 
+.cabecera-marca .logo {
+    overflow: hidden;
+    border-radius: 8px;
+    background: #10283a;
+}
+
+.cabecera-marca .logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
 .marca-nombre {
     font-size: 15px;
     font-weight: 700;
