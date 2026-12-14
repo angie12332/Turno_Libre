@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+body { margin: 0; }
+
+/* Todo empieza por .empresa para no afectar tu header ni tu aside */
+.empresa, .empresa * { box-sizing: border-box; }
+.empresa { min-height: 100vh; padding: 32px; background: #0f1b2b; color: #2b3a4f; font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; }
+.empresa h1, .empresa h2, .empresa h3, .empresa p { margin: 0; }
+.empresa h2 { font-size: 16px; margin-bottom: 16px; }
+
+.empresa .encabezado { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; color: #fff; }
+.empresa .encabezado p { color: #8ea3bd; margin-top: 4px; }
+.empresa .tarjeta { background: #fff; border-radius: 12px; padding: 22px; margin-bottom: 16px; }
+
+/* Botones */
+.empresa .boton { display: inline-block; padding: 10px 18px; border-radius: 8px; border: 1px solid #1f3a5f; background: #fff; color: #1f3a5f; font: 600 14px "Plus Jakarta Sans", sans-serif; text-decoration: none; text-align: center; cursor: pointer; }
+.empresa .boton:hover { filter: brightness(.93); }
+.empresa .principal { background: #4ecdc4; border-color: #4ecdc4; color: #fff; }
+.empresa .oscuro { background: transparent; border-color: #8ea3bd; color: #c5d3e5; }
+.empresa .ancho { width: 100%; }
+.empresa :focus-visible { outline: 3px solid #4ecdc4; outline-offset: 2px; }
+
+/* Gestión de empresa */
+.empresa .columnas { display: grid; grid-template-columns: minmax(250px, 1fr) 2fr; gap: 20px; align-items: start; }
+.empresa .perfil { text-align: center; }
+.empresa .logo { width: 80px; height: 80px; border-radius: 14px; background: linear-gradient(135deg, #1f3a5f, #4ecdc4); color: #fff; font-size: 32px; font-weight: 700; display: grid; place-items: center; object-fit: cover; }
+.empresa .perfil .logo { margin: 0 auto 14px; }
+.empresa .suave { color: #7c8da3; }
+.empresa .estrellas { color: #ffb800; }
+.empresa .etiqueta { display: inline-block; padding: 3px 12px; border-radius: 20px; border: 1px solid #9ee6c4; background: #ecfdf5; color: #047857; font-size: 12px; font-weight: 600; }
+.empresa .azul { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+.empresa dt { color: #8fa0b5; font-size: 12px; font-weight: 700; margin-top: 10px; }
+.empresa dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.empresa .cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.empresa .cifra { border: 1px solid #293b52; background: #172433; border-radius: 12px; padding: 18px; color: #8ea3bd; }
+.empresa .cifra strong { display: block; color: #fff; font-size: 24px; margin-top: 8px; }
+.empresa ul { list-style: none; padding: 0; margin: 0 0 12px; }
+.empresa .vacante { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: #f8fafc; border-radius: 10px; padding: 14px; margin-bottom: 8px; }
+.empresa .resena { margin-top: 14px; }
+.empresa .resena p { color: #6b7c93; font-style: italic; }
+
+/* Editar empresa */
+.empresa .angosto { max-width: 704px; margin: 0 auto; }
+.empresa .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.empresa label { display: block; }
+.empresa .completo { grid-column: 1 / -1; }
+.empresa input, .empresa select, .empresa textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid #dbe3ee; border-radius: 8px; background: #fff; color: #2b3a4f; font: inherit; }
+.empresa textarea { resize: vertical; }
+.empresa .subir { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.empresa .acciones { display: flex; justify-content: flex-end; gap: 12px; }
+
+@media (max-width: 900px) {
+  .empresa { padding: 16px; }
+  .empresa .columnas, .empresa .campos { grid-template-columns: 1fr; }
+  .empresa .cifras { grid-template-columns: 1fr 1fr; }
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar Empresa | Turno Libre</title>
+  <link rel="stylesheet" href="../../CSS/cssKaren/empresa.css">
+</head>
+<body>
+<main class="empresa">
+<section class="angosto">
+
+  <section class="encabezado">
+    <article>
+      <h1>Editar Empresa</h1>
+      <p>Actualiza la información de tu organización</p>
+    </article>
+    <a class="boton oscuro" href="../paginas karen/Gestion_Empresa.html">Cancelar</a>
+  </section>
+
+  <form id="formulario">
+    <article class="tarjeta">
+      <h2>Logo de la empresa</h2>
+      <article class="subir">
+        <p class="logo" id="inicial">C</p>
+        <img class="logo" id="vista" alt="Vista previa del logo" hidden>
+        <article>
+          <button type="button" class="boton" id="subir">⇧ Subir nuevo logo</button>
+          <input type="file" id="archivo" accept=".png,.jpg,.jpeg,.svg" hidden>
+          <p class="suave" id="aviso">PNG, JPG o SVG. Máximo 2MB. Recomendado: 400×400px.</p>
+        </article>
+      </article>
+    </article>
+
+    <article class="tarjeta">
+      <h2>Información legal</h2>
+      <article class="campos">
+        <label>Razón social<input name="razon" value="Café del Centro S.A.S." required></label>
+        <label>NIT<input name="nit" value="901.543.210-7" required></label>
+        <label>Representante legal<input name="representante" value="Andrea Molina Torres" required></label>
+        <label>Cédula del representante<input name="cedula" value="52.345.678" required></label>
+      </article>
+    </article>
+
+    <article class="tarjeta">
+      <h2>Información comercial</h2>
+      <article class="campos">
+        <label>Nombre comercial<input name="nombre" value="Café del Centro" required></label>
+        <label>Sector
+          <select name="sector">
+            <option>Gastronomía</option><option>Comercio</option><option>Hotelería</option>
+            <option>Logística</option><option>Salud</option><option>Educación</option>
+          </select>
+        </label>
+        <label>Tamaño de empresa
+          <select name="tamano">
+            <option>10 o menos empleados</option>
+            <option>1–10 empleados</option>
+            <option selected>11–50 empleados</option>
+            <option>51–200 empleados</option>
+            <option>200+ empleados</option>
+          </select>
+        </label>
+        <label>Teléfono<input type="tel" name="telefono" value="+57 601 345 6789" required></label>
+        <label>Email de contacto<input type="email" name="email" value="contacto@cafecentro.com.co" required></label>
+        <label>Sitio web<input name="web" value="www.cafecentro.com.co"></label>
+        <label class="completo">Dirección<input name="direccion" value="Carrera 7 # 72-41, Local 8" required></label>
+        <label>Ciudad<input name="ciudad" value="Bogotá D.C." required></label>
+        <label>Departamento
+          <select name="departamento">
+            <option>Bogotá D.C.</option><option>Antioquia</option><option>Valle del Cauca</option>
+            <option>Atlántico</option><option>Santander</option><option>Cundinamarca</option>
+          </select>
+        </label>
+        <label class="completo">Descripción de la empresa<textarea name="descripcion" rows="4">Café del Centro es una cafetería boutique especializada en café de origen colombiano y experiencias culinarias únicas.</textarea></label>
+      </article>
+    </article>
+
+    <article class="tarjeta">
+      <h2>Redes sociales</h2>
+      <article class="campos">
+        <label>Instagram<input name="instagram" value="@cafecentro_bog"></label>
+        <label>Facebook<input name="facebook" value="Café del Centro"></label>
+        <label>LinkedIn<input name="linkedin" value="cafe-del-centro"></label>
+      </article>
+    </article>
+
+    <section class="acciones">
+      <a class="boton oscuro" href="../paginas karen/Gestion_empresa.html">Cancelar</a>
+      <button type="submit" class="boton principal">✓ Guardar cambios</button>
+    </section>
+  </form>
+</section>
+</main>
+
+<script>
+  const formulario = document.getElementById("formulario");
+  const archivo = document.getElementById("archivo");
+
+  // Carga lo que se haya guardado antes
+  try {
+    const datos = JSON.parse(localStorage.getItem("empresa")) || {};
+    for (const nombre in datos) {
+      if (formulario.elements[nombre]) formulario.elements[nombre].value = datos[nombre];
+    }
+  } catch (error) {
+    console.log("No se pudieron leer los datos guardados");
+  }
+
+  // El botón visible abre el selector de archivos
+  document.getElementById("subir").addEventListener("click", function () {
+    archivo.click();
+  });
+
+  // Revisa el peso y muestra el logo elegido
+  archivo.addEventListener("change", function () {
+    const imagen = archivo.files[0];
+    if (!imagen) return;
+    const aviso = document.getElementById("aviso");
+    if (imagen.size > 2 * 1024 * 1024) {
+      aviso.textContent = "La imagen pesa más de 2MB. Elige una más liviana.";
+      archivo.value = "";
+      return;
+    }
+    const vista = document.getElementById("vista");
+    vista.src = URL.createObjectURL(imagen);
+    vista.hidden = false;
+    document.getElementById("inicial").hidden = true;
+    aviso.textContent = "Logo seleccionado: " + imagen.name;
+  });
+
+  // Guarda y vuelve a Gestión de Empresa
+  formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    try {
+      const datos = Object.fromEntries(new FormData(formulario));
+      localStorage.setItem("empresa", JSON.stringify(datos));
+    } catch (error) {
+      console.log("No se pudieron guardar los datos");
+    }
+    window.location.href = "Gestion_Empresa.html";
+  });
+</script>
+</body>
+</html>

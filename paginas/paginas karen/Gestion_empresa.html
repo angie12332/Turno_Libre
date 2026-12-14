@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de Empresa | Turno Libre</title>
+  <link rel="stylesheet" href="../../CSS/cssKaren/empresa.css">
+</head>
+<body>
+
+<main class="empresa">
+
+  <section class="encabezado">
+    <article>
+      <h1>Gestión de Empresa</h1>
+      <p>Información pública de tu empresa</p>
+    </article>
+    <a class="boton principal" href="Editar_Empresa.html">✎ Editar empresa</a>
+  </section>
+
+  <section class="columnas">
+    <!-- Columna izquierda -->
+    <section>
+      <article class="tarjeta perfil">
+        <p class="logo">C</p>
+        <h2 data-campo="nombre">Café del Centro</h2>
+        <p class="suave"><span data-campo="sector">Gastronomía</span> · Cafetería</p>
+        <p><span class="estrellas">★★★★★</span> <strong>4.7</strong> <span class="suave">(138 reseñas)</span></p>
+        <p><span class="etiqueta">Verificado</span></p>
+        <p><span class="etiqueta azul">Plan Premium</span></p>
+      </article>
+
+      <article class="tarjeta">
+        <h2>Información de contacto</h2>
+        <dl>
+          <dt>NIT</dt><dd data-campo="nit">901.543.210-7</dd>
+          <dt>TELÉFONO</dt><dd data-campo="telefono">+57 601 345 6789</dd>
+          <dt>EMAIL</dt><dd data-campo="email">contacto@cafecentro.com.co</dd>
+          <dt>WEB</dt><dd data-campo="web">www.cafecentro.com.co</dd>
+          <dt>DIRECCIÓN</dt><dd data-campo="direccion">Carrera 7 # 72-41, Local 8</dd>
+          <dt>CIUDAD</dt><dd data-campo="ciudad">Bogotá D.C.</dd>
+        </dl>
+      </article>
+    </section>
+
+    <!-- Columna derecha -->
+    <section>
+      <section class="cifras">
+        <article class="cifra">💼<strong>3</strong>Vacantes activas</article>
+        <article class="cifra">👥<strong>47</strong>Empleados contratados</article>
+        <article class="cifra">📅<strong>312</strong>Turnos completados</article>
+        <article class="cifra">⭐<strong>4.7</strong>Calificación</article>
+      </section>
+
+      <article class="tarjeta">
+        <h2>Descripción de la empresa</h2>
+        <p data-campo="descripcion">Café del Centro es una cafetería boutique especializada en café de origen colombiano y experiencias culinarias únicas. Con 8 años en el mercado, contamos con 3 locales en Chapinero y Usaquén y un equipo de 25 personas. Buscamos constantemente a los mejores talentos para seguir creciendo.</p>
+      </article>
+
+      <article class="tarjeta">
+        <h2>Vacantes activas</h2>
+        <ul>
+          <li class="vacante"><span><strong>Barista</strong> <span class="suave">Medio tiempo</span></span><span>2 plazas · 14 postulantes <span class="etiqueta">Activa</span></span></li>
+          <li class="vacante"><span><strong>Auxiliar de cocina</strong> <span class="suave">Tiempo completo</span></span><span>1 plaza · 8 postulantes <span class="etiqueta">Activa</span></span></li>
+          <li class="vacante"><span><strong>Administrador de local</strong> <span class="suave">Tiempo completo</span></span><span>1 plaza · 22 postulantes <span class="etiqueta">Activa</span></span></li>
+        </ul>
+        <a class="boton ancho" href="../paginas de alexa/Crear_Vacante.html">+ Publicar nueva vacante</a>
+      </article>
+
+      <article class="tarjeta">
+        <h2>Últimas reseñas de empleados</h2>
+        <article class="resena">
+          <strong>María López</strong> <span class="estrellas">★★★★★</span>
+          <p>"Excelente ambiente laboral. El equipo es muy profesional y organizado."</p>
+        </article>
+        <article class="resena">
+          <strong>Carlos Rodríguez</strong> <span class="estrellas">★★★★☆</span>
+          <p>"Buen trato y buena organización. El pago siempre llega a tiempo."</p>
+        </article>
+      </article>
+    </section>
+  </section>
+</main>
+
+<script>
+  // Muestra lo que guardaste en la pantalla Editar Empresa
+  try {
+    const datos = JSON.parse(localStorage.getItem("empresa")) || {};
+    document.querySelectorAll("[data-campo]").forEach(function (elemento) {
+      const valor = datos[elemento.dataset.campo];
+      if (valor) elemento.textContent = valor;
+    });
+  } catch (error) {
+    console.log("No se pudieron leer los datos guardados");
+  }
+</script>
+</body>
+</html>
