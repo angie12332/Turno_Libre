@@ -1,112 +1,72 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notificaciones</title>
-    <link rel="stylesheet" href="../../CSS/base.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turno Libre · Notificaciones</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/cssPaula/base-empleador.css">
+<link rel="stylesheet" href="../../CSS/cssPaula/notificaciones.css">
 </head>
 <body>
-    <header>
-        <article><h2>Turno Libre</h2></article>
-        <ul>
-            <li><a href="../paginas karen/Mi_perfil.html">Empleado</a></li>
-            <li class="activo">Empleador</li>
-            <li><a href="../paginas de angie/Panel_administrador.html">Administrador</a></li>
-        </ul>
-    </header>
-    <aside>
-        <section class="lateral_arriba">
-            <h1>Turno Libre</h1>
-            <p>Portal del empleador</p>
-        </section>
-        <nav class="menu">
-            <h5>Vacantes</h5>
-            <ul>
-                <li><a href="../paginas de alexa/mis_vacantes.html">💼 Mis Vacantes</a></li>
-                <li><a href="../paginas de alexa/postulantes.html">👥 Postulantes</a></li>
-            </ul>
-            <h5>Turnos</h5>
-            <ul><li><a href="gestion-turnos.html">📅 Gestión de Turnos</a></li></ul>
-            <h5>Comunicación</h5>
-            <ul>
-                <li><a href="mensajeria.html">💬 Mensajería</a></li>
-                <li><a href="notificaciones.html" class="activo">🔔 Notificaciones</a></li>
-            </ul>
-        </nav>
-    </aside>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.900 1.900 6.500 5.500"/><path d="M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c1.900.7 3.200 2.400 3.500 5.200"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.300 3.900 1.800 18a2 2 0 0 0 1.700 3h17a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.900 1.900 0 0 0 3.400 0"/></symbol>
+</svg>
+<input type="checkbox" id="menuChk" class="chk">
 
-    <main>
+<header class="topbar">
+  <label for="menuChk" class="burger" aria-label="Menú">☰</label>
+  <div class="brand"><span class="logo"><img src="../../img/logo.jpeg" alt=""></span>Turno Libre</div>
+  <a class="role" href="#">Empleado</a>
+  <a class="role activo" href="#">Empleador</a>
+  <a class="role" href="#">Administrador</a>
+  <span class="crumb">› Notificaciones</span>
+</header>
 
-        <header>
-            <h1>Notificaciones</h1>
-            <p>Actividad reciente de tu empresa</p>
-        </header>
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-head"><h2>Turno Libre</h2><span>Panel Empleador</span></div>
+    <nav>
+      <div class="group">VACANTES</div>
+      <a class="nav-btn" href="../paginas de alexa/mis_vacantes.html">💼 Mis Vacantes</a>
+      <a class="nav-btn" href="../paginas de alexa/postulantes.html">👥 Postulantes</a>
+      <div class="group">TURNOS</div>
+      <a class="nav-btn" href="gestion-turnos.html">📅 Gestión de Turnos</a>
+      <a class="nav-btn" href="calendario.html">▦ Calendario</a>
+      <a class="nav-btn" href="asignar trabajdor.html">👤 Asignar Trabajador</a>
+      <div class="group">COMUNICACIÓN</div>
+      <a class="nav-btn" href="mensajeria.html">💬 Mensajería</a>
+      <a class="nav-btn activo" href="notificaciones.html">🔔 Notificaciones</a>
+      <div class="group">CALIFICACIONES</div>
+      <a class="nav-btn" href="calificaciones.html">⭐ Calificaciones</a>
+    </nav>
+    <a class="user" href="#"><div class="avatar">CD</div><div>Café del Centro<small>Empleador verificado</small></div></a>
+  </aside>
 
-        <section aria-label="Lista de notificaciones">
-            <ul>
+  <main>
+   <div class="centrado">
+    <div class="cab">
+      <div><h1>Notificaciones</h1><p class="sub">Actividad reciente de tu empresa</p></div>
+      <label for="leerTodas" class="marcar">✓ Marcar todas como leídas</label>
+    </div>
 
-                <!-- No leída -->
-                <li class="no-leida">
-                    <article>
-                        <span aria-hidden="true">👥</span>
-                        <div>
-                            <h2>Nueva postulación <span aria-label="No leída">●</span></h2>
-                            <p>María López postuló al cargo de Barista. 92% de compatibilidad.</p>
-                        </div>
-                        <time>Hace 30 min</time>
-                    </article>
-                </li>
+    <input type="checkbox" id="leerTodas" class="chk">
+    <input type="checkbox" id="n1" class="chk">
+    <input type="checkbox" id="n2" class="chk">
 
-                <!-- No leída -->
-                <li class="no-leida">
-                    <article>
-                        <span aria-hidden="true">✓</span>
-                        <div>
-                            <h2>Turno confirmado <span aria-label="No leída">●</span></h2>
-                            <p>Ana Martínez confirmó su asistencia al turno del martes 2 de septiembre.</p>
-                        </div>
-                        <time>Hace 2 horas</time>
-                    </article>
-                </li>
-
-                <li>
-                    <article>
-                        <span aria-hidden="true">☆</span>
-                        <div>
-                            <h2>Nueva calificación</h2>
-                            <p>Juan García te calificó con 5 estrellas por su turno del 25 de agosto.</p>
-                        </div>
-                        <time>Hace 1 día</time>
-                    </article>
-                </li>
-
-                <li>
-                    <article>
-                        <span aria-hidden="true">⚠</span>
-                        <div>
-                            <h2>Turno sin confirmar</h2>
-                            <p>Diego Fuentes no ha confirmado su turno del jueves 4 de septiembre.</p>
-                        </div>
-                        <time>Hace 2 días</time>
-                    </article>
-                </li>
-
-                <li>
-                    <article>
-                        <span aria-hidden="true">🔔</span>
-                        <div>
-                            <h2>Vacante por vencer</h2>
-                            <p>La vacante de Barista cierra en 3 días. Aún quedan 8 postulantes sin revisar.</p>
-                        </div>
-                        <time>Hace 3 días</time>
-                    </article>
-                </li>
-
-            </ul>
-        </section>
-
-    </main>
-
+    <div class="panel">
+      <label for="n1" class="noti sin-leer"><span class="ic azul"><svg><use href="#i-users"/></svg></span><div class="txt"><b class="tit">Nueva postulación<i class="punto"></i></b><p>María López postuló al cargo de Barista. 92% de compatibilidad.</p></div><time>Hace 30 min</time></label>
+      <label for="n2" class="noti sin-leer"><span class="ic verde"><svg><use href="#i-check"/></svg></span><div class="txt"><b class="tit">Turno confirmado<i class="punto"></i></b><p>Ana Martínez confirmó su asistencia al turno del martes 2 de septiembre.</p></div><time>Hace 2 horas</time></label>
+      <div class="noti"><span class="ic amar"><svg><use href="#i-star"/></svg></span><div class="txt"><b class="tit">Nueva calificación</b><p>Juan García te calificó con 5 estrellas por su turno del 25 de agosto.</p></div><time>Hace 1 día</time></div>
+      <div class="noti"><span class="ic rojo"><svg><use href="#i-alert"/></svg></span><div class="txt"><b class="tit">Turno sin confirmar</b><p>Diego Fuentes no ha confirmado su turno del jueves 4 de septiembre.</p></div><time>Hace 2 días</time></div>
+      <div class="noti"><span class="ic gris"><svg><use href="#i-bell"/></svg></span><div class="txt"><b class="tit">Vacante por vencer</b><p>La vacante de Barista cierra en 3 días. Aún quedan 8 postulantes sin revisar.</p></div><time>Hace 3 días</time></div>
+    </div>
+   </div>
+  </main>
+</div>
 </body>
 </html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turno Libre · Calificaciones</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/cssPaula/base-empleador.css">
+<link rel="stylesheet" href="../../CSS/cssPaula/calificaciones.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.500 20c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500"/><path d="M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.800c1.900.7 3.200 2.400 3.500 5.200"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.500 2.500a2.100 2.100 0 0 1 3 3L12 15l-4 1 1-4z"/></symbol>
+</svg>
+<input type="checkbox" id="menuChk" class="chk">
+
+<header class="topbar">
+  <label for="menuChk" class="burger" aria-label="Menú">☰</label>
+  <div class="brand"><span class="logo"><img src="../../img/logo.jpeg" alt=""></span>Turno Libre</div>
+  <a class="role" href="#">Empleado</a>
+  <a class="role activo" href="#">Empleador</a>
+  <a class="role" href="#">Administrador</a>
+  <span class="crumb">› Calificaciones</span>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-head"><h2>Turno Libre</h2><span>Panel Empleador</span></div>
+    <nav>
+      <div class="group">VACANTES</div>
+      <a class="nav-btn" href="../paginas de alexa/mis_vacantes.html">💼 Mis Vacantes</a>
+      <a class="nav-btn" href="../paginas de alexa/postulantes.html">👥 Postulantes</a>
+      <div class="group">TURNOS</div>
+      <a class="nav-btn" href="gestion-turnos.html">📅 Gestión de Turnos</a>
+      <a class="nav-btn" href="calendario.html">▦ Calendario</a>
+      <a class="nav-btn" href="asignar trabajdor.html">👤 Asignar Trabajador</a>
+      <div class="group">COMUNICACIÓN</div>
+      <a class="nav-btn" href="mensajeria.html">💬 Mensajería</a>
+      <a class="nav-btn" href="notificaciones.html">🔔 Notificaciones</a>
+      <div class="group">CALIFICACIONES</div>
+      <a class="nav-btn activo" href="calificaciones.html">⭐ Calificaciones</a>
+    </nav>
+    <a class="user" href="#"><div class="avatar">CD</div><div>Café del Centro<small>Empleador verificado</small></div></a>
+  </aside>
+
+  <main>
+   <div class="centrado">
+    <h1>Calificaciones</h1>
+    <p class="sub">Evaluaciones de tu empresa como empleador</p>
+
+    <div class="kpis3">
+      <div class="kpi"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></div><b>4.7</b><span>Calificación promedio</span></div>
+      <div class="kpi"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></div><b>138</b><span>Total reseñas</span></div>
+      <div class="kpi"><div class="ico"><svg viewBox="0 0 24 24"><use href="#i-trend"/></svg></div><b>#12</b><span>Posición ranking</span></div>
+    </div>
+
+    <input type="radio" name="tab" id="t1" class="chk" checked>
+    <input type="radio" name="tab" id="t2" class="chk">
+    <div class="tabs"><label for="t1">Reseñas recibidas</label><label for="t2">Calificaciones emitidas</label></div>
+
+    <section class="rese p1">
+      <article class="res">
+        <div class="res-top"><div class="avatar">JG</div><div class="quien"><b>Juan García</b><small>Barista · 25 ago 2025</small></div><span class="est" aria-label="5 de 5">★★★★★</span></div>
+        <q>Excelente trato con el equipo. Muy organizado y buen ambiente de trabajo.</q>
+      </article>
+      <article class="res">
+        <div class="res-top"><div class="avatar">AM</div><div class="quien"><b>Ana Martínez</b><small>Barista · 20 ago 2025</small></div><span class="est" aria-label="5 de 5">★★★★★</span></div>
+        <q>Pago puntual y trato respetuoso. ¡Recomiendo trabajar aquí!</q>
+      </article>
+      <article class="res">
+        <div class="res-top"><div class="avatar">CR</div><div class="quien"><b>Carlos Rodríguez</b><small>Barista · 15 ago 2025</small></div><span class="est" aria-label="4 de 5">★★★★<i>★</i></span></div>
+        <q>Buen ambiente y horarios claros. Podrían mejorar la comunicación.</q>
+      </article>
+    </section>
+
+    <section class="rese p2">
+      <article class="res">
+        <div class="res-top"><div class="avatar">JG</div><div class="quien"><b>Juan García</b><small>Barista · 26 ago 2025</small></div><span class="est" aria-label="5 de 5">★★★★★</span></div>
+        <q>Excelente desempeño. Muy puntual y profesional en todo momento.</q>
+        <label for="m-editar" class="editar"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-edit"/></svg>Editar</label>
+      </article>
+      <article class="res">
+        <div class="res-top"><div class="avatar">ML</div><div class="quien"><b>María López</b><small>Barista · 22 ago 2025</small></div><span class="est" aria-label="4 de 5">★★★★<i>★</i></span></div>
+        <q>Buen trabajo en general, se adaptó rápido al equipo.</q>
+        <label for="m-editar" class="editar"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-edit"/></svg>Editar</label>
+      </article>
+    </section>
+   </div>
+  </main>
+</div>
+
+<!-- Ventana para editar una calificación (solo CSS) -->
+<input type="checkbox" id="m-editar" class="mchk">
+<div class="modal-fondo"><div class="modal"><label for="m-editar" class="cerrar">×</label>
+  <h3>Editar calificación</h3><p>Cambia las estrellas y el comentario.</p>
+  <div class="estrellas">
+    <input type="radio" name="est" id="s5" checked><label for="s5">★</label>
+    <input type="radio" name="est" id="s4"><label for="s4">★</label>
+    <input type="radio" name="est" id="s3"><label for="s3">★</label>
+    <input type="radio" name="est" id="s2"><label for="s2">★</label>
+    <input type="radio" name="est" id="s1"><label for="s1">★</label>
+  </div>
+  <textarea placeholder="Escribe tu comentario…"></textarea>
+  <div class="btns"><label for="m-editar" class="btn">Cancelar</label><label for="m-editar" class="btn primary">Guardar</label></div>
+</div></div>
+</body>
+</html>

@@ -1,91 +1,104 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mensajería</title>
-    <link rel="stylesheet" href="../../CSS/base.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turno Libre · Mensajería</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/cssPaula/base-empleador.css">
+<link rel="stylesheet" href="../../CSS/cssPaula/mensajeria.css">
 </head>
 <body>
-    <header>
-        <img class="header-logo" src="../../img/logo.jpeg" alt="Turno Libre">
-        <article><h2>Turno Libre</h2></article>
-        <ul>
-            <li><a href="../paginas karen/Mi_perfil.html">Empleado</a></li>
-            <li class="activo">Empleador</li>
-            <li><a href="../paginas de angie/Panel_administrador.html">Administrador</a></li>
-        </ul>
-    </header>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+</svg>
+<input type="checkbox" id="menuChk" class="chk">
 
-    <aside>
-        <section class="lateral_arriba">
-            <h1>Turno Libre</h1>
-            <p>Portal del empleador</p>
-        </section>
-        <nav class="menu">
-            <h5>Vacantes</h5>
-            <ul>
-                <li><a href="../paginas de alexa/mis_vacantes.html">💼 Mis Vacantes</a></li>
-                <li><a href="../paginas de alexa/postulantes.html">👥 Postulantes</a></li>
-            </ul>
-            <h5>Turnos</h5>
-            <ul><li><a href="gestion-turnos.html">📅 Gestión de Turnos</a></li></ul>
-            <h5>Comunicación</h5>
-            <ul>
-                <li><a href="mensajeria.html" class="activo">💬 Mensajería</a></li>
-                <li><a href="notificaciones.html">🔔 Notificaciones</a></li>
-            </ul>
-        </nav>
+<header class="topbar">
+  <label for="menuChk" class="burger" aria-label="Menú">☰</label>
+  <div class="brand"><span class="logo"><img src="../../img/logo.jpeg" alt=""></span>Turno Libre</div>
+  <a class="role" href="#">Empleado</a>
+  <a class="role activo" href="#">Empleador</a>
+  <a class="role" href="#">Administrador</a>
+  <span class="crumb">› Mensajería</span>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-head"><h2>Turno Libre</h2><span>Panel Empleador</span></div>
+    <nav>
+      <div class="group">VACANTES</div>
+      <a class="nav-btn" href="../paginas de alexa/mis_vacantes.html">💼 Mis Vacantes</a>
+      <a class="nav-btn" href="../paginas de alexa/postulantes.html">👥 Postulantes</a>
+      <div class="group">TURNOS</div>
+      <a class="nav-btn" href="gestion-turnos.html">📅 Gestión de Turnos</a>
+      <a class="nav-btn" href="calendario.html">▦ Calendario</a>
+      <a class="nav-btn" href="asignar trabajdor.html">👤 Asignar Trabajador</a>
+      <div class="group">COMUNICACIÓN</div>
+      <a class="nav-btn activo" href="mensajeria.html">💬 Mensajería</a>
+      <a class="nav-btn" href="notificaciones.html">🔔 Notificaciones</a>
+      <div class="group">CALIFICACIONES</div>
+      <a class="nav-btn" href="calificaciones.html">⭐ Calificaciones</a>
+    </nav>
+    <a class="user" href="#"><div class="avatar">CD</div><div>Café del Centro<small>Empleador verificado</small></div></a>
+  </aside>
+
+  <main class="msj-main">
+   <div class="msj">
+    <input type="radio" name="chat" id="c1" class="chk" checked>
+    <input type="radio" name="chat" id="c2" class="chk">
+
+    <aside class="lista">
+      <h1>Mensajería</h1>
+      <form class="buscar" action="#" method="get">
+        <svg><use href="#i-buscar"/></svg><input type="search" name="q" placeholder="Buscar…">
+      </form>
+      <label for="c1" class="item">
+        <div class="avatar">AM</div>
+        <div class="info">
+          <div class="fila"><span class="nom">Ana Martínez</span><span class="hora">11:00</span></div>
+          <div class="fila"><span class="prev">Perfecto, estaré puntual el martes.</span><span class="nuevo">1</span></div>
+          <div class="cargo">Barista</div>
+        </div>
+      </label>
+      <label for="c2" class="item">
+        <div class="avatar">JG</div>
+        <div class="info">
+          <div class="fila"><span class="nom">Juan García</span><span class="hora">Ayer</span></div>
+          <div class="fila"><span class="prev">Muchas gracias, hasta el martes</span></div>
+          <div class="cargo">Barista</div>
+        </div>
+      </label>
     </aside>
 
-    <!-- Conversación -->
-    <main>
+    <section class="chat ch1">
+      <div class="ch-head"><div class="avatar">AM</div><div><b>Ana Martínez</b><small>Barista</small></div></div>
+      <div class="mensajes">
+        <div class="msg env">Hola Ana, te contactamos porque tu postulación al cargo de Barista fue aprobada.<small>10:00</small></div>
+        <div class="msg rec">¡Qué buena noticia! Gracias por considerar mi postulación.<small>10:30</small></div>
+        <div class="msg env">El turno sería el martes 2 de septiembre a las 07:00 en nuestra sucursal de Providencia.<small>10:45</small></div>
+        <div class="msg rec">Perfecto, estaré puntual el martes.<small>11:00</small></div>
+      </div>
+      <form class="enviar" action="#" method="post">
+        <input type="text" name="mensaje" placeholder="Escribe un mensaje…" autocomplete="off" required>
+        <button type="submit" aria-label="Enviar"><svg><use href="#i-enviar"/></svg></button>
+      </form>
+    </section>
 
-        <header>
-            <span>AM</span>
-            <h1>Ana Martínez</h1>
-            <p>Barista</p>
-        </header>
-
-        <section aria-label="Mensajes">
-
-            <!-- Enviado por el empleador -->
-            <article class="enviado">
-                <p>Hola Ana, te contactamos porque tu postulación al cargo de Barista fue aprobada.</p>
-                <time datetime="10:00">10:00</time>
-            </article>
-
-            <!-- Recibido -->
-            <article class="recibido">
-                <p>¡Qué buena noticia! Gracias por considerar mi postulación.</p>
-                <time datetime="10:30">10:30</time>
-            </article>
-
-            <article class="enviado">
-                <p>El turno sería el martes 2 de septiembre a las 07:00 en nuestra sucursal de Providencia.</p>
-                <time datetime="10:45">10:45</time>
-            </article>
-
-            <article class="recibido">
-                <p>Perfecto, estaré puntual el martes.</p>
-                <time datetime="11:00">11:00</time>
-            </article>
-
-        </section>
-
-        <!-- Escribir mensaje -->
-        <form>
-            <label for="mensaje">Mensaje</label>
-            <input type="text" id="mensaje" placeholder="Escribe un mensaje...">
-            <button type="submit" aria-label="Enviar mensaje">Enviar</button>
-        </form>
-
-    </main>
-
-</body>
-</html>
-
-
+    <section class="chat ch2">
+      <div class="ch-head"><div class="avatar">JG</div><div><b>Juan García</b><small>Barista</small></div></div>
+      <div class="mensajes">
+        <div class="msg env">Hola Juan, te confirmamos tu próximo turno el martes a las 07:00.<small>15:10</small></div>
+        <div class="msg rec">Muchas gracias, hasta el martes.<small>15:40</small></div>
+      </div>
+      <form class="enviar" action="#" method="post">
+        <input type="text" name="mensaje" placeholder="Escribe un mensaje…" autocomplete="off" required>
+        <button type="submit" aria-label="Enviar"><svg><use href="#i-enviar"/></svg></button>
+      </form>
+    </section>
+   </div>
+  </main>
+</div>
 </body>
 </html>

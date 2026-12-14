@@ -44,8 +44,9 @@
   .dias b.pe{background:var(--amber)}
 }
 
-/* Solo para la página de ejemplo (mismo fondo del panel) */
-.demo{margin:0;background:#0b1a2b;color:#e6eef5;padding:40px 24px;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
-.pagina{max-width:1000px;margin:0 auto}
+/* Solo para la página del calendario */
+.pagina{width:100%;max-width:1200px;margin:0 auto;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
 .pagina h1{font-size:34px;margin:0}
 .sub{color:#8fa6b8;font-size:18px;margin:6px 0 32px}
+.btn--secundario{display:inline-flex;align-items:center;justify-content:center;min-height:40px;margin-top:18px;padding:0 16px;border:1px solid #dbe5ec;border-radius:9px;background:#fff;color:#0f2233;font-weight:600}
+.btn--secundario:hover{background:#f3f7fa}

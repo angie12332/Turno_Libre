@@ -5,9 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Turno Libre · Calendario de turnos</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../CSS/cssPaula/base-empleador.css">
 <link rel="stylesheet" href="../../CSS/cssPaula/calendario.css">
 </head>
-<body class="demo">
+<body>
+<input type="checkbox" id="menuChk" class="chk">
+<header class="topbar">
+  <label for="menuChk" class="burger" aria-label="Menú">☰</label>
+  <div class="brand"><span class="logo"><img src="../../img/logo.jpeg" alt=""></span>Turno Libre</div>
+  <a class="role" href="#">Empleado</a>
+  <a class="role activo" href="#">Empleador</a>
+  <a class="role" href="#">Administrador</a>
+  <span class="crumb">› Calendario de Turnos</span>
+</header>
+<div class="app">
+  <aside class="sidebar">
+    <div class="side-head"><h2>Turno Libre</h2><span>Portal del Empleador</span></div>
+    <nav>
+      <div class="group">VACANTES</div>
+      <a class="nav-btn" href="../paginas de alexa/mis_vacantes.html">💼 Mis Vacantes</a>
+      <a class="nav-btn" href="../paginas de alexa/postulantes.html">👥 Postulantes</a>
+      <div class="group">TURNOS</div>
+      <a class="nav-btn" href="gestion-turnos.html">📅 Gestión de Turnos</a>
+      <a class="nav-btn activo" href="calendario.html">▦ Calendario</a>
+      <a class="nav-btn" href="asignar trabajdor.html">👤 Asignar Trabajador</a>
+      <div class="group">COMUNICACIÓN</div>
+      <a class="nav-btn" href="mensajeria.html">💬 Mensajería</a>
+      <a class="nav-btn" href="notificaciones.html">🔔 Notificaciones</a>
+      <div class="group">CALIFICACIONES</div>
+      <a class="nav-btn" href="calificaciones.html">⭐ Calificaciones</a>
+    </nav>
+    <a class="user" href="#"><div class="avatar">CD</div><div>Café del Centro<small>Empleador verificado</small></div></a>
+  </aside>
 <main class="pagina">
   <h1>Mis turnos</h1>
   <p class="sub">Navega por los meses con las flechas ‹ ›. Pasa el cursor sobre un turno para ver la empresa y el horario.</p>
@@ -111,5 +140,6 @@
 </section>
   <!-- ====== hasta aquí ====== -->
 </main>
+</div>
 </body>
 </html>

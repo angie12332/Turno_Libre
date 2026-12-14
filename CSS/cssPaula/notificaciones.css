@@ -1,0 +1,32 @@
+/* ===== Notificaciones · Portal Empleador ===== */
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.cab .sub{margin-bottom:0}
+.marcar{border:1px solid var(--line);color:var(--teal);padding:10px 16px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+.marcar:hover{background:var(--card)}
+
+.panel{background:#fff;color:var(--ink);border-radius:20px;overflow:hidden}
+.noti{display:flex;gap:20px;align-items:flex-start;padding:20px 25px;border-bottom:1px solid #eef2f5}
+.noti:last-child{border-bottom:0}
+label.noti{cursor:pointer}
+label.noti:hover{background:#f8fafc}
+.ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;flex-shrink:0}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.azul{background:#eaf2ff;color:#2563eb}
+.ic.verde{background:#e6faf3;color:#059669}
+.ic.amar{background:#fef8e8;color:#d97706}
+.ic.rojo{background:#fdf0f0;color:#dc2626}
+.ic.gris{background:#f3f7fa;color:#7f95a6}
+.txt{flex:1;min-width:0}
+.tit{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:#8aa0b2}
+.txt p{font-size:17px;color:#9aacba;margin-top:2px}
+.punto{width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.noti time{font-size:14px;color:#8aa0b2;white-space:nowrap}
+/* No leídas */
+.sin-leer .tit{color:var(--ink)}
+.sin-leer p{color:#3d5a73}
+/* Al hacer clic en una notificación (o en "Marcar todas") pasa a leída */
+#n1:checked ~ .panel label[for=n1] .punto,#n2:checked ~ .panel label[for=n2] .punto,#leerTodas:checked ~ .panel .punto{display:none}
+#n1:checked ~ .panel label[for=n1] .tit,#n2:checked ~ .panel label[for=n2] .tit,#leerTodas:checked ~ .panel .sin-leer .tit{color:#8aa0b2}
+#n1:checked ~ .panel label[for=n1] p,#n2:checked ~ .panel label[for=n2] p,#leerTodas:checked ~ .panel .sin-leer p{color:#9aacba}
+
+@media(max-width:640px){.noti{flex-wrap:wrap;gap:14px}.noti time{width:100%;padding-left:70px}}

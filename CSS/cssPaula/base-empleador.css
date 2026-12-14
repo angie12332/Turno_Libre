@@ -1,0 +1,49 @@
+/* ===== Base del Portal Empleador · Turno Libre ===== */
+/* Estilos compartidos por todas las pantallas: colores, encabezado y menú lateral */
+:root{--bg:#0d1b2a;--side:#1b3a4b;--card:#fff;--line:#1d3a52;--teal:#2dd4bf;--text:#e6eef5;--muted:#8fa6b8;--ink:#0f2233}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+a{color:inherit;text-decoration:none}
+.chk{display:none}
+
+/* Encabezado */
+.topbar{height:48px;background:#070e16;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:14px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700}
+.logo{width:24px;height:24px;border-radius:6px;background:var(--teal);display:grid;place-items:center;overflow:hidden;flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:cover}
+.role{background:transparent;color:var(--muted);padding:6px 14px;border-radius:8px;font-size:14px;font-weight:600}
+.role.activo{background:#12333a;color:var(--teal)}
+.crumb{color:var(--muted);font-size:14px}
+.burger{display:none;font-size:22px;cursor:pointer}
+
+/* Estructura */
+.app{flex:1;display:flex;min-height:0}
+.sidebar{width:305px;background:var(--side);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.side-head{padding:24px 24px 20px;border-bottom:1px solid var(--line)}
+.side-head h2{font-size:22px}
+.side-head span{color:var(--teal);font-size:15px}
+nav{padding:10px 14px;flex:1}
+.group{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:20px 10px 8px;font-weight:600}
+.nav-btn{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-size:16px;color:#b9cddb}
+.nav-btn:hover{background:rgba(255,255,255,.06)}
+.nav-btn.activo{background:#1b4a58;color:var(--teal)}
+.user{border-top:1px solid var(--line);padding:18px 20px;display:flex;align-items:center;gap:12px}
+.user small{display:block;color:var(--muted)}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2dd4bf,#1e6f8a);display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0;color:#fff}
+
+/* Contenido */
+main{flex:1;min-width:0;overflow-y:auto;padding:40px}
+.centrado{max-width:880px;margin:0 auto}
+h1{font-size:34px}
+.sub{color:var(--muted);font-size:18px;margin:6px 0 32px}
+
+@media(max-width:800px){
+ .burger{display:block}
+ .sidebar{position:fixed;top:48px;bottom:0;left:0;z-index:10;transform:translateX(-100%);transition:.25s;width:280px}
+ #menuChk:checked ~ .app .sidebar{transform:none}
+ main{padding:24px 18px}
+ h1{font-size:26px}
+ .topbar{gap:9px;padding:0 12px}
+ .role{padding:6px 8px;font-size:12px}
+ .crumb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}

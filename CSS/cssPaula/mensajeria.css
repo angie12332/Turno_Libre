@@ -1,0 +1,52 @@
+/* ===== Mensajería · Portal Empleador ===== */
+main.msj-main{padding:0;overflow:hidden}
+.msj{display:flex;height:100%}
+
+/* Lista de conversaciones */
+.lista{width:360px;flex-shrink:0;background:#0d1c2e;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto}
+.lista h1{font-size:22px;padding:24px 20px 16px}
+.buscar{display:flex;align-items:center;gap:10px;margin:0 20px 18px;padding:0 14px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.buscar svg{width:18px;height:18px;fill:none;stroke:#6f879a;stroke-width:2;stroke-linecap:round}
+.buscar input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:15px}
+.buscar input::placeholder{color:#6f879a}
+.item{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-top:1px solid var(--line);cursor:pointer}
+.item:hover{background:#0f2336}
+.item .info{flex:1;min-width:0}
+.fila{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nom{font-size:17px;font-weight:600}
+.hora{font-size:14px;color:var(--muted)}
+.prev{font-size:15px;color:#b9cddb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cargo{font-size:14px;color:var(--muted)}
+.nuevo{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#06303a;font-size:13px;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+/* Conversación seleccionada */
+#c1:checked ~ .lista label[for=c1],#c2:checked ~ .lista label[for=c2]{background:#10283a}
+#c1:checked ~ .lista label[for=c1] .nom,#c2:checked ~ .lista label[for=c2] .nom{color:var(--teal)}
+
+/* Conversación */
+.chat{display:none;flex:1;min-width:0;flex-direction:column}
+#c1:checked ~ .ch1,#c2:checked ~ .ch2{display:flex}
+.ch-head{display:flex;align-items:center;gap:14px;padding:20px 25px;border-bottom:1px solid var(--line)}
+.ch-head b{display:block;font-size:18px}
+.ch-head small{color:var(--muted);font-size:15px}
+.mensajes{flex:1;overflow-y:auto;padding:25px;display:flex;flex-direction:column;gap:18px}
+.msg{max-width:480px;padding:16px 20px;border-radius:20px;font-size:17px;line-height:1.45}
+.msg small{display:block;margin-top:6px;font-size:14px}
+.env{align-self:flex-end;background:#1d3a6b;color:#fff;border-bottom-right-radius:6px}
+.env small{color:#9fb8dd}
+.rec{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:6px}
+.rec small{color:#9aa9b5}
+
+/* Escribir mensaje */
+.enviar{display:flex;gap:12px;padding:18px 25px;border-top:1px solid var(--line)}
+.enviar input{flex:1;min-width:0;height:52px;padding:0 20px;border-radius:14px;border:1px solid var(--line);background:#0d1c2e;color:var(--text);font:inherit;font-size:17px;outline:0}
+.enviar input::placeholder{color:#6f879a}
+.enviar input:focus{border-color:var(--teal)}
+.enviar button{width:64px;height:52px;border:0;border-radius:14px;background:var(--teal);cursor:pointer;display:grid;place-items:center}
+.enviar button:hover{background:#22bfab}
+.enviar svg{width:22px;height:22px;fill:none;stroke:#06303a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media(max-width:800px){
+ .msj{flex-direction:column;overflow-y:auto}
+ .lista{width:100%;max-height:none}
+ .mensajes{min-height:320px}
+}
