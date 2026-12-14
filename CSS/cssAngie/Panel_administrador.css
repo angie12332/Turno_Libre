@@ -1,12 +1,18 @@
 :root{--bg:#0b1a2b;--side:#0f2d3f;--card:#10253a;--line:#1d3a52;--teal:#2dd4bf;--text:#e6eef5;--muted:#8fa6b8;--ink:#0f2233;--red:#dc2626;--amber:#d97706;--blue:#2563eb}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .check,.mchk{display:none}
 
 /* Header */
-.topbar{height:48px;background:#08121f;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:14px;flex-shrink:0}
+.topbar{height:100px;background:#08121f;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 24px;gap:32px;flex-shrink:0}
+.topbar h2{font-size:20px;color:white}
+.topbar ul{display:flex;gap:8px;list-style:none}
+.topbar li{padding:8px 14px;border-radius:8px;font-size:14px;color:#9bb3a6}
+.topbar li a{color:inherit}
+.topbar li.activo{background:#1e3a5f;color:#60a5fa}
+.header-logo{width:44px;height:44px;object-fit:contain;border-radius:8px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700}
 .logo{width:24px;height:24px;border-radius:6px;background:var(--teal);display:grid;place-items:center;color:#06303a;font-size:14px}
 .role{background:#2a2160;color:#c4b5fd;padding:6px 14px;border-radius:8px;font-size:14px;font-weight:600}
@@ -21,7 +27,7 @@ body:has(#vacantes:target) .c-vacantes,body:has(#moderacion:target) .c-moderacio
 
 /* Layout */
 .app{flex:1;display:flex;min-height:0}
-.sidebar{width:320px;background:var(--side);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sidebar{width:300px;background:var(--side);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
 .side-head{padding:26px 25px 20px;border-bottom:1px solid var(--line)}
 .side-head h2{font-size:24px}
 .side-head span{color:var(--teal);font-size:15px}
