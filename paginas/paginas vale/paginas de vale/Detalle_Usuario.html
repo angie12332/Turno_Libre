@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle Usuario - TurnoLibre 2.0</title>
+  <link rel="stylesheet" href="../../CSS/cssVale/globalVale.css">
+  <link rel="stylesheet" href="../../CSS/cssVale/detalleUsuario.css">
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="Detalle_Usuario.html" class="brand-mini">
+        <span class="brand-logo-box">TL</span>
+        <span>Turno Libre</span>
+      </a>
+      <div class="role-switch">
+        <a href="#rol-empleado" class="role-link" onclick="mostrarAnuncio('Vista previa de cambio de rol: Módulo Empleado (gestionado por el equipo Frontend).'); return false;">Empleado</a>
+        <a href="Gestion_Empleadores.html" class="role-link">Empleador</a>
+        <span class="role-pill-active">Administrador</span>
+        <span class="breadcrumb-sep">&gt;</span>
+        <span class="breadcrumb-current">Detalle Usuario</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="Moderacion.html" class="screens-shortcut">Pantallas Valentina · TurnoLibre 2.0</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Barra Lateral Izquierda con las 8 pantallas de Valentina -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div class="sidebar-title">Turno Libre</div>
+          <div class="sidebar-subtitle">Panel Administrador</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Usuarios</div>
+          <a href="Detalle_Usuario.html" class="nav-link active">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Detalle Usuario</span>
+          </a>
+          <a href="Cuenta_Eliminada.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+            <span>Cuenta Eliminada</span>
+          </a>
+
+          <div class="nav-section-label">Empleadores</div>
+          <a href="Gestion_Empleadores.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/><path d="M3 15h6"/></svg>
+            <span>Gestión Empleadores</span>
+          </a>
+
+          <div class="nav-section-label">Vacantes</div>
+          <a href="Gestion_Vacantes.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Gestión Vacantes</span>
+          </a>
+
+          <div class="nav-section-label">Moderación</div>
+          <a href="Moderacion.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Moderación</span>
+          </a>
+          <a href="Ver_Contenido.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Ver Contenido</span>
+          </a>
+          <a href="Pendiente.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Pendiente</span>
+            <span class="nav-badge">4</span>
+          </a>
+          <a href="Todos.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Todos</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="admin-avatar">AS</div>
+        <div>
+          <div class="admin-info-name">Admin Sistema</div>
+          <div class="admin-info-role">Superadministrador</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+      <!-- Anuncio / Notificación interactiva del sistema -->
+      <div id="anuncioBanner" class="announcement-banner" role="alert">
+        <span id="anuncioTexto"></span>
+        <button type="button" class="announcement-close" onclick="cerrarAnuncio()" aria-label="Cerrar anuncio">&times;</button>
+      </div>
+
+      
+      <div class="detail-top-bar">
+        <a href="Gestion_Empleadores.html" class="back-link">&lt; Volver a Gestión Empleadores</a>
+        <div class="profile-selector-bar">
+          <a href="Detalle_Usuario.html" class="profile-chip active">Trabajador: Ana Martínez (trabajador_id: 104)</a>
+          <a href="Gestion_Empleadores.html" class="profile-chip">Empleador: Café del Centro (empresa_id: 12)</a>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-left-col">
+          <div class="white-card profile-summary-card">
+            <div class="profile-avatar-lg">AM</div>
+            <div class="profile-name" id="perfilNombre">Ana Martínez</div>
+            <span class="pill pill-teal">Trabajador</span>
+            <div class="profile-rating-row">
+              <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="rating-num">4.9</span>
+            </div>
+            <span id="perfilEstadoBadge" class="pill pill-green">Activa</span>
+          </div>
+
+          <div class="white-card admin-actions-card">
+            <h3 class="card-section-title">Acciones administrativas</h3>
+            <div class="action-btn-stack">
+              <button type="button" class="btn-outline-action" onclick="abrirModal('modalEditar')">Editar datos</button>
+              <button type="button" class="btn-outline-action" onclick="abrirModal('modalMensaje')">Enviar mensaje</button>
+              <button type="button" class="btn-outline-action warn" onclick="abrirModal('modalSuspender')">Suspender cuenta</button>
+              <a href="Cuenta_Eliminada.html" class="btn-outline-action danger">Eliminar cuenta</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-right-col">
+          <div id="datos-personales" class="white-card info-card-padded">
+            <h3 class="card-section-title">Datos personales (Modelo TurnoLibre 2.0)</h3>
+            <div class="personal-data-grid">
+              <div>
+                <div class="data-field-label">Cédula / trabajador_id</div>
+                <div class="data-field-value">1.023.456.789 (ID: 104)</div>
+              </div>
+              <div>
+                <div class="data-field-label">Teléfono</div>
+                <div class="data-field-value" id="perfilTelefono">+57 312 458 9021</div>
+              </div>
+              <div>
+                <div class="data-field-label">Email</div>
+                <div class="data-field-value" id="perfilEmail">ana.martinez@email.com</div>
+              </div>
+              <div>
+                <div class="data-field-label">Localidad (Tabla Localidades)</div>
+                <div class="data-field-value" id="perfilLocalidad">Chapinero, Bogotá D.C.</div>
+              </div>
+              <div>
+                <div class="data-field-label">Fecha registro</div>
+                <div class="data-field-value">12 mar 2026</div>
+              </div>
+              <div>
+                <div class="data-field-label">Último acceso</div>
+                <div class="data-field-value">Hoy, 09:42</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="white-card info-card-padded">
+            <h3 class="card-section-title">Estadísticas de actividad</h3>
+            <div class="mini-stats-grid">
+              <div class="mini-stat-box">
+                <div class="mini-stat-val">47</div>
+                <div class="mini-stat-lbl">Turnos totales</div>
+              </div>
+              <div class="mini-stat-box">
+                <div class="mini-stat-val">23</div>
+                <div class="mini-stat-lbl">Postulaciones</div>
+              </div>
+              <div class="mini-stat-box">
+                <div class="mini-stat-val">100%</div>
+                <div class="mini-stat-lbl">Tasa asistencia</div>
+              </div>
+              <div class="mini-stat-box">
+                <div class="mini-stat-val">$3.4M</div>
+                <div class="mini-stat-lbl">Ingresos COP</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="historial-actividad" class="white-card info-card-padded">
+            <h3 class="card-section-title">Historial de actividad y Calificaciones</h3>
+            <ul class="activity-list">
+              <li class="activity-item">
+                <span class="activity-left"><span class="activity-dot"></span> Completó turno en Café del Centro (valoracion: 5.0)</span>
+                <span class="activity-time">Hoy, 12:00</span>
+              </li>
+              <li class="activity-item">
+                <span class="activity-left"><span class="activity-dot"></span> Confirmó horario en vacantes_horarios (#HOR-208)</span>
+                <span class="activity-time">Hoy, 09:15</span>
+              </li>
+              <li class="activity-item">
+                <span class="activity-left"><span class="activity-dot muted"></span> Postulación registrada en vacante_postulante (Barista)</span>
+                <span class="activity-time">Ayer, 14:30</span>
+              </li>
+              <li class="activity-item">
+                <span class="activity-left"><span class="activity-dot muted"></span> Calificación recibida de Hotel Palace (id_calificacion: 88)</span>
+                <span class="activity-time">Hace 2 días</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal / Anuncio 1: Editar Datos -->
+      <div id="modalEditar" class="modal-backdrop">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3 class="modal-title">Editar datos del usuario</h3>
+            <button type="button" class="modal-close-btn" onclick="cerrarModal('modalEditar')">&times;</button>
+          </div>
+          <div class="modal-field">
+            <label>Teléfono</label>
+            <input type="text" id="inputTelefono" value="+57 312 458 9021">
+          </div>
+          <div class="modal-field">
+            <label>Correo electrónico</label>
+            <input type="email" id="inputEmail" value="ana.martinez@email.com">
+          </div>
+          <div class="modal-field">
+            <label>Localidad</label>
+            <input type="text" id="inputLocalidad" value="Chapinero, Bogotá D.C.">
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modalEditar')">Cancelar</button>
+            <button type="button" class="btn-modal-confirm" onclick="guardarEdicion()">Guardar cambios</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal / Anuncio 2: Enviar Mensaje -->
+      <div id="modalMensaje" class="modal-backdrop">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3 class="modal-title">Enviar mensaje a Ana Martínez</h3>
+            <button type="button" class="modal-close-btn" onclick="cerrarModal('modalMensaje')">&times;</button>
+          </div>
+          <p class="modal-body-text">El anuncio llegará directamente a las notificaciones internas del trabajador en TurnoLibre 2.0.</p>
+          <div class="modal-field">
+            <label>Mensaje administrativo</label>
+            <textarea rows="3" id="inputMensaje" placeholder="Escribe el aviso o notificación para el usuario..."></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modalMensaje')">Cancelar</button>
+            <button type="button" class="btn-modal-confirm" onclick="enviarMensajeUsuario()">Enviar aviso</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal / Anuncio 3: Suspender Cuenta -->
+      <div id="modalSuspender" class="modal-backdrop">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3 class="modal-title">Suspender cuenta temporalmente</h3>
+            <button type="button" class="modal-close-btn" onclick="cerrarModal('modalSuspender')">&times;</button>
+          </div>
+          <p class="modal-body-text">¿Deseas suspender temporalmente la cuenta de <strong>Ana Martínez</strong>? No podrá postularse a nuevos turnos mientras esté suspendida.</p>
+          <div class="modal-footer">
+            <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modalSuspender')">Cancelar</button>
+            <button type="button" class="btn-modal-confirm danger" onclick="confirmarSuspension()">Confirmar suspensión</button>
+          </div>
+        </div>
+      </div>
+    
+    </main>
+  </div>
+  
+  <script>
+    function mostrarAnuncio(texto, tipo) {
+      const banner = document.getElementById('anuncioBanner');
+      const msg = document.getElementById('anuncioTexto');
+      if (!banner || !msg) return;
+      banner.className = 'announcement-banner show' + (tipo ? ' ' + tipo : '');
+      msg.textContent = texto;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cerrarAnuncio() {
+      const banner = document.getElementById('anuncioBanner');
+      if (banner) banner.classList.remove('show');
+    }
+
+    function abrirModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('open');
+    }
+
+    function cerrarModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('open');
+    }
+
+    // Leer parámetros de anuncio en la URL cuando viene desde otra pantalla
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const anuncio = params.get('anuncio');
+      if (anuncio === 'restaurada') {
+        mostrarAnuncio('Anuncio del sistema: La cuenta de Ana Martínez (trabajador_id: 104) fue restaurada y reactivada correctamente.');
+      } else if (anuncio === 'desestimado') {
+        mostrarAnuncio('Anuncio de moderación: El reporte #REP-107 fue desestimado y archivado en el historial.');
+      } else if (anuncio === 'eliminado') {
+        mostrarAnuncio('Anuncio de moderación: El contenido reportado fue eliminado de la plataforma TurnoLibre 2.0.', 'danger');
+      } else if (anuncio === 'advertido') {
+        mostrarAnuncio('Anuncio de moderación: Se envió una advertencia formal al responsable del contenido.', 'warn');
+      }
+    })();
+  </script>
+
+  
+    <script>
+      function guardarEdicion() {
+        document.getElementById('perfilTelefono').textContent = document.getElementById('inputTelefono').value;
+        document.getElementById('perfilEmail').textContent = document.getElementById('inputEmail').value;
+        document.getElementById('perfilLocalidad').textContent = document.getElementById('inputLocalidad').value;
+        cerrarModal('modalEditar');
+        mostrarAnuncio('Anuncio del sistema: Los datos personales de Ana Martínez fueron actualizados correctamente.');
+      }
+      function enviarMensajeUsuario() {
+        cerrarModal('modalMensaje');
+        mostrarAnuncio('Anuncio enviado: Se notificó a Ana Martínez (ana.martinez@email.com) por mensajería interna.');
+      }
+      function confirmarSuspension() {
+        const badge = document.getElementById('perfilEstadoBadge');
+        badge.className = 'pill pill-amber';
+        badge.textContent = 'Suspendida';
+        cerrarModal('modalSuspender');
+        mostrarAnuncio('Anuncio de seguridad: La cuenta de Ana Martínez fue marcada como Suspendida temporalmente.', 'warn');
+      }
+    </script>
+    
+</body>
+</html>

@@ -4,35 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cuenta Eliminada - TurnoLibre 2.0</title>
-  <link rel="stylesheet" href="../../CSS/cssVale/global_vale.css">
-  <link rel="stylesheet" href="../../CSS/cssVale/cuenta_eliminada.css">
-    <link rel="stylesheet" href="../../CSS/base.css">
-
+  <link rel="stylesheet" href="../../CSS/cssVale/globalVale.css">
+  <link rel="stylesheet" href="../../CSS/cssVale/cuentaEliminada.css">
 </head>
 <body>
   <!-- Barra Superior -->
   <header class="topbar">
-    <img class="header-logo" src="../../img/logo.jpeg" alt="Turno Libre">
     <div class="topbar-left">
-      <a href="detalle_usuario.html" class="brand-mini">
+      <a href="Detalle_Usuario.html" class="brand-mini">
         <span class="brand-logo-box">TL</span>
         <span>Turno Libre</span>
       </a>
       <div class="role-switch">
-        <a href="../paginas karen/Mi_perfil.html">Empleado</a>
-        <a href="../paginas de alexa/Crear_Vacante.html">Empleador</a>
+        <a href="#rol-empleado" class="role-link" onclick="mostrarAnuncio('Vista previa de cambio de rol: Módulo Empleado (gestionado por el equipo Frontend).'); return false;">Empleado</a>
+        <a href="Gestion_Empleadores.html" class="role-link">Empleador</a>
         <span class="role-pill-active">Administrador</span>
         <span class="breadcrumb-sep">&gt;</span>
         <span class="breadcrumb-current">Cuenta Eliminada</span>
       </div>
     </div>
     <div class="topbar-right">
-      <a href="moderacion_pendiente.html" class="screens-shortcut">Módulo Valentina · TurnoLibre 2.0</a>
+      <a href="Moderacion.html" class="screens-shortcut">Pantallas Valentina · TurnoLibre 2.0</a>
     </div>
   </header>
 
   <div class="app-layout">
-    <!-- Barra Lateral Izquierda -->
+    <!-- Barra Lateral Izquierda con las 8 pantallas de Valentina -->
     <aside class="sidebar">
       <div>
         <div class="sidebar-header">
@@ -42,40 +39,44 @@
 
         <nav class="sidebar-nav">
           <div class="nav-section-label">Usuarios</div>
-          <a href="detalle_usuario.html" class="nav-link">
+          <a href="Detalle_Usuario.html" class="nav-link">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span>Detalle de Usuario</span>
+            <span>Detalle Usuario</span>
           </a>
-          <a href="cuenta_eliminada.html" class="nav-link active">
+          <a href="Cuenta_Eliminada.html" class="nav-link active">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
             <span>Cuenta Eliminada</span>
           </a>
 
           <div class="nav-section-label">Empleadores</div>
-          <a href="gestion_empleadores.html" class="nav-link">
+          <a href="Gestion_Empleadores.html" class="nav-link">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/><path d="M3 15h6"/></svg>
-            <span>Gestión de Empleadores</span>
+            <span>Gestión Empleadores</span>
           </a>
 
           <div class="nav-section-label">Vacantes</div>
-          <a href="gestion_vacantes.html" class="nav-link">
+          <a href="Gestion_Vacantes.html" class="nav-link">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            <span>Gestión de Vacantes</span>
+            <span>Gestión Vacantes</span>
           </a>
 
           <div class="nav-section-label">Moderación</div>
-          <a href="moderacion_pendiente.html" class="nav-link">
+          <a href="Moderacion.html" class="nav-link">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>Pendientes</span>
-            <span class="nav-badge">4</span>
+            <span>Moderación</span>
           </a>
-          <a href="moderacion_todos.html" class="nav-link">
-            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-            <span>Todos los Reportes</span>
-          </a>
-          <a href="ver_contenido.html" class="nav-link">
+          <a href="Ver_Contenido.html" class="nav-link">
             <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
             <span>Ver Contenido</span>
+          </a>
+          <a href="Pendiente.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Pendiente</span>
+            <span class="nav-badge">4</span>
+          </a>
+          <a href="Todos.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Todos</span>
           </a>
         </nav>
       </div>
@@ -91,8 +92,14 @@
 
     <!-- Contenido Principal -->
     <main class="main-content">
+      <!-- Anuncio / Notificación interactiva del sistema -->
+      <div id="anuncioBanner" class="announcement-banner" role="alert">
+        <span id="anuncioTexto"></span>
+        <button type="button" class="announcement-close" onclick="cerrarAnuncio()" aria-label="Cerrar anuncio">&times;</button>
+      </div>
+
       
-      <a href="detalle_usuario.html" class="back-link">&lt; Volver a Detalle de Usuario</a>
+      <a href="Detalle_Usuario.html" class="back-link">&lt; Volver a Detalle Usuario</a>
 
       <div class="deleted-wrapper">
         <div class="white-card deleted-card">
@@ -119,7 +126,7 @@
             </div>
             <div class="audit-row">
               <span class="audit-key">Fecha y hora de baja</span>
-              <span class="audit-val">30 nov 2026 · 00:20</span>
+              <span class="audit-val">08 dic 2026 · 23:35</span>
             </div>
             <div class="audit-row">
               <span class="audit-key">Ejecutado por</span>
@@ -132,13 +139,56 @@
           </div>
 
           <div class="deleted-actions">
-            <a href="detalle_usuario.html" class="btn-primary-dark">Restaurar y ver Detalle de Usuario</a>
-            <a href="gestion_empleadores.html" class="btn-secondary-light">Ir a Gestión de Empleadores</a>
+            <a href="Detalle_Usuario.html?anuncio=restaurada" class="btn-primary-dark">Restaurar y ver Detalle Usuario</a>
+            <a href="Gestion_Empleadores.html" class="btn-secondary-light">Ir a Gestión Empleadores</a>
           </div>
         </div>
       </div>
-
+    
     </main>
   </div>
+  
+  <script>
+    function mostrarAnuncio(texto, tipo) {
+      const banner = document.getElementById('anuncioBanner');
+      const msg = document.getElementById('anuncioTexto');
+      if (!banner || !msg) return;
+      banner.className = 'announcement-banner show' + (tipo ? ' ' + tipo : '');
+      msg.textContent = texto;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cerrarAnuncio() {
+      const banner = document.getElementById('anuncioBanner');
+      if (banner) banner.classList.remove('show');
+    }
+
+    function abrirModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('open');
+    }
+
+    function cerrarModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('open');
+    }
+
+    // Leer parámetros de anuncio en la URL cuando viene desde otra pantalla
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const anuncio = params.get('anuncio');
+      if (anuncio === 'restaurada') {
+        mostrarAnuncio('Anuncio del sistema: La cuenta de Ana Martínez (trabajador_id: 104) fue restaurada y reactivada correctamente.');
+      } else if (anuncio === 'desestimado') {
+        mostrarAnuncio('Anuncio de moderación: El reporte #REP-107 fue desestimado y archivado en el historial.');
+      } else if (anuncio === 'eliminado') {
+        mostrarAnuncio('Anuncio de moderación: El contenido reportado fue eliminado de la plataforma TurnoLibre 2.0.', 'danger');
+      } else if (anuncio === 'advertido') {
+        mostrarAnuncio('Anuncio de moderación: Se envió una advertencia formal al responsable del contenido.', 'warn');
+      }
+    })();
+  </script>
+
+  
 </body>
 </html>

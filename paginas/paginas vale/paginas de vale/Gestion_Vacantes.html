@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión Vacantes - TurnoLibre 2.0</title>
+  <link rel="stylesheet" href="../../CSS/cssVale/globalVale.css">
+  <link rel="stylesheet" href="../../CSS/cssVale/gestionVacantes.css">
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="Detalle_Usuario.html" class="brand-mini">
+        <span class="brand-logo-box">TL</span>
+        <span>Turno Libre</span>
+      </a>
+      <div class="role-switch">
+        <a href="#rol-empleado" class="role-link" onclick="mostrarAnuncio('Vista previa de cambio de rol: Módulo Empleado (gestionado por el equipo Frontend).'); return false;">Empleado</a>
+        <a href="Gestion_Empleadores.html" class="role-link">Empleador</a>
+        <span class="role-pill-active">Administrador</span>
+        <span class="breadcrumb-sep">&gt;</span>
+        <span class="breadcrumb-current">Gestión Vacantes</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="Moderacion.html" class="screens-shortcut">Pantallas Valentina · TurnoLibre 2.0</a>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Barra Lateral Izquierda con las 8 pantallas de Valentina -->
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-header">
+          <div class="sidebar-title">Turno Libre</div>
+          <div class="sidebar-subtitle">Panel Administrador</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Usuarios</div>
+          <a href="Detalle_Usuario.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Detalle Usuario</span>
+          </a>
+          <a href="Cuenta_Eliminada.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>
+            <span>Cuenta Eliminada</span>
+          </a>
+
+          <div class="nav-section-label">Empleadores</div>
+          <a href="Gestion_Empleadores.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h6"/><path d="M3 15h6"/></svg>
+            <span>Gestión Empleadores</span>
+          </a>
+
+          <div class="nav-section-label">Vacantes</div>
+          <a href="Gestion_Vacantes.html" class="nav-link active">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Gestión Vacantes</span>
+          </a>
+
+          <div class="nav-section-label">Moderación</div>
+          <a href="Moderacion.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Moderación</span>
+          </a>
+          <a href="Ver_Contenido.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Ver Contenido</span>
+          </a>
+          <a href="Pendiente.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Pendiente</span>
+            <span class="nav-badge">4</span>
+          </a>
+          <a href="Todos.html" class="nav-link">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>Todos</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="admin-avatar">AS</div>
+        <div>
+          <div class="admin-info-name">Admin Sistema</div>
+          <div class="admin-info-role">Superadministrador</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Contenido Principal -->
+    <main class="main-content">
+      <!-- Anuncio / Notificación interactiva del sistema -->
+      <div id="anuncioBanner" class="announcement-banner" role="alert">
+        <span id="anuncioTexto"></span>
+        <button type="button" class="announcement-close" onclick="cerrarAnuncio()" aria-label="Cerrar anuncio">&times;</button>
+      </div>
+
+      
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Gestión de Vacantes</h1>
+          <p class="page-subtitle">Supervisión y moderación de ofertas laborales, localidades y horarios</p>
+        </div>
+        <div class="search-box-dark">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="buscarVacante" onkeyup="buscarTablaVacantes()" placeholder="Buscar vacante o empresa...">
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+            <span class="kpi-trend">+12%</span>
+          </div>
+          <div class="kpi-value">247</div>
+          <div class="kpi-label">Total vacantes</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+          </div>
+          <div class="kpi-value">189</div>
+          <div class="kpi-label">Activas</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          </div>
+          <div class="kpi-value">31</div>
+          <div class="kpi-label">Pendientes aprobación</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-icon-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+          </div>
+          <div class="kpi-value">27</div>
+          <div class="kpi-label">Rechazadas</div>
+        </div>
+      </div>
+
+      <div class="filter-tabs" id="filtrosVacantes">
+        <button type="button" class="filter-tab active" onclick="filtrarVacantes(this, 'todas')">Todas (6)</button>
+        <button type="button" class="filter-tab" onclick="filtrarVacantes(this, 'activa')">Activas (2)</button>
+        <button type="button" class="filter-tab" onclick="filtrarVacantes(this, 'pendiente')">Pendientes (2)</button>
+        <button type="button" class="filter-tab" onclick="filtrarVacantes(this, 'cerrada')">Cerradas (1)</button>
+        <button type="button" class="filter-tab" onclick="filtrarVacantes(this, 'rechazada')">Rechazadas (1)</button>
+      </div>
+
+      <div class="white-card">
+        <div class="table-responsive">
+          <table class="data-table" id="tablaVacantes">
+            <thead>
+              <tr>
+                <th>Vacante / Horario</th>
+                <th>Empresa</th>
+                <th>Localidad</th>
+                <th>Rubro</th>
+                <th>Postulantes</th>
+                <th>Publicada</th>
+                <th>Cierre</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-estado="activa">
+                <td>
+                  <div class="vacante-title">Barista</div>
+                  <div class="vacante-horario-sub">Turno Mañana · 07:00 - 15:00</div>
+                </td>
+                <td>Café del Centro</td>
+                <td>Chapinero</td>
+                <td><span class="pill pill-blue">Gastronomía</span></td>
+                <td><span class="postulantes-badge">14</span></td>
+                <td class="date-text">28 oct 2026</td>
+                <td class="date-text">15 nov 2026</td>
+                <td><span class="pill pill-green">Activa</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="Detalle_Usuario.html" class="icon-btn" title="Ver postulantes">&#128065;</a>
+                    <a href="Ver_Contenido.html" class="icon-btn" title="Inspeccionar">&#128269;</a>
+                  </div>
+                </td>
+              </tr>
+              <tr id="filaVac1" data-estado="pendiente">
+                <td>
+                  <div class="vacante-title">Guardia Nocturno</div>
+                  <div class="vacante-horario-sub">Turno Noche · 22:00 - 06:00</div>
+                </td>
+                <td>SecuriMax Ltda.</td>
+                <td>Kennedy</td>
+                <td><span class="pill pill-blue">Seguridad</span></td>
+                <td><span class="postulantes-badge">8</span></td>
+                <td class="date-text">28 oct 2026</td>
+                <td class="date-text">05 nov 2026</td>
+                <td><span id="estadoVac1" class="pill pill-amber">Pendiente aprobación</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="Ver_Contenido.html" class="icon-btn" title="Revisar">&#128065;</a>
+                    <button type="button" class="icon-btn approve" title="Aprobar vacante" onclick="cambiarEstadoVacante('filaVac1', 'estadoVac1', 'activa', 'Guardia Nocturno')">&#10003;</button>
+                    <button type="button" class="icon-btn reject" title="Rechazar vacante" onclick="cambiarEstadoVacante('filaVac1', 'estadoVac1', 'rechazada', 'Guardia Nocturno')">&#10005;</button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-estado="activa">
+                <td>
+                  <div class="vacante-title">Recepcionista</div>
+                  <div class="vacante-horario-sub">Turno Tarde · 14:00 - 22:00</div>
+                </td>
+                <td>Hotel Palace Bogotá</td>
+                <td>Usaquén</td>
+                <td><span class="pill pill-blue">Hotelería</span></td>
+                <td><span class="postulantes-badge">22</span></td>
+                <td class="date-text">25 oct 2026</td>
+                <td class="date-text">10 nov 2026</td>
+                <td><span class="pill pill-green">Activa</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="Detalle_Usuario.html" class="icon-btn" title="Ver postulantes">&#128065;</a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-estado="cerrada">
+                <td>
+                  <div class="vacante-title">Promotor/a de Eventos</div>
+                  <div class="vacante-horario-sub">Fin de Semana · 10:00 - 19:00</div>
+                </td>
+                <td>Eventos Bogotá S.A.S.</td>
+                <td>Suba</td>
+                <td><span class="pill pill-blue">Eventos</span></td>
+                <td><span class="postulantes-badge">31</span></td>
+                <td class="date-text">15 oct 2026</td>
+                <td class="date-text">01 nov 2026</td>
+                <td><span class="pill pill-gray">Cerrada</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="Detalle_Usuario.html" class="icon-btn" title="Ver historial">&#128065;</a>
+                  </div>
+                </td>
+              </tr>
+              <tr data-estado="rechazada">
+                <td>
+                  <div class="vacante-title">Auxiliar de Bodega</div>
+                  <div class="vacante-horario-sub">Turno Completo · 08:00 - 17:00</div>
+                </td>
+                <td>LogiRápid S.A.S.</td>
+                <td>Fontibón</td>
+                <td><span class="pill pill-blue">Logística</span></td>
+                <td><span class="postulantes-badge">7</span></td>
+                <td class="date-text">20 oct 2026</td>
+                <td class="date-text">30 oct 2026</td>
+                <td><span class="pill pill-red">Rechazada</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="Ver_Contenido.html" class="icon-btn" title="Ver motivo">&#128065;</a>
+                  </div>
+                </td>
+              </tr>
+              <tr id="filaVac2" data-estado="pendiente">
+                <td>
+                  <div class="vacante-title">Cajero/a Punto de Venta</div>
+                  <div class="vacante-horario-sub">Turno Mixto · 11:00 - 20:00</div>
+                </td>
+                <td>Food Corp Ltda.</td>
+                <td>Kennedy</td>
+                <td><span class="pill pill-blue">Gastronomía</span></td>
+                <td><span class="postulantes-badge">0</span></td>
+                <td class="date-text">28 oct 2026</td>
+                <td class="date-text">15 nov 2026</td>
+                <td><span id="estadoVac2" class="pill pill-amber">Pendiente aprobación</span></td>
+                <td>
+                  <div class="actions-cell">
+                    <a href="Ver_Contenido.html" class="icon-btn" title="Revisar">&#128065;</a>
+                    <button type="button" class="icon-btn approve" title="Aprobar vacante" onclick="cambiarEstadoVacante('filaVac2', 'estadoVac2', 'activa', 'Cajero/a Punto de Venta')">&#10003;</button>
+                    <button type="button" class="icon-btn reject" title="Rechazar vacante" onclick="cambiarEstadoVacante('filaVac2', 'estadoVac2', 'rechazada', 'Cajero/a Punto de Venta')">&#10005;</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    
+    </main>
+  </div>
+  
+  <script>
+    function mostrarAnuncio(texto, tipo) {
+      const banner = document.getElementById('anuncioBanner');
+      const msg = document.getElementById('anuncioTexto');
+      if (!banner || !msg) return;
+      banner.className = 'announcement-banner show' + (tipo ? ' ' + tipo : '');
+      msg.textContent = texto;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cerrarAnuncio() {
+      const banner = document.getElementById('anuncioBanner');
+      if (banner) banner.classList.remove('show');
+    }
+
+    function abrirModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('open');
+    }
+
+    function cerrarModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('open');
+    }
+
+    // Leer parámetros de anuncio en la URL cuando viene desde otra pantalla
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const anuncio = params.get('anuncio');
+      if (anuncio === 'restaurada') {
+        mostrarAnuncio('Anuncio del sistema: La cuenta de Ana Martínez (trabajador_id: 104) fue restaurada y reactivada correctamente.');
+      } else if (anuncio === 'desestimado') {
+        mostrarAnuncio('Anuncio de moderación: El reporte #REP-107 fue desestimado y archivado en el historial.');
+      } else if (anuncio === 'eliminado') {
+        mostrarAnuncio('Anuncio de moderación: El contenido reportado fue eliminado de la plataforma TurnoLibre 2.0.', 'danger');
+      } else if (anuncio === 'advertido') {
+        mostrarAnuncio('Anuncio de moderación: Se envió una advertencia formal al responsable del contenido.', 'warn');
+      }
+    })();
+  </script>
+
+  
+    <script>
+      function filtrarVacantes(btn, estado) {
+        document.querySelectorAll('#filtrosVacantes .filter-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('#tablaVacantes tbody tr').forEach(row => {
+          row.style.display = (estado === 'todas' || row.dataset.estado === estado) ? '' : 'none';
+        });
+      }
+      function cambiarEstadoVacante(filaId, badgeId, nuevoEstado, nombre) {
+        const badge = document.getElementById(badgeId);
+        document.getElementById(filaId).dataset.estado = nuevoEstado;
+        if (nuevoEstado === 'activa') {
+          badge.className = 'pill pill-green';
+          badge.textContent = 'Activa';
+          mostrarAnuncio('Anuncio de vacantes: La oferta "' + nombre + '" fue aprobada y ya es visible para los trabajadores.');
+        } else {
+          badge.className = 'pill pill-red';
+          badge.textContent = 'Rechazada';
+          mostrarAnuncio('Anuncio de vacantes: La oferta "' + nombre + '" fue rechazada y notificada al empleador.', 'danger');
+        }
+      }
+      function buscarTablaVacantes() {
+        const q = document.getElementById('buscarVacante').value.toLowerCase();
+        document.querySelectorAll('#tablaVacantes tbody tr').forEach(row => {
+          row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      }
+    </script>
+    
+</body>
+</html>
