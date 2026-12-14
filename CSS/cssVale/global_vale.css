@@ -91,6 +91,15 @@ a {
   border-left: 1px solid #1E3648;
 }
 
+.role-switch a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.role-switch a:hover {
+  color: #E2E8F0;
+}
+
 .role-pill-active {
   background-color: #243466;
   color: #C7D2FE;

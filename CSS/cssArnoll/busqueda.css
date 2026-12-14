@@ -10,11 +10,6 @@ body {
     color: white;
 }
 
-.pagina {
-    display: flex;
-    min-height: 100vh;
-}
-
 /* BARRA LATERAL */
 
 .sidebar {
@@ -79,9 +74,16 @@ body {
 /* CONTENIDO PRINCIPAL */
 
 .contenido {
-    flex: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
     min-width: 0;
     padding: 35px 28px;
+}
+
+.zona-empleos {
+    flex: 1;
+    min-width: 0;
 }
 
 .encabezado {
@@ -270,7 +272,7 @@ body {
 }
 
 @media (max-width: 700px) {
-    .pagina {
+    .contenido {
         flex-direction: column;
     }
 
