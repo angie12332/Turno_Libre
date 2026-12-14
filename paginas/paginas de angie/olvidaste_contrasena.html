@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turno Libre · Recuperar contraseña</title>
+<link rel="stylesheet" href="../../CSS/cssAngie/olvidaste_contrasena.css">
+</head>
+<body>
+
+<main class="tarjeta">
+
+  <div class="marca">
+    <span class="logo">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><circle cx="12" cy="10" r="2"/><path d="M8 16c.6-1.8 2.2-2.6 4-2.6s3.4.8 4 2.6M8 21h8"/></svg>
+    </span>
+    Turno Libre
+  </div>
+
+  <!-- ===== Vista 1: formulario ===== -->
+  <section class="vista" id="recuperar">
+    <h1>¿Olvidaste tu contraseña?</h1>
+    <p class="sub">Ingresa el correo con el que te registraste y te enviaremos un enlace para restablecerla.</p>
+
+    <form action="#enviado" method="get">
+      <label class="txt" for="correo">Correo electrónico</label>
+      <div class="campo">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" autocomplete="email" required>
+      </div>
+      <button class="btn" type="submit">Enviar enlace</button>
+    </form>
+
+    <p class="pie">
+      <a href="../pagina de Arnoll/login.html" class="volver">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Volver a iniciar sesión
+      </a>
+    </p>
+  </section>
+
+  <!-- ===== Vista 2: confirmación ===== -->
+  <section class="vista" id="enviado">
+    <div class="check"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <h1>Revisa tu correo</h1>
+    <p class="sub">Si el correo está registrado en Turno Libre, te enviamos un enlace para restablecer tu contraseña.</p>
+    <p class="aviso">El enlace vence en 30 minutos. Si no lo ves, revisa tu carpeta de spam o correo no deseado.</p>
+
+   <a href="../pagina de Arnoll/login.html" class="btn">Volver a iniciar sesión</a>
+    
+   
+    <a href="#recuperar" class="btn claro">Reenviar enlace</a>
+  </section>
+
+</main>
+
+</body>
+</html>
