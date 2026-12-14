@@ -73,6 +73,7 @@ a {
 .brand-logo-box {
   width: 22px;
   height: 22px;
+  object-fit: contain;
   border-radius: 6px;
   background: linear-gradient(135deg, #2DD4BF, #0D9488);
   display: flex;
